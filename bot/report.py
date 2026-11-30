@@ -65,13 +65,14 @@ def build():
         (ROOT / "SCORECARD.md").write_text("\n".join(out) + "\n")
         return
 
+    # Only this bot's own trading days count: equity is chained from its daily P&L, so anything else
+    # that touched the shared paper account between its days (e.g. the retired v2 bot) can't move it.
     start_eq = float(inc["equity"])
-    end_eq = float(days[-1]["end_equity"])
+    curve = _curve(days, start_eq)
+    end_eq = curve[-1]
     bot_ret = (end_eq / start_eq - 1) * 100
-    spy_last = next((float(d["spy_close"]) for d in reversed(days) if d["spy_close"]), None)
-    spy_ret = (spy_last / float(inc["spy"]) - 1) * 100 if spy_last else None
+    spy_ret = (_spy_curve(days, start_eq, inc["spy"])[-1] / start_eq - 1) * 100
 
-    curve = [start_eq] + [float(d["end_equity"]) for d in days]
     peak, max_dd = curve[0], 0.0
     for v in curve:
         peak = max(peak, v)
@@ -116,7 +117,7 @@ def build():
 
     out += [
         f"Since {inc['date']} - {len(days)} trading day(s)", "", verdict, "",
-        "| | Bot | Buy & hold SPY |", "|---|---|---|",
+        "| | Bot | Buy & hold SPY (same stretches) |", "|---|---|---|",
         f"| Return | {bot_ret:+.2f}% | {spy_ret:+.2f}% |" if spy_ret is not None else f"| Return | {bot_ret:+.2f}% | n/a |",
         f"| Equity | {_money(end_eq)} | {_money(start_eq * (1 + spy_ret / 100)) if spy_ret is not None else 'n/a'} |",
         "", "## Stats", "",
@@ -166,6 +167,46 @@ def build():
     (ROOT / "SCORECARD.md").write_text("\n".join(out) + "\n")
 
 
+def _off_gap(prev, cur):
+    """True when a weekday falls between two of the bot's trading days, i.e. the bot was switched off
+    and something else (such as the retired v2 bot) may have used the shared paper account."""
+    from datetime import date, timedelta
+    d, end = date.fromisoformat(prev) + timedelta(days=1), date.fromisoformat(cur)
+    while d < end:
+        if d.weekday() < 5:
+            return True
+        d += timedelta(days=1)
+    return False
+
+
+def _curve(days, start_eq):
+    """Equity after each trading day. Follows the account, except across stretches when this bot
+    was off: there only the bot's own P&L for the next day is added, so outside activity can't count."""
+    curve = [start_eq]
+    for i, d in enumerate(days):
+        if i and not _off_gap(days[i - 1]["date"], d["date"]):
+            curve.append(curve[-1] + float(d["end_equity"]) - float(days[i - 1]["end_equity"]))
+        else:
+            curve.append(curve[-1] + float(d["pnl"]))
+    return curve
+
+
+def _spy_curve(days, start_eq, inc_spy):
+    """Buy-and-hold SPY over the same stretches: held throughout, except it sits out the periods the bot was off."""
+    curve = [start_eq]
+    for i, d in enumerate(days):
+        if not d["spy_close"]:
+            curve.append(curve[-1]); continue
+        if i == 0:
+            prev = float(inc_spy)
+        elif _off_gap(days[i - 1]["date"], d["date"]) or not days[i - 1]["spy_close"]:
+            prev = float(d["spy_open"])
+        else:
+            prev = float(days[i - 1]["spy_close"])
+        curve.append(curve[-1] * float(d["spy_close"]) / prev)
+    return curve
+
+
 def _chart(days, inc, start_eq):
     try:
         import matplotlib
@@ -174,9 +215,8 @@ def _chart(days, inc, start_eq):
     except ImportError:
         return False
     dates = [inc["date"]] + [d["date"] for d in days]
-    bot = [start_eq] + [float(d["end_equity"]) for d in days]
-    spy = [start_eq] + [start_eq * float(d["spy_close"]) / float(inc["spy"]) if d["spy_close"] else None
-                        for d in days]
+    bot = _curve(days, start_eq)
+    spy = _spy_curve(days, start_eq, inc["spy"])
     fig, ax = plt.subplots(figsize=(9, 4), dpi=110)
     ax.plot(dates, bot, label="Bot", color="#2563eb", linewidth=2)
     ax.plot(dates, spy, label="Buy & hold SPY", color="#9ca3af", linewidth=2, linestyle="--")

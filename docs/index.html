@@ -117,16 +117,17 @@ footer{font-size:12px;color:var(--mu2);margin-top:28px;line-height:1.5}
 <h2>Watchlist <span class="aside" id="scanInfo"></span></h2>
 <div class="card"><div class="list" id="watch"></div></div>
 
-<!-- SINCE RESTART -->
-<h2>Since restart <span class="aside" id="sinceDate"></span></h2>
+<!-- ALL v1 DAYS -->
+<h2>How v1 is doing <span class="aside" id="sinceDate"></span></h2>
 <div class="card">
   <div class="grid cols4">
+    <div><div class="lbl">Paper P&amp;L</div><div class="stat" id="tGross">–</div><div class="sub" id="tGrossPct"></div></div>
     <div><div class="lbl">Net after costs</div><div class="stat" id="tNet">–</div><div class="sub" id="tNetPct"></div></div>
-    <div><div class="lbl">Paper P&amp;L</div><div class="stat" id="tGross">–</div></div>
     <div><div class="lbl">Est. costs</div><div class="stat" id="tCost">–</div></div>
     <div><div class="lbl">vs S&amp;P 500</div><div class="stat" id="tVs">–</div><div class="sub" id="tSpy"></div></div>
   </div>
   <div class="chart" id="chart"></div>
+  <div class="note" id="gapNote"></div>
 </div>
 
 <h2>Scorecard</h2>
@@ -140,6 +141,8 @@ footer{font-size:12px;color:var(--mu2);margin-top:28px;line-height:1.5}
     <div><div class="lbl">Green days</div><div class="stat" id="sGreen">–</div></div>
     <div><div class="lbl">Max drawdown</div><div class="stat" id="sDD">–</div></div>
     <div><div class="lbl">Best / worst day</div><div class="stat" id="sBW">–</div></div>
+    <div><div class="lbl">Longs</div><div class="stat" id="sLong">–</div><div class="sub" id="sLongSub"></div></div>
+    <div><div class="lbl">Shorts</div><div class="stat" id="sShort">–</div><div class="sub" id="sShortSub"></div></div>
   </div>
   <div class="note" id="sNote"></div>
 </div>
@@ -209,7 +212,7 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
 (async function(){
   const [live, base, daily, trades, equity] = await Promise.all([
     get("live.json"), get("baseline.json"), get("daily.csv","csv"), get("trades.csv","csv"), get("equity.csv","csv")]);
-  const cfg = Object.assign({start_date:"2026-11-30", slippage_bps:3, start_equity:null, note:""}, base||{});
+  const cfg = Object.assign({start_date:"2026-11-12", slippage_bps:3, start_equity:100000, note:""}, base||{});
   const bps = +cfg.slippage_bps; $("bpsTxt").textContent = bps;
   $("sinceDate").textContent = "from "+new Date(cfg.start_date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
   if(cfg.note){ const b=$("banner"); b.style.display="block"; b.textContent=cfg.note; }
@@ -224,8 +227,8 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
 
   const T = (trades||[]).filter(t=>t.date>=cfg.start_date);
   const D = (daily||[]).filter(d=>d.date>=cfg.start_date);
-  const E = (equity||[]).filter(e=>e.time.slice(0,10)>=cfg.start_date).map(e=>({v:+e.equity,label:e.time.slice(5,10)}));
-  const startEq = cfg.start_equity!=null? +cfg.start_equity : (E.length?E[0].v:(live?live.account.start_equity:100000));
+  const E = (equity||[]).filter(e=>e.time.slice(0,10)>=cfg.start_date).map(e=>({v:+e.equity,date:e.time.slice(0,10)}));
+  const startEq = cfg.start_equity!=null? +cfg.start_equity : (D.length? +D[0].start_equity : (live?live.account.start_equity:100000));
   const today = live ? live.date : null;
   const tt = T.filter(t=>t.date===today);
   const P = (live && live.positions)||[];
@@ -276,19 +279,39 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
         <span class="end">${statusBadge(u.status||"")}</span></div>`), "The scanner picks stocks just after the open.");
   }
 
-  // SINCE RESTART
-  const gross = T.reduce((s,t)=>s+(+t.pnl),0), cost = T.reduce((s,t)=>s+tradeCost(t,bps),0), net=gross-cost;
-  const openPnl = P.reduce((s,p)=>s+(p.upl||0),0), has = T.length||P.length;
-  setv("tGross", has? smoney(gross+openPnl):"–", gross+openPnl);
-  setv("tCost", T.length? "-"+money(cost):"–", T.length? -1 : null);
-  setv("tNet", has? smoney(net+openPnl):"–", net+openPnl);
-  if(has) $("tNetPct").textContent = pct((net+openPnl)/startEq*100)+" of start";
-  if(D.length){
-    const spy=(+D[D.length-1].spy_close/+D[0].spy_open-1)*100, bot=(net+openPnl)/startEq*100;
-    setv("tVs", pct(bot-spy,2)+" pts", bot-spy); $("tSpy").textContent="S&P "+pct(spy)+" same days";
+  // HOW v1 IS DOING: only v1's own trading days count. Across any stretch when v1 was switched off
+  // (a weekday with no v1 row), the account's change is left out, so nothing else using the shared
+  // paper account in that time can move v1's numbers. Same rule as bot/report.py.
+  const offGap=(a,b)=>{const d=new Date(a+"T12:00Z"),e=new Date(b+"T12:00Z");d.setUTCDate(d.getUTCDate()+1);
+    while(d<e){const w=d.getUTCDay(); if(w>0&&w<6) return true; d.setUTCDate(d.getUTCDate()+1);} return false;};
+  const rows = D.map(d=>({date:d.date,start:+d.start_equity,end:+d.end_equity,spyO:+d.spy_open||null,spyC:+d.spy_close||null}));
+  if(live && today>=cfg.start_date && !rows.some(r=>r.date===today))
+    rows.push({date:today,start:live.account.start_equity,end:live.account.equity,spyO:null,spyC:(live.regime||{}).spy||null,live:true});
+  const adj={}, gaps=[]; const curve=[startEq]; let spyV=1, incSpy=live&&live.inception? +live.inception.spy : null;
+  rows.forEach((r,i)=>{
+    const prev=rows[i-1];
+    if(!i) adj[r.date]=startEq-r.start;
+    else if(offGap(prev.date,r.date)){ adj[r.date]=(prev.end+adj[prev.date])-r.start; gaps.push([prev.date,r.date,r.start-prev.end]); }
+    else adj[r.date]=adj[prev.date];
+    curve.push(r.end+adj[r.date]);
+    const p0 = !i? incSpy : (offGap(prev.date,r.date)||!prev.spyC)? r.spyO : prev.spyC;
+    if(p0 && r.spyC) spyV*=r.spyC/p0;
+  });
+  const endEq=curve[curve.length-1], total=endEq-startEq;
+  const cost = T.reduce((s,t)=>s+tradeCost(t,bps),0), net=total-cost;
+  if(rows.length){
+    $("sinceDate").textContent = rows.length+" trading day"+(rows.length>1?"s":"")+" since "+new Date(cfg.start_date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+    setv("tGross", smoney(total), total); $("tGrossPct").textContent = pct(total/startEq*100)+" · equity "+money(endEq);
+    setv("tCost", "-"+money(cost), -1);
+    setv("tNet", smoney(net), net); $("tNetPct").textContent = pct(net/startEq*100);
+    const spy=(spyV-1)*100, bot=total/startEq*100;
+    setv("tVs", pct(bot-spy,2)+" pts", bot-spy); $("tSpy").textContent="S&P "+pct(spy)+" over the same days";
   }
-  const days = new Set(E.map(p=>p.label));
-  if(days.size>1) lineChart("chart", E, startEq, ""); else $("chart").innerHTML = `<div class="note">The multi-day equity line appears after the second trading day.</div>`;
+  const pts = E.filter(e=>adj[e.date]!=null).map(e=>({v:e.v+adj[e.date],label:new Date(e.date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}));
+  if(rows.length>1) lineChart("chart", pts, startEq, ""); else $("chart").innerHTML="";
+  const fmtD = d=>new Date(d+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  $("gapNote").textContent = gaps.length? "Left out (v1 was switched off): "+gaps.map(g=>{const a=new Date(g[0]+"T12:00Z"),b=new Date(g[1]+"T12:00Z");a.setUTCDate(a.getUTCDate()+1);b.setUTCDate(b.getUTCDate()-1);
+      return fmtD(a.toISOString().slice(0,10))+"–"+fmtD(b.toISOString().slice(0,10))+" (account change "+smoney(g[2],2)+")";}).join("; ")+". Dashed line = $"+startEq.toLocaleString("en-US")+" start." : "Dashed line = $"+startEq.toLocaleString("en-US")+" start.";
 
   // SCORECARD
   const w=T.filter(t=>+t.pnl>0), l=T.filter(t=>+t.pnl<=0);
@@ -297,9 +320,11 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
     setv("sWin", (w.length/T.length*100).toFixed(0)+"%");
     $("sWL").innerHTML = `<span class="up">${money(w.length?gw/w.length:0)}</span> <span class="mu">/</span> <span class="dn">${money(l.length?gl/l.length:0)}</span>`;
     setv("sPF", gl? (gw/-gl).toFixed(2):"∞");
-    setv("sExp", smoney(net/T.length,2), net/T.length);
+    {const tn=T.reduce((s,t)=>s+ +t.pnl-tradeCost(t,bps),0)/T.length; setv("sExp", smoney(tn,2), tn);}
     setv("sN", String(T.length));
-    let peak=startEq, dd=0; D.forEach(d=>{const run=+d.end_equity; peak=Math.max(peak,run); dd=Math.min(dd,(run/peak-1)*100);});
+    let peak=startEq, dd=0; curve.forEach(v=>{peak=Math.max(peak,v); dd=Math.min(dd,(v/peak-1)*100);});
+    ["long","short"].forEach(sd=>{const ts=T.filter(t=>(t.side||"long")===sd), pl=ts.reduce((s,t)=>s+ +t.pnl,0), k=sd==="long"?"sLong":"sShort";
+      setv(k, ts.length? smoney(pl):"–", pl); $(k+"Sub").textContent = ts.length? ts.length+" trades · "+(ts.filter(t=>+t.pnl>0).length/ts.length*100).toFixed(0)+"% won":"";});
     setv("sDD", pct(dd), dd);
     const pn=D.map(d=>+d.pnl); setv("sGreen", pn.filter(v=>v>0).length+" of "+pn.length);
     $("sBW").innerHTML = pn.length? `<span class="up">${smoney(Math.max(...pn))}</span> <span class="mu">/</span> <span class="dn">${smoney(Math.min(...pn))}</span>`:"–";

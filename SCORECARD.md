@@ -4,12 +4,12 @@ _Simulated money only. Updated automatically after each trading day. Live view: 
 
 Since 2026-11-12 - 9 trading day(s)
 
-**Beating buy-and-hold SPY by 2.71 points.** Only 9 trading day(s) so far - too early to judge (wait for 20+).
+**Beating buy-and-hold SPY by 3.92 points.** Only 9 trading day(s) so far - too early to judge (wait for 20+).
 
-| | Bot | Buy & hold SPY |
+| | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -0.74% | -3.45% |
-| Equity | $99,259.55 | $96,550.41 |
+| Return | -0.74% | -4.66% |
+| Equity | $99,259.55 | $95,337.84 |
 
 ## Stats
 

@@ -1,9 +1,9 @@
 {
  "days": 9,
  "start_equity": 100000.0,
- "end_equity": 99259.55,
+ "end_equity": 99259.55000000003,
  "return_pct": -0.74,
- "spy_return_pct": -3.45,
+ "spy_return_pct": -4.662,
  "trades": 82,
  "win_rate": 25.6,
  "avg_win": 350.01,
