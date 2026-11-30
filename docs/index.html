@@ -136,7 +136,7 @@ footer{font-size:12px;color:var(--mu2);margin-top:28px;line-height:1.5}
     <div><div class="lbl">Win rate</div><div class="stat" id="sWin">–</div></div>
     <div><div class="lbl">Profit factor</div><div class="stat" id="sPF">–</div><div class="sub">goal 1.3–1.7</div></div>
     <div><div class="lbl">Avg win / loss</div><div class="stat" id="sWL">–</div></div>
-    <div><div class="lbl">Per trade</div><div class="stat" id="sExp">–</div><div class="sub">after costs</div></div>
+    <div><div class="lbl">Per trade</div><div class="stat" id="sExp">–</div><div class="sub">net after costs</div></div>
     <div><div class="lbl">Trades</div><div class="stat" id="sN">–</div></div>
     <div><div class="lbl">Green days</div><div class="stat" id="sGreen">–</div></div>
     <div><div class="lbl">Max drawdown</div><div class="stat" id="sDD">–</div></div>
@@ -212,7 +212,7 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
 (async function(){
   const [live, base, daily, trades, equity] = await Promise.all([
     get("live.json"), get("baseline.json"), get("daily.csv","csv"), get("trades.csv","csv"), get("equity.csv","csv")]);
-  const cfg = Object.assign({start_date:"2026-11-12", slippage_bps:3, start_equity:100000, note:""}, base||{});
+  const cfg = Object.assign({start_date:"2026-11-16", slippage_bps:3, start_equity:null, note:""}, base||{});
   const bps = +cfg.slippage_bps; $("bpsTxt").textContent = bps;
   $("sinceDate").textContent = "from "+new Date(cfg.start_date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
   if(cfg.note){ const b=$("banner"); b.style.display="block"; b.textContent=cfg.note; }
@@ -294,7 +294,7 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
     else if(offGap(prev.date,r.date)){ adj[r.date]=(prev.end+adj[prev.date])-r.start; gaps.push([prev.date,r.date,r.start-prev.end]); }
     else adj[r.date]=adj[prev.date];
     curve.push(r.end+adj[r.date]);
-    const p0 = !i? incSpy : (offGap(prev.date,r.date)||!prev.spyC)? r.spyO : prev.spyC;
+    const p0 = !i? (r.spyO||incSpy) : (offGap(prev.date,r.date)||!prev.spyC)? r.spyO : prev.spyC;
     if(p0 && r.spyC) spyV*=r.spyC/p0;
   });
   const endEq=curve[curve.length-1], total=endEq-startEq;
@@ -320,7 +320,7 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
     setv("sWin", (w.length/T.length*100).toFixed(0)+"%");
     $("sWL").innerHTML = `<span class="up">${money(w.length?gw/w.length:0)}</span> <span class="mu">/</span> <span class="dn">${money(l.length?gl/l.length:0)}</span>`;
     setv("sPF", gl? (gw/-gl).toFixed(2):"∞");
-    {const tn=T.reduce((s,t)=>s+ +t.pnl-tradeCost(t,bps),0)/T.length; setv("sExp", smoney(tn,2), tn);}
+    setv("sExp", smoney(net/T.length,2), net/T.length);
     setv("sN", String(T.length));
     let peak=startEq, dd=0; curve.forEach(v=>{peak=Math.max(peak,v); dd=Math.min(dd,(v/peak-1)*100);});
     ["long","short"].forEach(sd=>{const ts=T.filter(t=>(t.side||"long")===sd), pl=ts.reduce((s,t)=>s+ +t.pnl,0), k=sd==="long"?"sLong":"sShort";

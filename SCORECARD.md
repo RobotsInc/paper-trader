@@ -2,34 +2,34 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-12 - 9 trading day(s)
+Since 2026-11-16 - 7 trading day(s)
 
-**Beating buy-and-hold SPY by 3.92 points.** Only 9 trading day(s) so far - too early to judge (wait for 20+).
+**Beating buy-and-hold SPY by 4.05 points.** Only 7 trading day(s) so far - too early to judge (wait for 20+).
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -0.74% | -4.66% |
-| Equity | $99,259.55 | $95,337.84 |
+| Return | +0.82% | -3.23% |
+| Equity | $99,259.55 | $95,276.03 |
 
 ## Stats
 
 | Metric | Value |
 |---|---|
-| Total P&L | -$740.45 |
-| P&L after est. slippage (3 bps/side, what real money might see) | -$1,686.02 (-1.69%) |
-| Trades | 82 |
-| Win rate | 26% |
-| Avg win / avg loss | $350.01 / -$125.90 |
-| Profit factor | 0.96 |
+| Total P&L | $805.76 |
+| P&L after est. slippage (3 bps/side, what real money might see) | -$13.25 (-0.01%) |
+| Trades | 71 |
+| Win rate | 28% |
+| Avg win / avg loss | $363.88 / -$118.93 |
+| Profit factor | 1.20 |
 | Max drawdown | -1.62% |
 | Best / worst day | $916.84 / -$1,443.03 |
-| Green days | 4 of 9 |
-| Longs | 37 trades, -$3,266.04 |
-| Shorts | 45 trades, $2,936.52 |
+| Green days | 4 of 7 |
+| Longs | 30 trades, -$2,003.20 |
+| Shorts | 41 trades, $3,215.53 |
 
 ## Is the AI news filter helping?
 
-The AI blocked 11 trade(s) the rules wanted. Simulated outcome of those trades: $332.97 -> the filter has **cost $332.97 in missed profit**.
+The AI blocked 8 trade(s) the rules wanted. Simulated outcome of those trades: $698.42 -> the filter has **cost $698.42 in missed profit**.
 
 ## Small-cap experiment ($5-$10 stocks: tracked, not traded)
 
@@ -55,8 +55,6 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-11-18 | -$198.80 | -0.20% | -0.38% | 8 | 0 |
 | 2026-11-17 | $882.79 | +0.90% | -1.03% | 8 | 0 |
 | 2026-11-16 | $100.00 | +0.10% | -1.43% | 8 | 5 |
-| 2026-11-13 | -$486.51 | -0.49% | -0.97% | 5 | 0 |
-| 2026-11-12 | -$1,055.34 | -1.05% | +0.37% | 6 | 3 |
 
 ## Recent trades
 

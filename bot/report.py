@@ -57,6 +57,17 @@ def build():
     days, trades, shadow = _read("daily.csv"), _read("trades.csv"), _read("shadow.csv")
     state = json.loads((DATA / "state.json").read_text()) if (DATA / "state.json").exists() else {}
     inc = state.get("inception", {})
+    # data/baseline.json can move the start later (e.g. past days that ran on older rules). Days,
+    # trades and AI-filter rows before it are left out, and the baseline is that day's opening equity/SPY.
+    base = json.loads((DATA / "baseline.json").read_text()) if (DATA / "baseline.json").exists() else {}
+    start = base.get("start_date")
+    if inc and start and start > inc.get("date", ""):
+        days = [d for d in days if d["date"] >= start]
+        trades = [t for t in trades if t["date"] >= start]
+        shadow = [x for x in shadow if x.get("date", start) >= start]
+        if days:
+            inc = {"date": days[0]["date"], "spy": days[0]["spy_open"] or inc.get("spy"),
+                   "equity": base.get("start_equity") or days[0]["start_equity"]}
 
     out = ["# Paper Trader Scorecard", "",
            "_Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._", ""]
