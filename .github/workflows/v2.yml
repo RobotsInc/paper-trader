@@ -4,12 +4,8 @@ name: paper-trader-v2
 # the engine is resumable (state lives in data/v2/state.json) and exits cleanly after --max-minutes.
 # Runs queue one at a time (concurrency group), and exit at once on weekends/holidays.
 on:
-  schedule:
-    - cron: "20 13 * * 1-5"   # 9:20 ET (EDT) / 8:20 ET (EST): waits for the open
-    - cron: "30 18 * * 1-5"   # second start; queues behind the first, picks up where it stopped
+  # Retired 2026-11-29: back to the v1 bot (allday.yml + trader.yml). Manual start only.
   workflow_dispatch:
-  push:
-    paths: [".github/run-now"]   # touch this file and push to start a run without the Actions UI
 
 permissions:
   contents: write

@@ -1,4 +1,7 @@
-# Paper Trader v2
+# Paper Trader
+
+**Status (2026-11-29): back on v1** (the opening-range-breakout bot below), run by `allday.yml` + `trader.yml`.
+v2 is retired again: its schedule is off and it only runs if started by hand. Earlier note:
 
 **Status (restart 2026-11-23):** v1 (below) is retired. The new bot lives in [`v2/`](v2/) and runs from
 [`.github/workflows/v2.yml`](.github/workflows/v2.yml): a team of 11 bots (6 signal bots, 4 filters/managers, 1 AI news bot)
@@ -19,7 +22,7 @@ The dashboard shows P&L three ways: paper, estimated costs (slippage), and "if t
 
 ---
 
-# Old bot (v1, retired)
+# v1 bot (active again since 2026-11-29)
 
 An automated day-trading bot on an **Alpaca paper account (fake money)**, run free by GitHub Actions.
 A run starts every ~5 minutes and checks the market **every 30 seconds** while it's alive, so breakouts
