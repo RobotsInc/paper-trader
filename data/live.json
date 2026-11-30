@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-30T13:17:11-05:00",
+ "updated": "2026-11-30T13:21:21-05:00",
  "date": "2026-11-30",
  "market_open": true,
  "account": {
-  "equity": 98577.07,
+  "equity": 98499.05,
   "cash": 137850.7,
-  "buying_power": 300230.64,
+  "buying_power": 299732.0,
   "start_equity": 98527.1,
-  "day_pnl": 49.970000000001164,
-  "day_pnl_pct": 0.050717010852863176
+  "day_pnl": -28.05000000000291,
+  "day_pnl_pct": -0.028469324683266795
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -1422.929999999993,
-  "pct": -1.422929999999989,
-  "spy_pct": -3.54552144659378
+  "pnl": -1500.949999999997,
+  "pct": -1.500950000000001,
+  "spy_pct": -3.425935660218682
  },
  "regime": {
-  "spy": 733.98,
-  "spy_vwap": 731.95,
-  "spy_day_pct": 0.3,
+  "spy": 734.89,
+  "spy_vwap": 732.02,
+  "spy_day_pct": 0.43,
   "bias": "up",
-  "time": "2026-11-30T13:17-05:00"
+  "time": "2026-11-30T13:21-05:00"
  },
  "scan": {
   "scanned": 191,
@@ -60,10 +60,10 @@
    "side": "short",
    "qty": 189.0,
    "entry": 103.67,
-   "price": 103.61,
-   "upl": 11.34,
-   "upl_pct": 0.058,
-   "value": 19582.29,
+   "price": 103.785,
+   "upl": -21.735,
+   "upl_pct": -0.11100000000000002,
+   "value": 19615.365,
    "stop": 104.3,
    "target": null,
    "opened": "13:04"
@@ -73,10 +73,10 @@
    "side": "long",
    "qty": 28.0,
    "entry": 700.306429,
-   "price": 698.65,
-   "upl": -46.380012,
-   "upl_pct": -0.23700000000000002,
-   "value": 19562.2,
+   "price": 699.92,
+   "upl": -10.820012,
+   "upl_pct": -0.055,
+   "value": 19597.76,
    "stop": 693.68,
    "target": null,
    "opened": "13:04"
@@ -86,10 +86,10 @@
    "side": "short",
    "qty": 342.0,
    "entry": 57.46,
-   "price": 57.165,
-   "upl": 100.89,
-   "upl_pct": 0.513,
-   "value": 19550.43,
+   "price": 57.34,
+   "upl": 41.04,
+   "upl_pct": 0.209,
+   "value": 19610.28,
    "stop": 57.83,
    "target": null,
    "opened": "13:04"
@@ -99,10 +99,10 @@
    "side": "short",
    "qty": 397.0,
    "entry": 49.59,
-   "price": 49.63,
-   "upl": -15.88,
-   "upl_pct": -0.08099999999999999,
-   "value": 19703.11,
+   "price": 49.69,
+   "upl": -39.7,
+   "upl_pct": -0.202,
+   "value": 19726.93,
    "stop": 49.76,
    "target": null,
    "opened": "13:04"
@@ -140,8 +140,8 @@
    "score": 3.401,
    "tier": "main",
    "source": "core",
-   "price": 20.115,
-   "status": "WATCH",
+   "price": 20.165,
+   "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "none"
   },
@@ -158,7 +158,7 @@
    "score": 3.257,
    "tier": "main",
    "source": "core",
-   "price": 103.69,
+   "price": 103.87,
    "status": "SHORT",
    "ai": "both",
    "catalyst": "Appoints New Chief Communications Officer"
@@ -176,7 +176,7 @@
    "score": 2.969,
    "tier": "main",
    "source": "scanner",
-   "price": 89.1,
+   "price": 89.545,
    "status": "BELOW RANGE",
    "ai": "long",
    "catalyst": "Strong Long-Term Forward Guidance"
@@ -194,7 +194,7 @@
    "score": 2.933,
    "tier": "main",
    "source": "core",
-   "price": 290.255,
+   "price": 290.35,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "Removed from Morgan Stanley Recommended List"
@@ -212,8 +212,8 @@
    "score": 2.87,
    "tier": "main",
    "source": "core",
-   "price": 616.98,
-   "status": "WATCH",
+   "price": 618.19,
+   "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "none"
   },
@@ -230,7 +230,7 @@
    "score": 2.641,
    "tier": "main",
    "source": "core",
-   "price": 235.63,
+   "price": 236.11,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -248,7 +248,7 @@
    "score": 2.584,
    "tier": "main",
    "source": "core",
-   "price": 294.33,
+   "price": 295.65,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -266,7 +266,7 @@
    "score": 2.275,
    "tier": "main",
    "source": "core",
-   "price": 330.0,
+   "price": 330.455,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -284,7 +284,7 @@
    "score": 1.952,
    "tier": "main",
    "source": "core",
-   "price": 662.15,
+   "price": 662.93,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
@@ -302,7 +302,7 @@
    "score": 1.947,
    "tier": "main",
    "source": "core",
-   "price": 698.5,
+   "price": 699.97,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -320,7 +320,7 @@
    "score": 1.776,
    "tier": "main",
    "source": "core",
-   "price": 467.955,
+   "price": 468.75,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -338,7 +338,7 @@
    "score": 1.745,
    "tier": "main",
    "source": "core",
-   "price": 141.85,
+   "price": 141.905,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -356,7 +356,7 @@
    "score": 1.695,
    "tier": "main",
    "source": "core",
-   "price": 28.505,
+   "price": 28.525,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
@@ -374,7 +374,7 @@
    "score": 1.603,
    "tier": "main",
    "source": "core",
-   "price": 57.12,
+   "price": 57.33,
    "status": "SHORT",
    "ai": "both",
    "catalyst": "DA Davidson Upgrade to Buy"
@@ -392,7 +392,7 @@
    "score": 1.555,
    "tier": "main",
    "source": "core",
-   "price": 633.32,
+   "price": 634.29,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "EU Illegal Content Reporting Simplification"
@@ -410,7 +410,7 @@
    "score": 1.494,
    "tier": "main",
    "source": "core",
-   "price": 49.635,
+   "price": 49.69,
    "status": "SHORT",
    "ai": "both",
    "catalyst": "none"
@@ -428,7 +428,7 @@
    "score": 1.482,
    "tier": "main",
    "source": "scanner",
-   "price": 139.28,
+   "price": 139.62,
    "status": "SKIPPED CORRELATED",
    "ai": "both",
    "catalyst": "none"
@@ -446,7 +446,7 @@
    "score": 1.471,
    "tier": "main",
    "source": "core",
-   "price": 1083.62,
+   "price": 1085.325,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "Caputo Flour Launch at Texas Costcos"
@@ -464,7 +464,7 @@
    "score": 1.467,
    "tier": "main",
    "source": "core",
-   "price": 127.725,
+   "price": 127.845,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "Disappointing Box Office for 'Hexed'"
@@ -554,6 +554,10 @@
   {
    "t": "13:13",
    "v": 98538.13
+  },
+  {
+   "t": "13:17",
+   "v": 98573.54
   }
  ],
  "days": [
