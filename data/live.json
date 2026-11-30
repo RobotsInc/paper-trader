@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-30T15:44:41-05:00",
+ "updated": "2026-11-30T15:48:50-05:00",
  "date": "2026-11-30",
  "market_open": true,
  "account": {
-  "equity": 99209.37,
-  "cash": 118203.05,
-  "buying_power": 279630.72,
+  "equity": 99259.55,
+  "cash": 99259.55,
+  "buying_power": 397038.2,
   "start_equity": 98527.1,
-  "day_pnl": 682.2699999999895,
-  "day_pnl_pct": 0.6924693815204108
+  "day_pnl": 732.4499999999971,
+  "day_pnl_pct": 0.7433995317024378
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,8 +16,8 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -790.6300000000047,
-  "pct": -0.7906300000000033,
+  "pnl": -740.4499999999971,
+  "pct": -0.7404499999999925,
   "spy_pct": -3.6256833473507166
  },
  "regime": {
@@ -54,73 +54,7 @@
    }
   ]
  },
- "positions": [
-  {
-   "symbol": "LULU",
-   "side": "short",
-   "qty": 189.0,
-   "entry": 103.67,
-   "price": 102.3,
-   "upl": 258.93,
-   "upl_pct": 1.322,
-   "value": 19334.7,
-   "stop": 104.3,
-   "target": null,
-   "opened": "13:04"
-  },
-  {
-   "symbol": "MRK",
-   "side": "long",
-   "qty": 139.0,
-   "entry": 141.35,
-   "price": 142.52,
-   "upl": 162.63,
-   "upl_pct": 0.828,
-   "value": 19810.28,
-   "stop": 140.9,
-   "target": null,
-   "opened": "13:35"
-  },
-  {
-   "symbol": "MU",
-   "side": "long",
-   "qty": 28.0,
-   "entry": 700.306429,
-   "price": 697.465,
-   "upl": -79.560012,
-   "upl_pct": -0.406,
-   "value": 19529.02,
-   "stop": 693.68,
-   "target": null,
-   "opened": "13:04"
-  },
-  {
-   "symbol": "RBLX",
-   "side": "short",
-   "qty": 342.0,
-   "entry": 57.46,
-   "price": 56.645,
-   "upl": 278.73,
-   "upl_pct": 1.418,
-   "value": 19372.59,
-   "stop": 57.83,
-   "target": null,
-   "opened": "13:04"
-  },
-  {
-   "symbol": "SLB",
-   "side": "short",
-   "qty": 397.0,
-   "entry": 49.59,
-   "price": 49.435,
-   "upl": 61.535,
-   "upl_pct": 0.313,
-   "value": 19625.695,
-   "stop": 49.76,
-   "target": null,
-   "opened": "13:04"
-  }
- ],
+ "positions": [],
  "universe": [
   {
    "symbol": "SMMT",
@@ -172,7 +106,7 @@
    "tier": "main",
    "source": "core",
    "price": 103.01,
-   "status": "SHORT",
+   "status": "ENTERED",
    "ai": "both",
    "catalyst": "Appoints New Chief Communications Officer"
   },
@@ -316,7 +250,7 @@
    "tier": "main",
    "source": "core",
    "price": 700.37,
-   "status": "LONG",
+   "status": "ENTERED",
    "ai": "both",
    "catalyst": "none"
   },
@@ -352,7 +286,7 @@
    "tier": "main",
    "source": "core",
    "price": 142.29,
-   "status": "LONG",
+   "status": "ENTERED",
    "ai": "both",
    "catalyst": "none"
   },
@@ -388,7 +322,7 @@
    "tier": "main",
    "source": "core",
    "price": 56.99,
-   "status": "SHORT",
+   "status": "ENTERED",
    "ai": "both",
    "catalyst": "DA Davidson Upgrade to Buy"
   },
@@ -424,7 +358,7 @@
    "tier": "main",
    "source": "core",
    "price": 49.55,
-   "status": "SHORT",
+   "status": "ENTERED",
    "ai": "both",
    "catalyst": "none"
   },
@@ -739,6 +673,10 @@
   {
    "t": "15:40",
    "v": 99195.43
+  },
+  {
+   "t": "15:44",
+   "v": 99213.0
   }
  ],
  "days": [
@@ -877,9 +815,76 @@
    "spy_pct": "-0.24",
    "longs": "7",
    "shorts": "10"
+  },
+  {
+   "date": "2026-11-30",
+   "start_equity": "98527.1",
+   "end_equity": "99259.55",
+   "pnl": "732.45",
+   "pnl_pct": "0.743",
+   "trades": "5",
+   "wins": "4",
+   "signals": "7",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "731.75",
+   "spy_close": "734.71",
+   "spy_pct": "0.405",
+   "longs": "2",
+   "shorts": "3"
   }
  ],
  "trades": [
+  {
+   "date": "2026-11-30",
+   "symbol": "MRK",
+   "side": "long",
+   "qty": "139.0",
+   "entry": "141.35",
+   "exit": "142.62",
+   "pnl": "176.99",
+   "pnl_pct": "0.9"
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "RBLX",
+   "side": "short",
+   "qty": "342.0",
+   "entry": "57.46",
+   "exit": "56.67",
+   "pnl": "270.18",
+   "pnl_pct": "1.37"
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "MU",
+   "side": "long",
+   "qty": "28.0",
+   "entry": "700.31",
+   "exit": "698.0",
+   "pnl": "-64.58",
+   "pnl_pct": "-0.33"
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "SLB",
+   "side": "short",
+   "qty": "397.0",
+   "entry": "49.59",
+   "exit": "49.38",
+   "pnl": "83.37",
+   "pnl_pct": "0.42"
+  },
+  {
+   "date": "2026-11-30",
+   "symbol": "LULU",
+   "side": "short",
+   "qty": "189.0",
+   "entry": "103.67",
+   "exit": "102.26",
+   "pnl": "266.49",
+   "pnl_pct": "1.36"
+  },
   {
    "date": "2026-11-23",
    "symbol": "INTC",
@@ -1129,87 +1134,37 @@
    "exit": "38.03",
    "pnl": "-98.96",
    "pnl_pct": "-0.5"
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "QQQ",
-   "side": "short",
-   "qty": "31.0",
-   "entry": "633.98",
-   "exit": "636.07",
-   "pnl": "-64.87",
-   "pnl_pct": "-0.33"
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "SNDK",
-   "side": "short",
-   "qty": "230.0",
-   "entry": "86.19",
-   "exit": "87.83",
-   "pnl": "-377.06",
-   "pnl_pct": "-1.9"
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "HOOD",
-   "side": "short",
-   "qty": "295.0",
-   "entry": "67.25",
-   "exit": "67.88",
-   "pnl": "-185.85",
-   "pnl_pct": "-0.94"
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "AMGN",
-   "side": "short",
-   "qty": "45.0",
-   "entry": "440.18",
-   "exit": "441.87",
-   "pnl": "-76.05",
-   "pnl_pct": "-0.38"
-  },
-  {
-   "date": "2026-11-20",
-   "symbol": "NFLX",
-   "side": "long",
-   "qty": "338.0",
-   "entry": "59.0",
-   "exit": "58.77",
-   "pnl": "-77.74",
-   "pnl_pct": "-0.39"
   }
  ],
  "summary": {
-  "days": 8,
+  "days": 9,
   "start_equity": 100000.0,
-  "end_equity": 98527.1,
-  "return_pct": -1.473,
-  "spy_return_pct": -5.046,
-  "trades": 77,
-  "win_rate": 22.1,
-  "avg_win": 385.48,
-  "avg_loss": -126.92,
-  "profit_factor": 0.86,
+  "end_equity": 99259.55,
+  "return_pct": -0.74,
+  "spy_return_pct": -3.45,
+  "trades": 82,
+  "win_rate": 25.6,
+  "avg_win": 350.01,
+  "avg_loss": -125.9,
+  "profit_factor": 0.96,
   "max_drawdown_pct": -1.62,
   "best_day": 916.84,
   "worst_day": -1443.03,
-  "green_days": 3,
+  "green_days": 4,
   "by_side": {
    "long": {
-    "trades": 35,
-    "pnl": -3378.45,
-    "win_rate": 14.3
+    "trades": 37,
+    "pnl": -3266.04,
+    "win_rate": 16.2
    },
    "short": {
-    "trades": 42,
-    "pnl": 2316.48,
-    "win_rate": 28.6
+    "trades": 45,
+    "pnl": 2936.52,
+    "win_rate": 33.3
    }
   },
-  "est_slippage": 886.81,
-  "return_after_slippage_pct": -2.36,
+  "est_slippage": 945.57,
+  "return_after_slippage_pct": -1.686,
   "ai_blocked": 11,
   "ai_blocked_pnl": 332.97
  }
