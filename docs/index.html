@@ -48,7 +48,7 @@ svg{width:100%;height:auto;display:block}
   <div class="note" id="dNote"></div>
 </div>
 
-<h2>Since v2 start <span class="mu" id="sinceDate"></span></h2>
+<h2>Since v1 restart <span class="mu" id="sinceDate"></span></h2>
 <div class="card">
   <div class="grid g4">
     <div><div class="lbl">Live-equivalent net</div><div class="mid" id="tNet">–</div><div class="sub" id="tNetPct"></div></div>
@@ -57,7 +57,7 @@ svg{width:100%;height:auto;display:block}
     <div><div class="lbl">vs S&amp;P 500</div><div class="mid" id="tVs">–</div><div class="sub" id="tSpy"></div></div>
   </div>
 </div>
-<div class="card" style="margin-top:10px"><div id="chart"></div><div class="note">Account equity since v2 start. Dashed line = starting equity.</div></div>
+<div class="card" style="margin-top:10px"><div id="chart"></div><div class="note">Account equity since the v1 restart. Dashed line = starting equity.</div></div>
 
 <h2>Scorecard</h2>
 <div class="grid g4">
@@ -117,7 +117,7 @@ async function get(name, kind){
 function tradeCost(t,bps){ return (Math.abs(+t.qty)*(+t.entry) + Math.abs(+t.qty)*(+t.exit)) * bps/10000; }
 
 function chart(points, base){
-  if(points.length<2){ $("chart").innerHTML='<div class="empty">The equity line appears after the first v2 trading day.</div>'; return; }
+  if(points.length<2){ $("chart").innerHTML='<div class="empty">The equity line appears after the first trading day.</div>'; return; }
   const W=720,H=240,P={l:52,r:10,t:10,b:22};
   const ys=points.map(p=>p.v).concat([base]); let lo=Math.min(...ys),hi=Math.max(...ys); const pad=(hi-lo)*0.1||50; lo-=pad; hi+=pad;
   const x=i=>P.l+(W-P.l-P.r)*i/(points.length-1), y=v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
@@ -136,7 +136,7 @@ function table(id, head, rows, emptyMsg){
 (async function(){
   const [live, base, daily, trades, equity, bots] = await Promise.all([
     get("live.json"), get("baseline.json"), get("daily.csv","csv"), get("trades.csv","csv"), get("equity.csv","csv"), get("bots.json")]);
-  const cfg = Object.assign({start_date:"2026-11-24", slippage_bps:3, start_equity:null, note:""}, base||{});
+  const cfg = Object.assign({start_date:"2026-11-30", slippage_bps:3, start_equity:null, note:""}, base||{});
   const bps = +cfg.slippage_bps; $("bpsTxt").textContent = bps;
   $("sinceDate").textContent = "(from "+cfg.start_date+")";
   if(cfg.note){ const b=$("banner"); b.style.display="block"; b.textContent=cfg.note; }
@@ -161,7 +161,7 @@ function table(id, head, rows, emptyMsg){
     $("dNote").textContent = "Paper P&L includes open positions. Costs are for closed trades only.";
   } else {
     ["dNet","dGross","dCost","dTrades"].forEach(i=>setv(i,"–"));
-    $("dNote").textContent = "v2 starts "+cfg.start_date+". Nothing to show yet.";
+    $("dNote").textContent = "Tracking starts "+cfg.start_date+". Nothing to show yet.";
   }
 
   // SINCE START
@@ -193,7 +193,7 @@ function table(id, head, rows, emptyMsg){
     $("sNote").textContent = T.length<100? "Only "+T.length+" trades so far. Win rate and profit factor mean little under ~100 trades.":"";
   } else {
     ["sWin","sWL","sPF","sExp","sN","sGreen","sDD","sBW"].forEach(i=>setv(i,"–"));
-    $("sNote").textContent="Stats appear after the first closed v2 trade.";
+    $("sNote").textContent="Stats appear after the first closed trade.";
   }
 
   // BOTS
@@ -218,13 +218,13 @@ function table(id, head, rows, emptyMsg){
   // TRADES
   table("trades",[["Date"],["Symbol"],["Side"],["Entry","r"],["Exit","r"],["P&L","r"],["After costs","r"]],
     T.slice(-25).reverse().map(t=>[t.date.slice(5),t.symbol,t.side,money(+t.entry,2),money(+t.exit,2),{h:smoney(+t.pnl),c:cls(+t.pnl)},{h:smoney(+t.pnl-tradeCost(t,bps)),c:cls(+t.pnl-tradeCost(t,bps))}]),
-    "No v2 trades yet.");
+    "No trades yet.");
 
   // DAYS
   table("days",[["Date"],["Paper P&L","r"],["Costs","r"],["Net","r"],["Trades","r"],["S&P","r"]],
     D.slice().reverse().map(d=>{const c=T.filter(t=>t.date===d.date).reduce((s,t)=>s+tradeCost(t,bps),0);const n=+d.pnl-c;
       return [d.date.slice(5),{h:smoney(+d.pnl),c:cls(+d.pnl)},"-"+money(c),{h:smoney(n),c:cls(n)},d.trades,pct(+d.spy_pct)];}),
-    "No completed v2 days yet.");
+    "No completed days yet.");
 })();
 </script>
 </body>
