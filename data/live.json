@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-30T13:25:32-05:00",
+ "updated": "2026-11-30T13:29:43-05:00",
  "date": "2026-11-30",
  "market_open": true,
  "account": {
-  "equity": 98523.26,
+  "equity": 98454.01,
   "cash": 137850.7,
-  "buying_power": 299924.21,
+  "buying_power": 299654.55,
   "start_equity": 98527.1,
-  "day_pnl": -3.8400000000110595,
-  "day_pnl_pct": -0.0038974048764406355
+  "day_pnl": -73.09000000001106,
+  "day_pnl_pct": -0.07418263604633824
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -1476.7400000000052,
-  "pct": -1.4767400000000097,
-  "spy_pct": -3.471930193439876
+  "pnl": -1545.9900000000052,
+  "pct": -1.5459900000000082,
+  "spy_pct": -3.541579058031963
  },
  "regime": {
-  "spy": 734.54,
-  "spy_vwap": 732.04,
-  "spy_day_pct": 0.38,
+  "spy": 734.01,
+  "spy_vwap": 732.06,
+  "spy_day_pct": 0.31,
   "bias": "up",
-  "time": "2026-11-30T13:25-05:00"
+  "time": "2026-11-30T13:29-05:00"
  },
  "scan": {
   "scanned": 191,
@@ -60,10 +60,10 @@
    "side": "short",
    "qty": 189.0,
    "entry": 103.67,
-   "price": 103.75,
-   "upl": -15.12,
-   "upl_pct": -0.077,
-   "value": 19608.75,
+   "price": 103.6,
+   "upl": 13.23,
+   "upl_pct": 0.068,
+   "value": 19580.4,
    "stop": 104.3,
    "target": null,
    "opened": "13:04"
@@ -73,10 +73,10 @@
    "side": "long",
    "qty": 28.0,
    "entry": 700.306429,
-   "price": 699.09,
-   "upl": -34.060012,
-   "upl_pct": -0.174,
-   "value": 19574.52,
+   "price": 697.7,
+   "upl": -72.980012,
+   "upl_pct": -0.372,
+   "value": 19535.6,
    "stop": 693.68,
    "target": null,
    "opened": "13:04"
@@ -86,10 +86,10 @@
    "side": "short",
    "qty": 342.0,
    "entry": 57.46,
-   "price": 57.26,
-   "upl": 68.4,
-   "upl_pct": 0.348,
-   "value": 19582.92,
+   "price": 57.47,
+   "upl": -3.42,
+   "upl_pct": -0.017,
+   "value": 19654.74,
    "stop": 57.83,
    "target": null,
    "opened": "13:04"
@@ -99,10 +99,10 @@
    "side": "short",
    "qty": 397.0,
    "entry": 49.59,
-   "price": 49.645,
-   "upl": -21.835,
-   "upl_pct": -0.11100000000000002,
-   "value": 19709.065,
+   "price": 49.615,
+   "upl": -9.925,
+   "upl_pct": -0.05,
+   "value": 19697.155,
    "stop": 49.76,
    "target": null,
    "opened": "13:04"
@@ -122,7 +122,7 @@
    "score": 10.578,
    "tier": "main",
    "source": "scanner",
-   "price": 19.85,
+   "price": 19.57,
    "status": "ABOVE RANGE",
    "ai": "long",
    "catalyst": "Positive Phase III HARMONi-3 Trial Results"
@@ -140,8 +140,8 @@
    "score": 3.401,
    "tier": "main",
    "source": "core",
-   "price": 20.15,
-   "status": "WATCH",
+   "price": 20.18,
+   "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "none"
   },
@@ -158,7 +158,7 @@
    "score": 3.257,
    "tier": "main",
    "source": "core",
-   "price": 103.815,
+   "price": 103.65,
    "status": "SHORT",
    "ai": "both",
    "catalyst": "Appoints New Chief Communications Officer"
@@ -176,7 +176,7 @@
    "score": 2.969,
    "tier": "main",
    "source": "scanner",
-   "price": 89.55,
+   "price": 89.46,
    "status": "BELOW RANGE",
    "ai": "long",
    "catalyst": "Strong Long-Term Forward Guidance"
@@ -194,7 +194,7 @@
    "score": 2.933,
    "tier": "main",
    "source": "core",
-   "price": 290.37,
+   "price": 290.12,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "Removed from Morgan Stanley Recommended List"
@@ -212,7 +212,7 @@
    "score": 2.87,
    "tier": "main",
    "source": "core",
-   "price": 617.84,
+   "price": 617.96,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
@@ -230,7 +230,7 @@
    "score": 2.641,
    "tier": "main",
    "source": "core",
-   "price": 236.04,
+   "price": 235.7,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -248,7 +248,7 @@
    "score": 2.584,
    "tier": "main",
    "source": "core",
-   "price": 295.03,
+   "price": 295.21,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -266,7 +266,7 @@
    "score": 2.275,
    "tier": "main",
    "source": "core",
-   "price": 329.535,
+   "price": 328.895,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -284,7 +284,7 @@
    "score": 1.952,
    "tier": "main",
    "source": "core",
-   "price": 663.23,
+   "price": 663.5,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
@@ -302,7 +302,7 @@
    "score": 1.947,
    "tier": "main",
    "source": "core",
-   "price": 699.09,
+   "price": 697.65,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -320,7 +320,7 @@
    "score": 1.776,
    "tier": "main",
    "source": "core",
-   "price": 468.81,
+   "price": 468.915,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -338,7 +338,7 @@
    "score": 1.745,
    "tier": "main",
    "source": "core",
-   "price": 141.785,
+   "price": 141.71,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -374,7 +374,7 @@
    "score": 1.603,
    "tier": "main",
    "source": "core",
-   "price": 57.225,
+   "price": 57.45,
    "status": "SHORT",
    "ai": "both",
    "catalyst": "DA Davidson Upgrade to Buy"
@@ -392,7 +392,7 @@
    "score": 1.555,
    "tier": "main",
    "source": "core",
-   "price": 634.16,
+   "price": 634.34,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "EU Illegal Content Reporting Simplification"
@@ -410,7 +410,7 @@
    "score": 1.494,
    "tier": "main",
    "source": "core",
-   "price": 49.655,
+   "price": 49.615,
    "status": "SHORT",
    "ai": "both",
    "catalyst": "none"
@@ -428,7 +428,7 @@
    "score": 1.482,
    "tier": "main",
    "source": "scanner",
-   "price": 139.45,
+   "price": 139.2,
    "status": "SKIPPED CORRELATED",
    "ai": "both",
    "catalyst": "none"
@@ -446,7 +446,7 @@
    "score": 1.471,
    "tier": "main",
    "source": "core",
-   "price": 1085.17,
+   "price": 1084.74,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "Caputo Flour Launch at Texas Costcos"
@@ -562,6 +562,10 @@
   {
    "t": "13:21",
    "v": 98494.77
+  },
+  {
+   "t": "13:25",
+   "v": 98530.96
   }
  ],
  "days": [
