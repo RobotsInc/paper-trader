@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 733.37,
-    "spy_vwap": 732.08,
-    "spy_day_pct": 0.22,
+    "spy": 733.59,
+    "spy_vwap": 732.1,
+    "spy_day_pct": 0.25,
     "bias": "up",
-    "time": "2026-11-30T13:33-05:00"
+    "time": "2026-11-30T13:38-05:00"
   },
   "ai": {
     "done": true,
@@ -410,7 +410,8 @@
     "MU",
     "RBLX",
     "SLB",
-    "SOXX"
+    "SOXX",
+    "MRK"
   ],
   "signals": [
     {
@@ -482,6 +483,20 @@
       "action": "skipped_correlated",
       "reason": "same group as MU (semis)",
       "market": "up"
+    },
+    {
+      "time": "2026-11-30T13:35-05:00",
+      "symbol": "MRK",
+      "side": "long",
+      "price": 141.32,
+      "stop": 140.9,
+      "target": null,
+      "qty": 139,
+      "or_high": 140.49,
+      "or_low": 139.34,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
@@ -490,27 +505,27 @@
     "SLB": true
   },
   "last_prices": {
-    "MRK": 141.5,
+    "MRNA": 235.46,
+    "SOXX": 139.13,
+    "SNOW": 294.47,
+    "MA": 662.34,
+    "DELL": 328.59,
+    "COST": 1083.28,
+    "PINS": 20.18,
+    "PFE": 28.46,
+    "SNDK": 89.51,
+    "SPY": 733.59,
+    "SPOT": 615.93,
+    "MRK": 141.38,
+    "LULU": 103.325,
+    "META": 633.16,
+    "SLB": 49.54,
     "AMGN": 468.045,
-    "ABBV": 289.895,
-    "DELL": 328.19,
-    "SOXX": 139.01,
-    "DIS": 127.65,
-    "PINS": 20.21,
-    "COST": 1083.21,
-    "MRNA": 235.115,
-    "MA": 662.61,
-    "RBLX": 57.32,
-    "SPY": 733.37,
-    "SNOW": 294.4,
-    "SLB": 49.555,
-    "LULU": 103.31,
-    "MU": 698.4,
-    "PFE": 28.47,
-    "SMMT": 19.77,
-    "SPOT": 616.31,
-    "META": 633.845,
-    "SNDK": 89.39
+    "RBLX": 57.225,
+    "DIS": 127.695,
+    "SMMT": 19.55,
+    "MU": 698.86,
+    "ABBV": 289.44
   },
   "halted": false,
   "eod_done": false,
