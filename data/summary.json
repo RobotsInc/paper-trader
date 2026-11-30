@@ -1,32 +1,32 @@
 {
- "days": 7,
+ "days": 8,
  "start_equity": 100000.0,
- "end_equity": 98698.12,
- "return_pct": -1.302,
- "spy_return_pct": -8.865,
- "trades": 60,
- "win_rate": 18.3,
- "avg_win": 491.34,
- "avg_loss": -136.51,
- "profit_factor": 0.81,
- "max_drawdown_pct": -1.54,
+ "end_equity": 98527.1,
+ "return_pct": -1.473,
+ "spy_return_pct": -5.046,
+ "trades": 77,
+ "win_rate": 22.1,
+ "avg_win": 385.48,
+ "avg_loss": -126.92,
+ "profit_factor": 0.86,
+ "max_drawdown_pct": -1.62,
  "best_day": 916.84,
  "worst_day": -1443.03,
  "green_days": 3,
  "by_side": {
   "long": {
-   "trades": 28,
-   "pnl": -2969.79,
-   "win_rate": 7.1
+   "trades": 35,
+   "pnl": -3378.45,
+   "win_rate": 14.3
   },
   "short": {
-   "trades": 32,
-   "pnl": 1685.74,
-   "win_rate": 28.1
+   "trades": 42,
+   "pnl": 2316.48,
+   "win_rate": 28.6
   }
  },
- "est_slippage": 705.19,
- "return_after_slippage_pct": -2.007,
- "ai_blocked": 9,
- "ai_blocked_pnl": -354.89
+ "est_slippage": 886.81,
+ "return_after_slippage_pct": -2.36,
+ "ai_blocked": 11,
+ "ai_blocked_pnl": 332.97
 }

@@ -129,3 +129,23 @@ date,symbol,decision,reason,catalyst
 2026-11-23,SMH,both,Sector ETF with no single stock catalyst.,none
 2026-11-23,SOFI,both,No catalyst; free to trade both directions.,none
 2026-11-23,SPY,both,Broad market index ETF with no single stock risk.,none
+2026-11-30,SMMT,long,Strong positive trial results make shorting into heavy volume risky.,Positive Phase III HARMONi-3 Trial Results
+2026-11-30,PINS,both,No recent news; trade normally based on opening range.,none
+2026-11-30,LULU,both,Routine corporate appointment is not a market restriction.,Appoints New Chief Communications Officer
+2026-11-30,SNDK,long,Positive guidance provides upward bias for opening breakouts.,Strong Long-Term Forward Guidance
+2026-11-30,ABBV,both,Analyst changes are routine and do not restrict trading.,Removed from Morgan Stanley Recommended List
+2026-11-30,SPOT,both,No recent news; trade normally.,none
+2026-11-30,MRNA,both,No recent news; trade normally.,none
+2026-11-30,SNOW,both,Standard analyst rating changes do not restrict bot decisions.,Analyst Price Target Adjustment
+2026-11-30,DELL,both,Routine analyst update does not restrict trading.,Analyst Price Target Adjustment
+2026-11-30,MA,both,No recent news; trade normally.,none
+2026-11-30,MU,both,No recent news; trade normally.,none
+2026-11-30,AMGN,both,No recent news; trade normally.,none
+2026-11-30,MRK,both,No recent news; trade normally.,none
+2026-11-30,PFE,both,No recent news; trade normally.,none
+2026-11-30,RBLX,both,Analyst upgrades are routine and do not restrict execution.,DA Davidson Upgrade to Buy
+2026-11-30,META,both,Regulatory compliance update is routine operational news.,EU Illegal Content Reporting Simplification
+2026-11-30,SLB,both,No recent news; trade normally.,none
+2026-11-30,SOXX,both,No recent news; trade normally.,none
+2026-11-30,COST,both,Minor product placement news does not restrict trading.,Caputo Flour Launch at Texas Costcos
+2026-11-30,DIS,both,Minor box office news does not warrant trading restrictions.,Disappointing Box Office for 'Hexed'
