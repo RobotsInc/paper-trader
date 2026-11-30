@@ -1,4 +1,4 @@
-"""Strategy settings (v2). Change these to tune the bot."""
+"""Strategy settings. Change these to tune the bot."""
 import os
 
 # ---- Universe / scanner ----

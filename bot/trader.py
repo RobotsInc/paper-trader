@@ -1,4 +1,4 @@
-"""Paper day-trading bot v2: market scanner + opening-range breakouts (long & short)
+"""Paper day-trading bot: market scanner + opening-range breakouts (long & short)
 + AI news desk.
 
 GitHub Actions starts this every ~5 minutes on weekdays; each run then checks the market
@@ -144,10 +144,9 @@ def main():
         log("(* = $5-10 small-cap experiment: tracked, not traded)")
         return
 
-    # v1 is retired: while the PAUSE file exists this bot does nothing at all (it no longer touches the
-    # account, because v2 trades the same Alpaca paper account). Delete PAUSE to bring v1 back.
+    # Kill switch: while the PAUSE file exists this bot does nothing at all. Delete PAUSE to resume.
     if (Path(__file__).resolve().parent.parent / "PAUSE").exists():
-        log("PAUSED (PAUSE file present): v1 does nothing.")
+        log("PAUSED (PAUSE file present): doing nothing.")
         return
 
     state = load_state()

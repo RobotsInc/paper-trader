@@ -2,104 +2,165 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d12">
 <title>Paper Trader</title>
 <style>
-:root{--bg:#0b0f14;--card:#121821;--line:#1f2a37;--tx:#e6edf3;--mu:#8b98a8;--up:#3fb950;--dn:#f85149;--ac:#58a6ff;--warn:#d29922}
+:root{
+  --bg:#0a0d12;--card:#11161e;--card2:#151b24;--line:#1e2632;--tx:#e8edf3;--mu:#8a96a6;--mu2:#5f6b7a;
+  --up:#34c759;--upbg:rgba(52,199,89,.12);--dn:#ff5a52;--dnbg:rgba(255,90,82,.12);
+  --ac:#5aa9ff;--acbg:rgba(90,169,255,.12);--warn:#e3b341;--warnbg:rgba(227,179,65,.12);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:14px;max-width:980px;margin:auto}
-h1{font-size:18px;margin:0}h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:22px 0 8px;font-weight:600}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.pill{font-size:12px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mu)}
-.pill.on{color:var(--up);border-color:#23472b}.pill.off{color:var(--warn);border-color:#4a3b12}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-.grid{display:grid;gap:10px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-@media(max-width:620px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
-.lbl{font-size:12px;color:var(--mu)}.big{font-size:30px;font-weight:700;letter-spacing:-.02em}.mid{font-size:20px;font-weight:650}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  font-variant-numeric:tabular-nums;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+.wrap{max-width:960px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:6px 0 16px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.tagline{font-size:13px;color:var(--mu);margin-top:2px}
+.status{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mu)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mu2);display:inline-block;margin-right:6px}
+.dot.on{background:var(--up);box-shadow:0 0 0 4px var(--upbg)}
+.dot.off{background:var(--warn)}
+h2{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--mu);margin:28px 0 10px;font-weight:600;
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h2 .aside{text-transform:none;letter-spacing:0;font-weight:400;color:var(--mu2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;gap:10px}
+.cols2{grid-template-columns:1fr 1fr}
+.cols4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.cols4{grid-template-columns:1fr 1fr}}
+@media(min-width:820px){.split{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}}
+.lbl{font-size:12px;color:var(--mu)}
+.hero-eq{font-size:15px;color:var(--mu)}
+.hero{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.hero small{font-size:17px;font-weight:600;letter-spacing:0;margin-left:6px}
+.stat{font-size:19px;font-weight:650;margin-top:2px}
+.sub{font-size:12px;color:var(--mu2);margin-top:2px}
 .up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}
-.sub{font-size:12px;color:var(--mu);margin-top:2px}
-table{width:100%;border-collapse:collapse;font-size:13px}th{font-weight:600;color:var(--mu);text-align:left;font-size:12px}
-th,td{padding:7px 6px;border-bottom:1px solid var(--line)}td.r,th.r{text-align:right}tr:last-child td{border-bottom:0}
-.scroll{overflow-x:auto}
-.note{font-size:12px;color:var(--mu);margin-top:8px}
-.empty{color:var(--mu);padding:10px 0;font-size:13px}
-.tag{font-size:11px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--mu)}
-.tag.ai{color:var(--ac);border-color:#1f3a5c}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:72px;flex:1}
+.chip b{display:block;font-size:16px;font-weight:650}
+.badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.02em;border-radius:6px;padding:2px 7px;white-space:nowrap;
+  background:var(--card2);color:var(--mu);border:1px solid var(--line)}
+.badge.long,.badge.up{background:var(--upbg);color:var(--up);border-color:transparent}
+.badge.short,.badge.dn{background:var(--dnbg);color:var(--dn);border-color:transparent}
+.badge.ac{background:var(--acbg);color:var(--ac);border-color:transparent}
+.badge.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}
+.list{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row:first-child{padding-top:2px}
+.row .sym{font-weight:650;min-width:58px}
+.row .mid{flex:1;min-width:0;font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .end{text-align:right;font-weight:600;white-space:nowrap}
+.row .end .sub{font-weight:400}
+.empty{color:var(--mu);font-size:14px;padding:4px 0}
+.brief{font-size:14px;line-height:1.55;color:#c9d2dc;margin:10px 0 0}
+.regime{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chart{margin-top:14px}
 svg{width:100%;height:auto;display:block}
-.banner{background:#2a1f0a;border:1px solid #4a3b12;color:#e3b341;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:10px;display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-weight:600;color:var(--mu);text-align:left;font-size:12px}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line)}td.r,th.r{text-align:right}tr:last-child td{border-bottom:0}
+.note{font-size:12px;color:var(--mu2);margin-top:10px;line-height:1.5}
+footer{font-size:12px;color:var(--mu2);margin-top:28px;line-height:1.5}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:none}
 </style>
 </head>
 <body>
-<div class="top">
-  <h1>Paper Trader</h1>
-  <div><span class="pill" id="mkt">…</span> <span class="pill" id="upd">loading</span></div>
-</div>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Paper Trader</h1>
+    <div class="tagline">Opening-range breakout bot · Alpaca paper account</div>
+  </div>
+  <div class="status"><span><span class="dot" id="dot"></span><span id="mkt">loading…</span></span><span>·</span><span id="upd"></span></div>
+</header>
 <div class="banner" id="banner"></div>
 
-<h2>Today</h2>
+<!-- TODAY -->
 <div class="card">
-  <div class="lbl">If this were a live account (after est. slippage)</div>
-  <div class="big" id="dNet">–</div>
-  <div class="grid g3" style="margin-top:12px">
-    <div><div class="lbl">Paper P&amp;L</div><div class="mid" id="dGross">–</div></div>
-    <div><div class="lbl">Est. costs</div><div class="mid" id="dCost">–</div></div>
-    <div><div class="lbl">Trades closed</div><div class="mid" id="dTrades">–</div></div>
+  <div class="hero-eq">Equity <span id="eq">–</span> · today</div>
+  <div class="hero" id="dGross">–</div>
+  <div class="chips">
+    <div class="chip"><span class="lbl">Net of costs</span><b id="dNet">–</b></div>
+    <div class="chip"><span class="lbl">Trades</span><b id="dTrades">–</b></div>
+    <div class="chip"><span class="lbl">Open</span><b id="dOpen">–</b></div>
+    <div class="chip"><span class="lbl">S&amp;P 500</span><b id="dSpy">–</b></div>
   </div>
-  <div class="note" id="dNote"></div>
+  <div class="chart" id="todayChart"></div>
 </div>
 
-<h2>Since v1 restart <span class="mu" id="sinceDate"></span></h2>
-<div class="card">
-  <div class="grid g4">
-    <div><div class="lbl">Live-equivalent net</div><div class="mid" id="tNet">–</div><div class="sub" id="tNetPct"></div></div>
-    <div><div class="lbl">Paper P&amp;L</div><div class="mid" id="tGross">–</div></div>
-    <div><div class="lbl">Est. costs</div><div class="mid" id="tCost">–</div></div>
-    <div><div class="lbl">vs S&amp;P 500</div><div class="mid" id="tVs">–</div><div class="sub" id="tSpy"></div></div>
+<div class="split">
+  <div>
+    <h2>Open positions</h2>
+    <div class="card"><div class="list" id="pos"></div></div>
+
+    <h2>Today's trades</h2>
+    <div class="card"><div class="list" id="todayTrades"></div></div>
+  </div>
+  <div>
+    <h2>Market read</h2>
+    <div class="card">
+      <div class="regime" id="regime"></div>
+      <p class="brief" id="brief"></p>
+      <div class="chips" id="flags" style="margin-top:10px"></div>
+    </div>
+
+    <h2>Signals <span class="aside" id="sigCount"></span></h2>
+    <div class="card"><div class="list" id="signals"></div></div>
   </div>
 </div>
-<div class="card" style="margin-top:10px"><div id="chart"></div><div class="note">Account equity since the v1 restart. Dashed line = starting equity.</div></div>
+
+<h2>Watchlist <span class="aside" id="scanInfo"></span></h2>
+<div class="card"><div class="list" id="watch"></div></div>
+
+<!-- SINCE RESTART -->
+<h2>Since restart <span class="aside" id="sinceDate"></span></h2>
+<div class="card">
+  <div class="grid cols4">
+    <div><div class="lbl">Net after costs</div><div class="stat" id="tNet">–</div><div class="sub" id="tNetPct"></div></div>
+    <div><div class="lbl">Paper P&amp;L</div><div class="stat" id="tGross">–</div></div>
+    <div><div class="lbl">Est. costs</div><div class="stat" id="tCost">–</div></div>
+    <div><div class="lbl">vs S&amp;P 500</div><div class="stat" id="tVs">–</div><div class="sub" id="tSpy"></div></div>
+  </div>
+  <div class="chart" id="chart"></div>
+</div>
 
 <h2>Scorecard</h2>
-<div class="grid g4">
-  <div class="card"><div class="lbl">Win rate</div><div class="mid" id="sWin">–</div></div>
-  <div class="card"><div class="lbl">Avg win / avg loss</div><div class="mid" id="sWL">–</div></div>
-  <div class="card"><div class="lbl">Profit factor</div><div class="mid" id="sPF">–</div><div class="sub">goal 1.3–1.7</div></div>
-  <div class="card"><div class="lbl">Expectancy / trade</div><div class="mid" id="sExp">–</div><div class="sub">after est. costs</div></div>
-  <div class="card"><div class="lbl">Trades</div><div class="mid" id="sN">–</div></div>
-  <div class="card"><div class="lbl">Green days</div><div class="mid" id="sGreen">–</div></div>
-  <div class="card"><div class="lbl">Max drawdown</div><div class="mid" id="sDD">–</div></div>
-  <div class="card"><div class="lbl">Best / worst day</div><div class="mid" id="sBW">–</div></div>
+<div class="card">
+  <div class="grid cols4">
+    <div><div class="lbl">Win rate</div><div class="stat" id="sWin">–</div></div>
+    <div><div class="lbl">Profit factor</div><div class="stat" id="sPF">–</div><div class="sub">goal 1.3–1.7</div></div>
+    <div><div class="lbl">Avg win / loss</div><div class="stat" id="sWL">–</div></div>
+    <div><div class="lbl">Per trade</div><div class="stat" id="sExp">–</div><div class="sub">after costs</div></div>
+    <div><div class="lbl">Trades</div><div class="stat" id="sN">–</div></div>
+    <div><div class="lbl">Green days</div><div class="stat" id="sGreen">–</div></div>
+    <div><div class="lbl">Max drawdown</div><div class="stat" id="sDD">–</div></div>
+    <div><div class="lbl">Best / worst day</div><div class="stat" id="sBW">–</div></div>
+  </div>
+  <div class="note" id="sNote"></div>
 </div>
-<div class="note" id="sNote"></div>
-
-<h2>Bot team</h2>
-<div class="card scroll"><table id="bots"></table><div class="note" id="botNote"></div></div>
-
-<h2>Open positions</h2>
-<div class="card scroll"><table id="pos"></table></div>
-
-<h2>Recent trades</h2>
-<div class="card scroll"><table id="trades"></table></div>
 
 <h2>By day</h2>
-<div class="card scroll"><table id="days"></table></div>
+<div class="card"><table id="days"></table></div>
 
-<p class="note">Simulated money (Alpaca paper account). "Est. costs" = slippage of <span id="bpsTxt">3</span> bps per side on every closed trade; paper fills are perfect, real fills are not. Results this early are noise: judge after 20+ trading days.</p>
+<footer>Simulated money on an Alpaca paper account. "Est. costs" assumes <span id="bpsTxt">3</span> bps of slippage per side on every closed trade: paper fills are perfect, real ones aren't. Results this early are mostly noise; judge after 20+ trading days.</footer>
+</div>
 
 <script>
 const RAW = "https://raw.githubusercontent.com/RobotsInc/paper-trader/main/data/";
 const BASE = new URLSearchParams(location.search).get("src") || RAW;
-const PLANNED = [
-  ["VWAP","code"],["Relative volume","code"],["Trend (EMA 9/20)","code"],["Opening range breakout","code"],
-  ["Momentum (RSI/MACD)","code"],["Mean reversion (Bollinger)","code"],["Volume confirmation","code"],
-  ["Spread & liquidity","code"],["Risk","code"],["Exit manager","code"],["News","ai"]];
-
 const $ = id => document.getElementById(id);
-const money = (v,d=0) => (v<0?"-":"")+"$"+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (v,d=0) => (v<0?"-":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const smoney = (v,d=0) => (v>0?"+":"")+money(v,d);
-const pct = (v,d=2) => (v>0?"+":"")+v.toFixed(d)+"%";
+const pct = (v,d=2) => (v>0?"+":"")+(+v).toFixed(d)+"%";
 const cls = v => v>0?"up":v<0?"dn":"";
-function setv(id, text, v){ const e=$(id); e.textContent=text; e.classList.remove("up","dn"); if(v!==undefined&&v!==null){const c=cls(v); if(c) e.classList.add(c);} }
+function setv(id, text, v){ const e=$(id); e.textContent=text; e.classList.remove("up","dn"); if(v!=null){const c=cls(v); if(c) e.classList.add(c);} }
+function setHTML(id, html){ $(id).innerHTML = html; }
 
 function csv(txt){
   const L = txt.trim().split(/\r?\n/); if(L.length<2) return [];
@@ -113,118 +174,144 @@ async function get(name, kind){
     return kind==="csv"? csv(await r.text()) : await r.json();
   }catch(e){ return null; }
 }
+const tradeCost = (t,bps) => (Math.abs(+t.qty)*(+t.entry) + Math.abs(+t.qty)*(+t.exit)) * bps/10000;
+const sideBadge = s => `<span class="badge ${s==="short"?"short":"long"}">${s==="short"?"SHORT":"LONG"}</span>`;
 
-function tradeCost(t,bps){ return (Math.abs(+t.qty)*(+t.entry) + Math.abs(+t.qty)*(+t.exit)) * bps/10000; }
-
-function chart(points, base){
-  if(points.length<2){ $("chart").innerHTML='<div class="empty">The equity line appears after the first trading day.</div>'; return; }
-  const W=720,H=240,P={l:52,r:10,t:10,b:22};
-  const ys=points.map(p=>p.v).concat([base]); let lo=Math.min(...ys),hi=Math.max(...ys); const pad=(hi-lo)*0.1||50; lo-=pad; hi+=pad;
+function lineChart(el, points, base, label){
+  if(points.length<2){ $(el).innerHTML=`<div class="empty">${label}</div>`; return; }
+  const W=720,H=220,P={l:58,r:8,t:10,b:24};
+  const ys=points.map(p=>p.v).concat([base]); let lo=Math.min(...ys),hi=Math.max(...ys); const pad=(hi-lo)*0.12||50; lo-=pad; hi+=pad;
   const x=i=>P.l+(W-P.l-P.r)*i/(points.length-1), y=v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
   const d=points.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p.v).toFixed(1)).join("");
-  const last=points[points.length-1].v, col = last>=base?"#3fb950":"#f85149";
-  let g=""; for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3; g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1f2a37"/><text x="${P.l-6}" y="${y(v)+4}" fill="#8b98a8" font-size="11" text-anchor="end">${money(v)}</text>`;}
-  $("chart").innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}<line x1="${P.l}" x2="${W-P.r}" y1="${y(base)}" y2="${y(base)}" stroke="#8b98a8" stroke-dasharray="4 4"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2"/><text x="${P.l}" y="${H-5}" fill="#8b98a8" font-size="11">${points[0].t.slice(5,10)}</text><text x="${W-P.r}" y="${H-5}" fill="#8b98a8" font-size="11" text-anchor="end">${points[points.length-1].t.slice(5,10)}</text></svg>`;
+  const up=points[points.length-1].v>=base, col=up?"#34c759":"#ff5a52", gid="g"+el;
+  const area=d+`L${x(points.length-1).toFixed(1)} ${H-P.b}L${P.l} ${H-P.b}Z`;
+  let g=""; for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3; g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#1e2632"/><text x="${P.l-8}" y="${y(v)+4}" fill="#5f6b7a" font-size="12" text-anchor="end">${money(v)}</text>`;}
+  const lx=x(points.length-1), ly=y(points[points.length-1].v);
+  $(el).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Equity chart">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    ${g}<path d="${area}" fill="url(#${gid})"/>
+    <line x1="${P.l}" x2="${W-P.r}" y1="${y(base)}" y2="${y(base)}" stroke="#8a96a6" stroke-opacity=".6" stroke-dasharray="4 5"/>
+    <path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${lx}" cy="${ly}" r="4.5" fill="${col}"/>
+    <text x="${P.l}" y="${H-5}" fill="#5f6b7a" font-size="12">${esc(points[0].label)}</text>
+    <text x="${W-P.r}" y="${H-5}" fill="#5f6b7a" font-size="12" text-anchor="end">${esc(points[points.length-1].label)}</text></svg>`;
 }
+const fmtTime = hhmm => { if(!hhmm) return ""; let [h,m]=hhmm.split(":").map(Number); const ap=h>=12?"PM":"AM"; h=h%12||12; return h+":"+String(m).padStart(2,"0")+" "+ap; };
+function list(id, rows, emptyMsg){ $(id).innerHTML = rows.length? rows.join("") : `<div class="empty">${emptyMsg}</div>`; }
 
-function table(id, head, rows, emptyMsg){
-  const el=$(id);
-  if(!rows.length){ el.innerHTML=`<tr><td class="empty">${emptyMsg}</td></tr>`; return; }
-  el.innerHTML="<tr>"+head.map(h=>`<th class="${h[1]||""}">${h[0]}</th>`).join("")+"</tr>"+rows.map(r=>"<tr>"+r.map((c,i)=>`<td class="${head[i][1]||""} ${c&&c.c||""}">${c&&c.h!==undefined?c.h:c}</td>`).join("")+"</tr>").join("");
-}
+const STATUS = {
+  "ENTERED":["ac","Entered"],"LONG":["long","Holding long"],"SHORT":["short","Holding short"],
+  "ABOVE RANGE":["warn","Above range"],"BELOW RANGE":["warn","Below range"],"WATCH":["","Watching"],
+  "AI BLOCK":["dn","AI blocked"],"SKIPPED MAX POSITIONS":["","Skipped: full"],"SKIPPED CORRELATED":["","Skipped: correlated"]};
+const statusBadge = s => { const m=STATUS[s]||["",s.toLowerCase().replace(/^\w/,c=>c.toUpperCase())]; return `<span class="badge ${m[0]}">${esc(m[1])}</span>`; };
+const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: full"],skipped_correlated:["","Skipped: correlated"]};
 
 (async function(){
-  const [live, base, daily, trades, equity, bots] = await Promise.all([
-    get("live.json"), get("baseline.json"), get("daily.csv","csv"), get("trades.csv","csv"), get("equity.csv","csv"), get("bots.json")]);
+  const [live, base, daily, trades, equity] = await Promise.all([
+    get("live.json"), get("baseline.json"), get("daily.csv","csv"), get("trades.csv","csv"), get("equity.csv","csv")]);
   const cfg = Object.assign({start_date:"2026-11-30", slippage_bps:3, start_equity:null, note:""}, base||{});
   const bps = +cfg.slippage_bps; $("bpsTxt").textContent = bps;
-  $("sinceDate").textContent = "(from "+cfg.start_date+")";
+  $("sinceDate").textContent = "from "+new Date(cfg.start_date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
   if(cfg.note){ const b=$("banner"); b.style.display="block"; b.textContent=cfg.note; }
 
+  // HEADER
   if(live){
-    const m=$("mkt"); m.textContent = live.halted? "halted for the day" : live.market_open? "market open":"market closed"; m.classList.add(live.market_open&&!live.halted?"on":"off");
-    $("upd").textContent = "updated "+new Date(live.updated).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
-  } else { $("upd").textContent="no data"; }
+    const open = live.market_open && !live.halted;
+    $("dot").className = "dot "+(open?"on":"off");
+    $("mkt").textContent = live.halted? "Halted for the day" : live.market_open? "Market open":"Market closed";
+    $("upd").textContent = "updated "+new Date(live.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+  } else { $("mkt").textContent="No data"; }
 
   const T = (trades||[]).filter(t=>t.date>=cfg.start_date);
   const D = (daily||[]).filter(d=>d.date>=cfg.start_date);
-  const E = (equity||[]).filter(e=>e.time.slice(0,10)>=cfg.start_date).map(e=>({t:e.time,v:+e.equity}));
+  const E = (equity||[]).filter(e=>e.time.slice(0,10)>=cfg.start_date).map(e=>({v:+e.equity,label:e.time.slice(5,10)}));
   const startEq = cfg.start_equity!=null? +cfg.start_equity : (E.length?E[0].v:(live?live.account.start_equity:100000));
+  const today = live ? live.date : null;
+  const tt = T.filter(t=>t.date===today);
+  const P = (live && live.positions)||[];
 
   // TODAY
-  const today = live && live.date>=cfg.start_date ? live.date : null;
-  if(today){
-    const tt = T.filter(t=>t.date===today), cost = tt.reduce((s,t)=>s+tradeCost(t,bps),0);
-    const gross = live.account.day_pnl;
-    setv("dGross", smoney(gross), gross); setv("dCost", "-"+money(cost), -1);
-    setv("dNet", smoney(gross-cost), gross-cost); setv("dTrades", String(tt.length));
-    $("dNote").textContent = "Paper P&L includes open positions. Costs are for closed trades only.";
-  } else {
-    ["dNet","dGross","dCost","dTrades"].forEach(i=>setv(i,"–"));
-    $("dNote").textContent = "Tracking starts "+cfg.start_date+". Nothing to show yet.";
+  if(live){
+    const a=live.account, gross=a.day_pnl, cost=tt.reduce((s,t)=>s+tradeCost(t,bps),0);
+    $("eq").textContent = money(a.equity,2);
+    const h=$("dGross"); h.className="hero "+cls(gross); h.innerHTML = esc(smoney(gross,2))+`<small>${esc(pct(a.day_pnl_pct))}</small>`;
+    setv("dNet", smoney(gross-cost), gross-cost);
+    const wins=tt.filter(t=>+t.pnl>0).length;
+    $("dTrades").innerHTML = tt.length+(tt.length?` <span class="sub" style="display:inline">${wins} won</span>`:"");
+    $("dOpen").textContent = P.length;
+    const r=live.regime||{}, dd=D.find(d=>d.date===today), sp=dd? +dd.spy_pct : r.spy_day_pct; if(sp!=null) setv("dSpy", pct(sp), sp); else $("dSpy").textContent="–";
+    lineChart("todayChart", (live.equity_today||[]).filter(p=>p.v!=null).map(p=>({v:p.v,label:fmtTime(p.t)})), a.start_equity, "Today's equity line appears once the bot is running.");
   }
 
-  // SINCE START
+  // POSITIONS
+  list("pos", P.map(p=>`<div class="row"><span class="sym">${esc(p.symbol)}</span>${sideBadge(p.side)}
+      <span class="mid">${p.qty} @ ${money(p.entry,2)} → ${money(p.price,2)}${p.stop?` · stop ${money(p.stop,2)}`:""}</span>
+      <span class="end ${cls(p.upl)}">${smoney(p.upl)}<div class="sub">${pct(p.upl_pct)}</div></span></div>`), "No open positions.");
+
+  // TODAY'S TRADES
+  list("todayTrades", tt.slice().reverse().map(t=>{const n=+t.pnl-tradeCost(t,bps); return `<div class="row"><span class="sym">${esc(t.symbol)}</span>${sideBadge(t.side)}
+      <span class="mid">${money(+t.entry,2)} → ${money(+t.exit,2)}</span>
+      <span class="end ${cls(+t.pnl)}">${smoney(+t.pnl)}<div class="sub">${smoney(n)} net</div></span></div>`;}), "No closed trades today yet.");
+
+  // MARKET READ
+  if(live){
+    const r=live.regime||{}, ai=live.ai||{};
+    const bias = r.bias==="up"?["up","Bias: up"]:r.bias==="down"?["dn","Bias: down"]:["","Bias: "+(r.bias||"–")];
+    setHTML("regime", `<span class="badge ${bias[0]}">${esc(bias[1])}</span>`+(r.spy?`<span class="mu" style="font-size:13px">SPY ${money(r.spy,2)}${r.spy_vwap?` · VWAP ${money(r.spy_vwap,2)}`:""}</span>`:""));
+    $("brief").textContent = ai.briefing || (ai.error? "AI briefing unavailable today." : "No briefing yet.");
+    $("flags").innerHTML = (ai.flags||[]).map(f=>`<div class="chip"><span class="sym" style="font-weight:650">${esc(f.symbol)}</span> <span class="badge ${f.decision==="long"?"long":f.decision==="short"?"short":"dn"}">${esc((f.decision||"").toUpperCase())}</span><div class="sub">${esc(f.catalyst||f.reason||"")}</div></div>`).join("");
+  }
+
+  // SIGNALS
+  const S = live && live.signals ? live.signals : [];
+  $("sigCount").textContent = S.length? S.length+" today":"";
+  list("signals", S.slice(0,12).map(s=>{const a=ACTION[s.action]||["",esc(s.action.replace(/_/g," "))]; return `<div class="row"><span class="mu" style="font-size:13px;min-width:62px">${fmtTime((s.time||"").slice(11,16))}</span>
+      <span class="sym">${esc(s.symbol)}</span>${sideBadge(s.side)}<span class="mid"></span><span class="badge ${a[0]}">${a[1]}</span></div>`;}), "No signals yet today.");
+
+  // WATCHLIST
+  if(live){
+    const sc=live.scan||{}; $("scanInfo").textContent = sc.scanned? `${sc.scanned} scanned · ${sc.qualified} qualified · ${sc.selected} picked`:"";
+    list("watch", (live.universe||[]).map(u=>`<div class="row"><span class="sym">${esc(u.symbol)}</span>
+        <span class="mid">${u.dir>0?"▲":u.dir<0?"▼":""} ${(+u.relvol||0).toFixed(1)}× vol · gap ${pct(u.gap_pct||0,1)}${u.catalyst&&u.catalyst!=="none"?`<div class="sub" style="white-space:normal">${esc(u.catalyst)}</div>`:""}</span>
+        <span class="end">${statusBadge(u.status||"")}</span></div>`), "The scanner picks stocks just after the open.");
+  }
+
+  // SINCE RESTART
   const gross = T.reduce((s,t)=>s+(+t.pnl),0), cost = T.reduce((s,t)=>s+tradeCost(t,bps),0), net=gross-cost;
-  const openPnl = (today && live.positions? live.positions.reduce((s,p)=>s+p.upl,0):0);
-  setv("tGross", T.length||today? smoney(gross+openPnl):"–", gross+openPnl);
+  const openPnl = P.reduce((s,p)=>s+(p.upl||0),0), has = T.length||P.length;
+  setv("tGross", has? smoney(gross+openPnl):"–", gross+openPnl);
   setv("tCost", T.length? "-"+money(cost):"–", T.length? -1 : null);
-  setv("tNet", T.length||today? smoney(net+openPnl):"–", net+openPnl);
-  if(T.length||today) $("tNetPct").textContent = pct((net+openPnl)/startEq*100)+" of start equity";
+  setv("tNet", has? smoney(net+openPnl):"–", net+openPnl);
+  if(has) $("tNetPct").textContent = pct((net+openPnl)/startEq*100)+" of start";
   if(D.length){
-    const spy = (+D[D.length-1].spy_close/+D[0].spy_open-1)*100, bot=(net+openPnl)/startEq*100;
-    setv("tVs", pct(bot-spy,2)+" pts", bot-spy); $("tSpy").textContent="S&P "+pct(spy)+" over same days";
-  } else setv("tVs","–");
-  chart(E, startEq);
+    const spy=(+D[D.length-1].spy_close/+D[0].spy_open-1)*100, bot=(net+openPnl)/startEq*100;
+    setv("tVs", pct(bot-spy,2)+" pts", bot-spy); $("tSpy").textContent="S&P "+pct(spy)+" same days";
+  }
+  const days = new Set(E.map(p=>p.label));
+  if(days.size>1) lineChart("chart", E, startEq, ""); else $("chart").innerHTML = `<div class="note">The multi-day equity line appears after the second trading day.</div>`;
 
   // SCORECARD
   const w=T.filter(t=>+t.pnl>0), l=T.filter(t=>+t.pnl<=0);
   const gw=w.reduce((s,t)=>s+ +t.pnl,0), gl=l.reduce((s,t)=>s+ +t.pnl,0);
   if(T.length){
     setv("sWin", (w.length/T.length*100).toFixed(0)+"%");
-    $("sWL").innerHTML = `<span class="up">${money(w.length?gw/w.length:0)}</span> / <span class="dn">${money(l.length?gl/l.length:0)}</span>`;
+    $("sWL").innerHTML = `<span class="up">${money(w.length?gw/w.length:0)}</span> <span class="mu">/</span> <span class="dn">${money(l.length?gl/l.length:0)}</span>`;
     setv("sPF", gl? (gw/-gl).toFixed(2):"∞");
     setv("sExp", smoney(net/T.length,2), net/T.length);
     setv("sN", String(T.length));
-    let peak=startEq, dd=0, run=startEq; D.forEach(d=>{run=+d.end_equity; peak=Math.max(peak,run); dd=Math.min(dd,(run/peak-1)*100);});
+    let peak=startEq, dd=0; D.forEach(d=>{const run=+d.end_equity; peak=Math.max(peak,run); dd=Math.min(dd,(run/peak-1)*100);});
     setv("sDD", pct(dd), dd);
     const pn=D.map(d=>+d.pnl); setv("sGreen", pn.filter(v=>v>0).length+" of "+pn.length);
-    $("sBW").innerHTML = pn.length? `<span class="up">${smoney(Math.max(...pn))}</span> / <span class="dn">${smoney(Math.min(...pn))}</span>`:"–";
+    $("sBW").innerHTML = pn.length? `<span class="up">${smoney(Math.max(...pn))}</span> <span class="mu">/</span> <span class="dn">${smoney(Math.min(...pn))}</span>`:"–";
     $("sNote").textContent = T.length<100? "Only "+T.length+" trades so far. Win rate and profit factor mean little under ~100 trades.":"";
-  } else {
-    ["sWin","sWL","sPF","sExp","sN","sGreen","sDD","sBW"].forEach(i=>setv(i,"–"));
-    $("sNote").textContent="Stats appear after the first closed trade.";
-  }
+  } else $("sNote").textContent="Stats appear after the first closed trade.";
 
-  // BOTS
-  const live_bots = bots && bots.bots && bots.bots.length ? bots.bots : null;
-  if(live_bots){
-    table("bots",[["Bot"],["Type"],["Votes","r"],["Hit rate","r"],["Avg P&L when it agreed","r"],["Weight","r"]],
-      live_bots.map(b=>[b.name,{h:`<span class="tag ${b.type==="ai"?"ai":""}">${b.type}</span>`},b.votes??"–",
-        b.hit_rate!=null?(b.hit_rate*100).toFixed(0)+"%":"–",
-        b.avg_pnl_agree!=null?{h:smoney(b.avg_pnl_agree,2),c:cls(b.avg_pnl_agree)}:"–", b.weight!=null?b.weight.toFixed(2):"–"]),"");
-    $("botNote").textContent="Hit rate = how often the trade went the way this bot voted. Low-scoring or redundant bots get cut after a few weeks.";
-  } else {
-    table("bots",[["Bot"],["Type"],["Status"]], PLANNED.map(p=>[p[0],{h:`<span class="tag ${p[1]==="ai"?"ai":""}">${p[1]}</span>`},{h:"not live yet",c:"mu"}]),"");
-    $("botNote").textContent="The planned roster. Once the bots run, each one's votes, hit rate and weight show up here (data/bots.json).";
-  }
-
-  // POSITIONS
-  const P = (today && live.positions)||[];
-  table("pos",[["Symbol"],["Side"],["Qty","r"],["Entry","r"],["Now","r"],["P&L","r"],["Stop","r"]],
-    P.map(p=>[p.symbol,p.side,{h:p.qty,c:""},money(p.entry,2),money(p.price,2),{h:smoney(p.upl),c:cls(p.upl)},p.stop?money(p.stop,2):"–"]),
-    "No open positions.");
-
-  // TRADES
-  table("trades",[["Date"],["Symbol"],["Side"],["Entry","r"],["Exit","r"],["P&L","r"],["After costs","r"]],
-    T.slice(-25).reverse().map(t=>[t.date.slice(5),t.symbol,t.side,money(+t.entry,2),money(+t.exit,2),{h:smoney(+t.pnl),c:cls(+t.pnl)},{h:smoney(+t.pnl-tradeCost(t,bps)),c:cls(+t.pnl-tradeCost(t,bps))}]),
-    "No trades yet.");
-
-  // DAYS
-  table("days",[["Date"],["Paper P&L","r"],["Costs","r"],["Net","r"],["Trades","r"],["S&P","r"]],
-    D.slice().reverse().map(d=>{const c=T.filter(t=>t.date===d.date).reduce((s,t)=>s+tradeCost(t,bps),0);const n=+d.pnl-c;
-      return [d.date.slice(5),{h:smoney(+d.pnl),c:cls(+d.pnl)},"-"+money(c),{h:smoney(n),c:cls(n)},d.trades,pct(+d.spy_pct)];}),
-    "No completed days yet.");
+  // BY DAY
+  const el=$("days");
+  if(!D.length) el.innerHTML=`<tr><td class="empty">No completed days yet.</td></tr>`;
+  else el.innerHTML = `<tr><th>Date</th><th class="r">Paper</th><th class="r">Net</th><th class="r">Trades</th><th class="r">S&amp;P</th></tr>`+
+    D.slice().reverse().map(d=>{const c=T.filter(t=>t.date===d.date).reduce((s,t)=>s+tradeCost(t,bps),0), n=+d.pnl-c;
+      return `<tr><td>${new Date(d.date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})}</td><td class="r ${cls(+d.pnl)}">${smoney(+d.pnl)}</td><td class="r ${cls(n)}">${smoney(n)}</td><td class="r">${d.trades}<span class="mu"> (${d.wins}W)</span></td><td class="r ${cls(+d.spy_pct)}">${pct(+d.spy_pct)}</td></tr>`;}).join("");
 })();
 </script>
 </body>
