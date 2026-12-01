@@ -61,3 +61,8 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-11-23,CRWV,short,skipped_side_cap,already 3 shorts,49.97,48.18,time_exit,397,710.63,2.56
 2026-11-30,SOXX,long,skipped_correlated,same group as MU (semis),139.47,138.47,stop,141,-141.0,-1.0
 2026-11-30,DIS,long,skipped_max_positions,,128.015,128.47,time_exit,154,70.84,1.42
+2026-12-01,BE,long,skipped_side_cap,already 3 longs,226.25,223.98,stop,87,-197.49,-1.0
+2026-12-01,SNOW,long,skipped_side_cap,already 3 longs,298.21,296.63,stop,66,-104.28,-1.0
+2026-12-01,CRM,long,skipped_side_cap,already 3 longs,193.83,193.03,stop,102,-81.6,-1.0
+2026-12-01,CBRS,long,order_error,"422 {""base_price"":""119.5998"",""code"":42210000,""message"":""stop_loss.stop_price must be \u003c= base_price - 0.01""}",121.27,120.01,stop,163,-205.38,-1.0
+2026-12-01,XYZ,long,blocked_by_ai,AI short: Large debt offering weighing heavily on sentiment.,79.165,79.67,time_exit,250,126.25,1.42

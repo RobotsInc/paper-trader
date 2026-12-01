@@ -2,34 +2,34 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-16 - 7 trading day(s)
+Since 2026-11-16 - 8 trading day(s)
 
-**Beating buy-and-hold SPY by 4.05 points.** Only 7 trading day(s) so far - too early to judge (wait for 20+).
+**Beating buy-and-hold SPY by 3.44 points.** Only 8 trading day(s) so far - too early to judge (wait for 20+).
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | +0.82% | -3.23% |
-| Equity | $99,259.55 | $95,276.03 |
+| Return | +0.89% | -2.56% |
+| Equity | $99,325.67 | $95,938.04 |
 
 ## Stats
 
 | Metric | Value |
 |---|---|
-| Total P&L | $805.76 |
-| P&L after est. slippage (3 bps/side, what real money might see) | -$13.25 (-0.01%) |
-| Trades | 71 |
+| Total P&L | $871.88 |
+| P&L after est. slippage (3 bps/side, what real money might see) | -$6.46 (-0.01%) |
+| Trades | 76 |
 | Win rate | 28% |
-| Avg win / avg loss | $363.88 / -$118.93 |
+| Avg win / avg loss | $372.04 / -$118.77 |
 | Profit factor | 1.20 |
 | Max drawdown | -1.62% |
 | Best / worst day | $916.84 / -$1,443.03 |
-| Green days | 4 of 7 |
-| Longs | 30 trades, -$2,003.20 |
-| Shorts | 41 trades, $3,215.53 |
+| Green days | 5 of 8 |
+| Longs | 34 trades, -$1,819.54 |
+| Shorts | 42 trades, $3,100.03 |
 
 ## Is the AI news filter helping?
 
-The AI blocked 8 trade(s) the rules wanted. Simulated outcome of those trades: $698.42 -> the filter has **cost $698.42 in missed profit**.
+The AI blocked 9 trade(s) the rules wanted. Simulated outcome of those trades: $824.67 -> the filter has **cost $824.67 in missed profit**.
 
 ## Small-cap experiment ($5-$10 stocks: tracked, not traded)
 
@@ -48,6 +48,7 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | P&L | Bot % | SPY % | Trades | AI blocked |
 |---|---|---|---|---|---|
+| 2026-12-01 | $68.16 | +0.07% | +0.58% | 5 | 1 |
 | 2026-11-30 | $732.45 | +0.74% | +0.41% | 5 | 0 |
 | 2026-11-23 | -$164.49 | -0.17% | -0.24% | 17 | 2 |
 | 2026-11-20 | -$1,443.03 | -1.44% | -2.81% | 16 | 0 |
@@ -60,6 +61,11 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | Symbol | Side | Qty | Entry | Exit | P&L |
 |---|---|---|---|---|---|---|
+| 2026-12-01 | C | long | 165 | 120.1 | 119.81 | -$48.13 |
+| 2026-12-01 | DE | short | 30 | 652.57 | 656.42 | -$115.50 |
+| 2026-12-01 | PLTR | long | 112 | 176.18 | 180.96 | $535.23 |
+| 2026-12-01 | MSTR | long | 229 | 86.57 | 85.6 | -$222.80 |
+| 2026-12-01 | USO | long | 138 | 143.45 | 142.87 | -$80.64 |
 | 2026-11-30 | MRK | long | 139 | 141.35 | 142.62 | $176.99 |
 | 2026-11-30 | RBLX | short | 342 | 57.46 | 56.67 | $270.18 |
 | 2026-11-30 | MU | long | 28 | 700.31 | 698.0 | -$64.58 |
@@ -70,8 +76,3 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-11-23 | NVDA | long | 118 | 165.94 | 165.99 | $6.45 |
 | 2026-11-23 | MU | short | 14 | 698.72 | 702.49 | -$52.78 |
 | 2026-11-23 | AAPL | long | 28 | 350.62 | 350.75 | $3.77 |
-| 2026-11-23 | PLTR | short | 125 | 158.4 | 158.25 | $19.05 |
-| 2026-11-23 | TSLA | short | 75 | 386.63 | 387.66 | -$77.29 |
-| 2026-11-23 | COIN | short | 92 | 107.65 | 108.24 | -$54.44 |
-| 2026-11-23 | ORCL | short | 88 | 112.41 | 112.98 | -$50.03 |
-| 2026-11-23 | AMZN | short | 38 | 256.07 | 255.43 | $24.21 |

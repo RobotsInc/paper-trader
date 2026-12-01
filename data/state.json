@@ -587,7 +587,7 @@
     "INTC": 62.375
   },
   "halted": false,
-  "eod_done": false,
+  "eod_done": true,
   "session_seen": true,
   "small": {
     "ABTC": {
