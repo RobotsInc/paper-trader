@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-01T14:29:51-05:00",
+ "updated": "2026-12-01T14:33:58-05:00",
  "date": "2026-12-01",
  "market_open": true,
  "account": {
-  "equity": 99327.54,
+  "equity": 99375.58,
   "cash": 79058.34,
-  "buying_power": 372987.12,
+  "buying_power": 373121.62,
   "start_equity": 99257.51,
-  "day_pnl": 70.02999999999884,
-  "day_pnl_pct": 0.07055385532037661
+  "day_pnl": 118.07000000000698,
+  "day_pnl_pct": 0.11895321573149875
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,14 +16,14 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -672.4600000000064,
-  "pct": -0.672460000000008,
-  "spy_pct": -2.9015979814970616
+  "pnl": -624.4199999999983,
+  "pct": -0.6244200000000033,
+  "spy_pct": -2.8963414634146423
  },
  "regime": {
-  "spy": 738.88,
+  "spy": 738.92,
   "spy_vwap": 737.47,
-  "spy_day_pct": 0.45,
+  "spy_day_pct": 0.46,
   "bias": "up",
   "time": "2026-12-01T14:29-05:00"
  },
@@ -72,10 +72,10 @@
    "side": "long",
    "qty": 112.0,
    "entry": 176.179464,
-   "price": 180.975,
-   "upl": 537.100032,
-   "upl_pct": 2.722,
-   "value": 20269.2,
+   "price": 181.4039,
+   "upl": 585.136832,
+   "upl_pct": 2.965,
+   "value": 20317.2368,
    "stop": 175.22,
    "target": null,
    "opened": "09:53"
@@ -167,7 +167,7 @@
    "score": 2.873,
    "tier": "main",
    "source": "core",
-   "price": 55.915,
+   "price": 55.92,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -347,7 +347,7 @@
    "score": 1.683,
    "tier": "main",
    "source": "core",
-   "price": 180.98,
+   "price": 180.965,
    "status": "LONG",
    "ai": "long",
    "catalyst": "New Analyst Coverage and Partnership"
@@ -383,7 +383,7 @@
    "score": 1.66,
    "tier": "main",
    "source": "core",
-   "price": 85.79,
+   "price": 85.84,
    "status": "ENTERED",
    "ai": "both",
    "catalyst": "none"
@@ -853,6 +853,10 @@
   {
    "t": "14:25",
    "v": 99307.94
+  },
+  {
+   "t": "14:29",
+   "v": 99326.42
   }
  ],
  "days": [
