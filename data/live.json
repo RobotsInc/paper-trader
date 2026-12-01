@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-01T11:53:20-05:00",
+ "updated": "2026-12-01T11:57:34-05:00",
  "date": "2026-12-01",
  "market_open": true,
  "account": {
-  "equity": 99426.14,
+  "equity": 99462.18,
   "cash": 39573.91,
-  "buying_power": 325881.87,
+  "buying_power": 325982.8,
   "start_equity": 99257.51,
-  "day_pnl": 168.63000000000466,
-  "day_pnl_pct": 0.16989142685526204
+  "day_pnl": 204.66999999999825,
+  "day_pnl_pct": 0.20620102196799994
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -573.8600000000006,
-  "pct": -0.5738600000000038,
-  "spy_pct": -2.918681665264933
+  "pnl": -537.820000000007,
+  "pct": -0.5378200000000111,
+  "spy_pct": -2.923938183347352
  },
  "regime": {
-  "spy": 738.75,
-  "spy_vwap": 736.91,
-  "spy_day_pct": 0.44,
+  "spy": 738.71,
+  "spy_vwap": 736.95,
+  "spy_day_pct": 0.43,
   "bias": "up",
-  "time": "2026-12-01T11:53-05:00"
+  "time": "2026-12-01T11:57-05:00"
  },
  "scan": {
   "scanned": 189,
@@ -72,10 +72,10 @@
    "side": "long",
    "qty": 165.0,
    "entry": 120.1,
-   "price": 120.485,
-   "upl": 63.525,
-   "upl_pct": 0.321,
-   "value": 19880.025,
+   "price": 120.42,
+   "upl": 52.8,
+   "upl_pct": 0.266,
+   "value": 19869.3,
    "stop": 119.81,
    "target": null,
    "opened": "10:13"
@@ -85,10 +85,10 @@
    "side": "long",
    "qty": 112.0,
    "entry": 176.179464,
-   "price": 179.54,
-   "upl": 376.380032,
-   "upl_pct": 1.907,
-   "value": 20108.48,
+   "price": 180.05,
+   "upl": 433.500032,
+   "upl_pct": 2.197,
+   "value": 20165.6,
    "stop": 175.22,
    "target": null,
    "opened": "09:53"
@@ -98,10 +98,10 @@
    "side": "long",
    "qty": 138.0,
    "entry": 143.454348,
-   "price": 143.94,
-   "upl": 67.019976,
-   "upl_pct": 0.33899999999999997,
-   "value": 19863.72,
+   "price": 143.865,
+   "upl": 56.669976,
+   "upl_pct": 0.28600000000000003,
+   "value": 19853.37,
    "stop": 142.9,
    "target": null,
    "opened": "09:53"
@@ -121,7 +121,7 @@
    "score": 5.586,
    "tier": "main",
    "source": "scanner",
-   "price": 226.22,
+   "price": 225.92,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "SpaceX Data Center Deployment Deal"
@@ -139,7 +139,7 @@
    "score": 3.769,
    "tier": "main",
    "source": "core",
-   "price": 81.0,
+   "price": 80.905,
    "status": "ABOVE RANGE",
    "ai": "short",
    "catalyst": "Multi-billion Debt Offering Pricing"
@@ -157,7 +157,7 @@
    "score": 3.544,
    "tier": "main",
    "source": "scanner",
-   "price": 124.8,
+   "price": 125.03,
    "status": "ABOVE RANGE",
    "ai": "long",
    "catalyst": "NVIDIA AI Inference Collaboration"
@@ -175,7 +175,7 @@
    "score": 3.09,
    "tier": "main",
    "source": "core",
-   "price": 120.46,
+   "price": 120.425,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -193,7 +193,7 @@
    "score": 2.873,
    "tier": "main",
    "source": "core",
-   "price": 56.465,
+   "price": 56.44,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
@@ -211,7 +211,7 @@
    "score": 2.774,
    "tier": "main",
    "source": "core",
-   "price": 656.33,
+   "price": 655.86,
    "status": "ENTERED",
    "ai": "both",
    "catalyst": "Executive Leadership Appointment"
@@ -229,7 +229,7 @@
    "score": 2.753,
    "tier": "main",
    "source": "core",
-   "price": 628.49,
+   "price": 628.13,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -247,7 +247,7 @@
    "score": 2.628,
    "tier": "main",
    "source": "core",
-   "price": 301.71,
+   "price": 301.31,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "none"
@@ -265,8 +265,8 @@
    "score": 2.557,
    "tier": "main",
    "source": "core",
-   "price": 82.685,
-   "status": "ABOVE RANGE",
+   "price": 82.51,
+   "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
   },
@@ -283,7 +283,7 @@
    "score": 2.364,
    "tier": "main",
    "source": "core",
-   "price": 79.87,
+   "price": 79.88,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -301,7 +301,7 @@
    "score": 2.264,
    "tier": "main",
    "source": "core",
-   "price": 246.67,
+   "price": 247.05,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -319,8 +319,8 @@
    "score": 2.117,
    "tier": "main",
    "source": "core",
-   "price": 49.1,
-   "status": "WATCH",
+   "price": 49.06,
+   "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
   },
@@ -337,7 +337,7 @@
    "score": 2.11,
    "tier": "main",
    "source": "core",
-   "price": 193.85,
+   "price": 193.59,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -355,7 +355,7 @@
    "score": 2.049,
    "tier": "main",
    "source": "core",
-   "price": 143.91,
+   "price": 143.88,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -373,7 +373,7 @@
    "score": 1.683,
    "tier": "main",
    "source": "core",
-   "price": 179.42,
+   "price": 180.11,
    "status": "LONG",
    "ai": "long",
    "catalyst": "New Analyst Coverage and Partnership"
@@ -391,7 +391,7 @@
    "score": 1.679,
    "tier": "main",
    "source": "core",
-   "price": 662.06,
+   "price": 661.61,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -409,7 +409,7 @@
    "score": 1.66,
    "tier": "main",
    "source": "core",
-   "price": 85.98,
+   "price": 86.395,
    "status": "ENTERED",
    "ai": "both",
    "catalyst": "none"
@@ -427,7 +427,7 @@
    "score": 1.521,
    "tier": "main",
    "source": "core",
-   "price": 62.28,
+   "price": 62.25,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "HPE Fault-Tolerant Systems Launch"
@@ -445,7 +445,7 @@
    "score": 1.509,
    "tier": "main",
    "source": "core",
-   "price": 396.54,
+   "price": 395.78,
    "status": "WATCH",
    "ai": "long",
    "catalyst": "NVIDIA AI Security Collaboration"
@@ -463,8 +463,8 @@
    "score": 1.508,
    "tier": "main",
    "source": "core",
-   "price": 65.64,
-   "status": "ABOVE RANGE",
+   "price": 65.57,
+   "status": "WATCH",
    "ai": "both",
    "catalyst": "Sally Beauty Advertising Partnership"
   }
@@ -699,6 +699,10 @@
   {
    "t": "11:49",
    "v": 99388.68
+  },
+  {
+   "t": "11:53",
+   "v": 99441.58
   }
  ],
  "days": [
