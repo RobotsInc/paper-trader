@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-01T11:03:49-05:00",
+ "updated": "2026-12-01T11:08:01-05:00",
  "date": "2026-12-01",
  "market_open": true,
  "account": {
-  "equity": 99524.66,
+  "equity": 99482.22,
   "cash": 39573.91,
-  "buying_power": 326157.75,
+  "buying_power": 326038.91,
   "start_equity": 99257.51,
-  "day_pnl": 267.15000000000873,
-  "day_pnl_pct": 0.26914839995484385
+  "day_pnl": 224.7100000000064,
+  "day_pnl_pct": 0.22639093001628474
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -475.3399999999965,
-  "pct": -0.47534000000000187,
-  "spy_pct": -2.9331370899916
+  "pnl": -517.7799999999988,
+  "pct": -0.517780000000001,
+  "spy_pct": -2.8897708158116098
  },
  "regime": {
-  "spy": 738.64,
-  "spy_vwap": 736.49,
-  "spy_day_pct": 0.42,
+  "spy": 738.97,
+  "spy_vwap": 736.53,
+  "spy_day_pct": 0.46,
   "bias": "up",
-  "time": "2026-12-01T11:03-05:00"
+  "time": "2026-12-01T11:08-05:00"
  },
  "scan": {
   "scanned": 189,
@@ -72,10 +72,10 @@
    "side": "long",
    "qty": 165.0,
    "entry": 120.1,
-   "price": 120.76,
-   "upl": 108.9,
-   "upl_pct": 0.5499999999999999,
-   "value": 19925.4,
+   "price": 120.47,
+   "upl": 61.05,
+   "upl_pct": 0.308,
+   "value": 19877.55,
    "stop": 119.81,
    "target": null,
    "opened": "10:13"
@@ -85,10 +85,10 @@
    "side": "long",
    "qty": 112.0,
    "entry": 176.179464,
-   "price": 180.15,
-   "upl": 444.700032,
-   "upl_pct": 2.254,
-   "value": 20176.8,
+   "price": 180.26,
+   "upl": 457.020032,
+   "upl_pct": 2.316,
+   "value": 20189.12,
    "stop": 175.22,
    "target": null,
    "opened": "09:53"
@@ -98,10 +98,10 @@
    "side": "long",
    "qty": 138.0,
    "entry": 143.454348,
-   "price": 143.8301,
-   "upl": 51.853776,
-   "upl_pct": 0.262,
-   "value": 19848.5538,
+   "price": 143.78,
+   "upl": 44.939976,
+   "upl_pct": 0.22699999999999998,
+   "value": 19841.64,
    "stop": 142.9,
    "target": null,
    "opened": "09:53"
@@ -121,7 +121,7 @@
    "score": 5.586,
    "tier": "main",
    "source": "scanner",
-   "price": 222.1,
+   "price": 222.81,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "SpaceX Data Center Deployment Deal"
@@ -139,7 +139,7 @@
    "score": 3.769,
    "tier": "main",
    "source": "core",
-   "price": 81.17,
+   "price": 81.175,
    "status": "ABOVE RANGE",
    "ai": "short",
    "catalyst": "Multi-billion Debt Offering Pricing"
@@ -157,7 +157,7 @@
    "score": 3.544,
    "tier": "main",
    "source": "scanner",
-   "price": 126.22,
+   "price": 125.93,
    "status": "ABOVE RANGE",
    "ai": "long",
    "catalyst": "NVIDIA AI Inference Collaboration"
@@ -175,7 +175,7 @@
    "score": 3.09,
    "tier": "main",
    "source": "core",
-   "price": 120.77,
+   "price": 120.58,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -193,7 +193,7 @@
    "score": 2.873,
    "tier": "main",
    "source": "core",
-   "price": 56.41,
+   "price": 56.405,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
@@ -211,7 +211,7 @@
    "score": 2.774,
    "tier": "main",
    "source": "core",
-   "price": 654.63,
+   "price": 653.425,
    "status": "ENTERED",
    "ai": "both",
    "catalyst": "Executive Leadership Appointment"
@@ -247,7 +247,7 @@
    "score": 2.628,
    "tier": "main",
    "source": "core",
-   "price": 302.5,
+   "price": 302.98,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "none"
@@ -265,8 +265,8 @@
    "score": 2.557,
    "tier": "main",
    "source": "core",
-   "price": 82.58,
-   "status": "ABOVE RANGE",
+   "price": 82.53,
+   "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
   },
@@ -283,7 +283,7 @@
    "score": 2.364,
    "tier": "main",
    "source": "core",
-   "price": 79.945,
+   "price": 79.88,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -301,7 +301,7 @@
    "score": 2.264,
    "tier": "main",
    "source": "core",
-   "price": 246.07,
+   "price": 245.59,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -319,8 +319,8 @@
    "score": 2.117,
    "tier": "main",
    "source": "core",
-   "price": 49.09,
-   "status": "WATCH",
+   "price": 49.065,
+   "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
   },
@@ -337,7 +337,7 @@
    "score": 2.11,
    "tier": "main",
    "source": "core",
-   "price": 194.97,
+   "price": 195.06,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -355,7 +355,7 @@
    "score": 2.049,
    "tier": "main",
    "source": "core",
-   "price": 143.84,
+   "price": 144.0,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -373,7 +373,7 @@
    "score": 1.683,
    "tier": "main",
    "source": "core",
-   "price": 180.16,
+   "price": 180.3,
    "status": "LONG",
    "ai": "long",
    "catalyst": "New Analyst Coverage and Partnership"
@@ -391,7 +391,7 @@
    "score": 1.679,
    "tier": "main",
    "source": "core",
-   "price": 661.02,
+   "price": 661.085,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -409,7 +409,7 @@
    "score": 1.66,
    "tier": "main",
    "source": "core",
-   "price": 86.785,
+   "price": 86.69,
    "status": "ENTERED",
    "ai": "both",
    "catalyst": "none"
@@ -427,7 +427,7 @@
    "score": 1.521,
    "tier": "main",
    "source": "core",
-   "price": 61.28,
+   "price": 61.49,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "HPE Fault-Tolerant Systems Launch"
@@ -445,7 +445,7 @@
    "score": 1.509,
    "tier": "main",
    "source": "core",
-   "price": 400.82,
+   "price": 400.95,
    "status": "ABOVE RANGE",
    "ai": "long",
    "catalyst": "NVIDIA AI Security Collaboration"
@@ -463,7 +463,7 @@
    "score": 1.508,
    "tier": "main",
    "source": "core",
-   "price": 65.695,
+   "price": 65.75,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Sally Beauty Advertising Partnership"
@@ -651,6 +651,10 @@
   {
    "t": "10:59",
    "v": 99455.23
+  },
+  {
+   "t": "11:03",
+   "v": 99527.79
   }
  ],
  "days": [
