@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-01T10:30:06-05:00",
+ "updated": "2026-12-01T10:34:19-05:00",
  "date": "2026-12-01",
  "market_open": true,
  "account": {
-  "equity": 99176.17,
+  "equity": 99234.07,
   "cash": 59266.51,
-  "buying_power": 301739.49,
+  "buying_power": 301926.79,
   "start_equity": 99257.51,
-  "day_pnl": -81.33999999999651,
-  "day_pnl_pct": -0.08194845911406734
+  "day_pnl": -23.439999999987776,
+  "day_pnl_pct": -0.02361534154945444
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -823.8300000000017,
-  "pct": -0.8238300000000032,
-  "spy_pct": -3.372056349873853
+  "pnl": -765.929999999993,
+  "pct": -0.7659299999999925,
+  "spy_pct": -3.195962994112711
  },
  "regime": {
-  "spy": 735.3,
-  "spy_vwap": 736.14,
-  "spy_day_pct": -0.03,
-  "bias": "down",
-  "time": "2026-12-01T10:30-05:00"
+  "spy": 736.64,
+  "spy_vwap": 736.15,
+  "spy_day_pct": 0.15,
+  "bias": "up",
+  "time": "2026-12-01T10:34-05:00"
  },
  "scan": {
   "scanned": 189,
@@ -72,10 +72,10 @@
    "side": "long",
    "qty": 165.0,
    "entry": 120.1,
-   "price": 120.19,
-   "upl": 14.85,
-   "upl_pct": 0.075,
-   "value": 19831.35,
+   "price": 120.375,
+   "upl": 45.375,
+   "upl_pct": 0.22899999999999998,
+   "value": 19861.875,
    "stop": 119.81,
    "target": null,
    "opened": "10:13"
@@ -85,10 +85,10 @@
    "side": "short",
    "qty": 30.0,
    "entry": 652.57,
-   "price": 653.8,
-   "upl": -36.9,
-   "upl_pct": -0.188,
-   "value": 19614.0,
+   "price": 653.45,
+   "upl": -26.4,
+   "upl_pct": -0.135,
+   "value": 19603.5,
    "stop": 655.88,
    "target": null,
    "opened": "09:53"
@@ -98,10 +98,10 @@
    "side": "long",
    "qty": 112.0,
    "entry": 176.179464,
-   "price": 177.54,
-   "upl": 152.380032,
-   "upl_pct": 0.772,
-   "value": 19884.48,
+   "price": 177.82,
+   "upl": 183.740032,
+   "upl_pct": 0.931,
+   "value": 19915.84,
    "stop": 175.22,
    "target": null,
    "opened": "09:53"
@@ -111,10 +111,10 @@
    "side": "long",
    "qty": 138.0,
    "entry": 143.454348,
-   "price": 143.535,
-   "upl": 11.129976,
-   "upl_pct": 0.055999999999999994,
-   "value": 19807.83,
+   "price": 143.43,
+   "upl": -3.360024,
+   "upl_pct": -0.017,
+   "value": 19793.34,
    "stop": 142.9,
    "target": null,
    "opened": "09:53"
@@ -134,7 +134,7 @@
    "score": 5.586,
    "tier": "main",
    "source": "scanner",
-   "price": 222.535,
+   "price": 224.595,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "SpaceX Data Center Deployment Deal"
@@ -152,7 +152,7 @@
    "score": 3.769,
    "tier": "main",
    "source": "core",
-   "price": 80.91,
+   "price": 80.945,
    "status": "ABOVE RANGE",
    "ai": "short",
    "catalyst": "Multi-billion Debt Offering Pricing"
@@ -170,7 +170,7 @@
    "score": 3.544,
    "tier": "main",
    "source": "scanner",
-   "price": 124.85,
+   "price": 126.64,
    "status": "ABOVE RANGE",
    "ai": "long",
    "catalyst": "NVIDIA AI Inference Collaboration"
@@ -188,7 +188,7 @@
    "score": 3.09,
    "tier": "main",
    "source": "core",
-   "price": 120.23,
+   "price": 120.375,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -206,8 +206,8 @@
    "score": 2.873,
    "tier": "main",
    "source": "core",
-   "price": 56.18,
-   "status": "BELOW RANGE",
+   "price": 56.28,
+   "status": "WATCH",
    "ai": "both",
    "catalyst": "none"
   },
@@ -224,7 +224,7 @@
    "score": 2.774,
    "tier": "main",
    "source": "core",
-   "price": 655.12,
+   "price": 653.41,
    "status": "SHORT",
    "ai": "both",
    "catalyst": "Executive Leadership Appointment"
@@ -242,7 +242,7 @@
    "score": 2.753,
    "tier": "main",
    "source": "core",
-   "price": 626.26,
+   "price": 625.73,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -260,7 +260,7 @@
    "score": 2.628,
    "tier": "main",
    "source": "core",
-   "price": 297.63,
+   "price": 299.12,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "none"
@@ -278,8 +278,8 @@
    "score": 2.557,
    "tier": "main",
    "source": "core",
-   "price": 82.535,
-   "status": "WATCH",
+   "price": 82.63,
+   "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "none"
   },
@@ -296,7 +296,7 @@
    "score": 2.364,
    "tier": "main",
    "source": "core",
-   "price": 80.08,
+   "price": 80.05,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -314,7 +314,7 @@
    "score": 2.264,
    "tier": "main",
    "source": "core",
-   "price": 249.095,
+   "price": 250.505,
    "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -332,7 +332,7 @@
    "score": 2.117,
    "tier": "main",
    "source": "core",
-   "price": 48.98,
+   "price": 49.045,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -350,7 +350,7 @@
    "score": 2.11,
    "tier": "main",
    "source": "core",
-   "price": 193.39,
+   "price": 193.87,
    "status": "SKIPPED SIDE CAP",
    "ai": "both",
    "catalyst": "Analyst Price Target Adjustment"
@@ -368,7 +368,7 @@
    "score": 2.049,
    "tier": "main",
    "source": "core",
-   "price": 143.835,
+   "price": 143.44,
    "status": "LONG",
    "ai": "both",
    "catalyst": "none"
@@ -386,7 +386,7 @@
    "score": 1.683,
    "tier": "main",
    "source": "core",
-   "price": 177.58,
+   "price": 177.97,
    "status": "LONG",
    "ai": "long",
    "catalyst": "New Analyst Coverage and Partnership"
@@ -404,7 +404,7 @@
    "score": 1.679,
    "tier": "main",
    "source": "core",
-   "price": 662.71,
+   "price": 662.81,
    "status": "BELOW RANGE",
    "ai": "both",
    "catalyst": "none"
@@ -422,7 +422,7 @@
    "score": 1.66,
    "tier": "main",
    "source": "core",
-   "price": 86.33,
+   "price": 87.0,
    "status": "ENTERED",
    "ai": "both",
    "catalyst": "none"
@@ -440,8 +440,8 @@
    "score": 1.521,
    "tier": "main",
    "source": "core",
-   "price": 60.16,
-   "status": "WATCH",
+   "price": 60.705,
+   "status": "ABOVE RANGE",
    "ai": "both",
    "catalyst": "HPE Fault-Tolerant Systems Launch"
   },
@@ -458,8 +458,8 @@
    "score": 1.509,
    "tier": "main",
    "source": "core",
-   "price": 396.54,
-   "status": "WATCH",
+   "price": 399.11,
+   "status": "ABOVE RANGE",
    "ai": "long",
    "catalyst": "NVIDIA AI Security Collaboration"
   },
@@ -476,7 +476,7 @@
    "score": 1.508,
    "tier": "main",
    "source": "core",
-   "price": 65.455,
+   "price": 65.53,
    "status": "WATCH",
    "ai": "both",
    "catalyst": "Sally Beauty Advertising Partnership"
@@ -632,6 +632,10 @@
   {
    "t": "10:25",
    "v": 99216.64
+  },
+  {
+   "t": "10:30",
+   "v": 99180.65
   }
  ],
  "days": [
