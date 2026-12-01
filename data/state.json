@@ -291,11 +291,11 @@
     "small_tracked": 1
   },
   "regime": {
-    "spy": 738.63,
-    "spy_vwap": 737.08,
-    "spy_day_pct": 0.42,
+    "spy": 738.495,
+    "spy_vwap": 737.09,
+    "spy_day_pct": 0.4,
     "bias": "up",
-    "time": "2026-12-01T12:42-05:00"
+    "time": "2026-12-01T12:46-05:00"
   },
   "ai": {
     "done": true,
@@ -413,7 +413,8 @@
     "BE",
     "SNOW",
     "CRM",
-    "C"
+    "C",
+    "CBRS"
   ],
   "signals": [
     {
@@ -527,34 +528,48 @@
       "action": "entered",
       "reason": "",
       "market": "down"
+    },
+    {
+      "time": "2026-12-01T12:45-05:00",
+      "symbol": "CBRS",
+      "side": "long",
+      "price": 121.27,
+      "stop": 120.01,
+      "target": null,
+      "qty": 163,
+      "or_high": 118.98,
+      "or_low": 112.4,
+      "action": "order_error",
+      "reason": "422 {\"base_price\":\"119.5998\",\"code\":42210000,\"message\":\"stop_loss.stop_price must be \\u003c= base_price - 0.01\"}",
+      "market": "up"
     }
   ],
   "shortable": {
     "DE": true
   },
   "last_prices": {
-    "SPY": 738.63,
-    "PLTR": 179.96,
-    "ABTC": 6.045,
-    "CRM": 193.62,
-    "C": 119.845,
-    "MRNA": 242.01,
-    "MSTR": 86.35,
-    "INTC": 62.29,
-    "OXY": 56.25,
-    "BAC": 48.92,
-    "SPOT": 627.15,
-    "UBER": 65.59,
-    "CBRS": 124.17,
-    "TLT": 79.955,
-    "DE": 657.02,
-    "WFC": 82.3,
-    "MA": 662.43,
-    "PANW": 395.855,
-    "BE": 225.48,
+    "XYZ": 80.355,
+    "ABTC": 6.0,
+    "TLT": 79.97,
     "USO": 143.15,
-    "XYZ": 80.345,
-    "SNOW": 302.07
+    "OXY": 56.345,
+    "PLTR": 179.45,
+    "BAC": 48.91,
+    "WFC": 82.24,
+    "SPOT": 627.36,
+    "SNOW": 301.575,
+    "C": 119.955,
+    "INTC": 62.08,
+    "CBRS": 116.79,
+    "CRM": 193.585,
+    "MA": 663.195,
+    "UBER": 65.635,
+    "MSTR": 85.865,
+    "BE": 225.85,
+    "MRNA": 241.64,
+    "DE": 656.75,
+    "PANW": 395.05,
+    "SPY": 738.495
   },
   "halted": false,
   "eod_done": false,
