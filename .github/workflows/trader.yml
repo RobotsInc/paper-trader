@@ -54,7 +54,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          AI_FILTER: ${{ vars.AI_FILTER || 'on' }}
+          AI_FILTER: "off"  # AI news filter off since 2026-12-01; to re-enable, set back to the vars.AI_FILTER || 'on' expression
           AI_MODEL: ${{ vars.AI_MODEL || 'auto' }}
         run: python bot/trader.py "${{ github.event.inputs.mode || 'run' }}"
 
