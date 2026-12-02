@@ -66,3 +66,10 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-01,CRM,long,skipped_side_cap,already 3 longs,193.83,193.03,stop,102,-81.6,-1.0
 2026-12-01,CBRS,long,order_error,"422 {""base_price"":""119.5998"",""code"":42210000,""message"":""stop_loss.stop_price must be \u003c= base_price - 0.01""}",121.27,120.01,stop,163,-205.38,-1.0
 2026-12-01,XYZ,long,blocked_by_ai,AI short: Large debt offering weighing heavily on sentiment.,79.165,79.67,time_exit,250,126.25,1.42
+2026-12-02,AMZN,short,skipped_side_cap,already 3 shorts,263.71,264.73,stop,75,-76.5,-1.0
+2026-12-02,DIS,short,skipped_side_cap,already 3 shorts,129.45,129.79,stop,153,-52.02,-1.0
+2026-12-02,CRM,long,skipped_side_cap,already 3 longs,195.585,194.79,stop,101,-80.3,-1.0
+2026-12-02,BA,long,skipped_side_cap,already 3 longs,175.29,174.8,stop,113,-55.37,-1.0
+2026-12-02,XYZ,long,skipped_side_cap,already 3 longs,80.9,80.54,stop,246,-88.56,-1.0
+2026-12-02,AMGN,long,skipped_side_cap,already 3 longs,483.15,481.9,stop,41,-51.25,-1.0
+2026-12-02,LLY,long,skipped_side_cap,already 3 longs,1418.18,1414.39,stop,14,-53.06,-1.0
