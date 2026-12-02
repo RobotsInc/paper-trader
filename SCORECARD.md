@@ -33,7 +33,7 @@ The AI blocked 9 trade(s) the rules wanted. Simulated outcome of those trades: $
 
 ## Small-cap experiment ($5-$10 stocks: tracked, not traded)
 
-Real bid-ask spread at signal time, main list: median **0.073%** over 143 signals (the backtest assumed 0.06% round trip).
+Real bid-ask spread at signal time, main list: median **0.074%** over 157 signals (the backtest assumed 0.06% round trip).
 Real spread, small caps: median **0.376%**.
 
 | | Signals | Avg R before costs | Avg R after the spread | Won (after spread) |
