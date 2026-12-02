@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 737.675,
-    "spy_vwap": 738.11,
-    "spy_day_pct": -0.04,
+    "spy": 737.71,
+    "spy_vwap": 737.91,
+    "spy_day_pct": -0.03,
     "bias": "down",
-    "time": "2026-12-02T09:39-05:00"
+    "time": "2026-12-02T09:43-05:00"
   },
   "ai": {
     "done": true,
@@ -313,7 +313,8 @@
     "C",
     "MRVL",
     "CRM",
-    "BA"
+    "BA",
+    "XYZ"
   ],
   "signals": [
     {
@@ -455,6 +456,20 @@
       "action": "skipped_side_cap",
       "reason": "already 3 longs",
       "market": "down"
+    },
+    {
+      "time": "2026-12-02T09:41-05:00",
+      "symbol": "XYZ",
+      "side": "long",
+      "price": 80.9,
+      "stop": 80.54,
+      "target": null,
+      "qty": 246,
+      "or_high": 80.84,
+      "or_low": 79.98,
+      "action": "skipped_side_cap",
+      "reason": "already 3 longs",
+      "market": "up"
     }
   ],
   "shortable": {
@@ -463,27 +478,27 @@
     "APP": true
   },
   "last_prices": {
-    "DIS": 129.5,
-    "RKT": 15.81,
-    "XYZ": 80.63,
-    "AMGN": 477.51,
-    "MRVL": 151.98,
-    "LLY": 1405.33,
-    "DIA": 510.71,
-    "C": 119.83,
-    "PINS": 21.55,
-    "META": 648.42,
-    "SPY": 737.675,
-    "SNOW": 297.12,
-    "CRM": 195.26,
-    "MCD": 272.94,
-    "AFRM": 65.24,
-    "AAPL": 351.42,
-    "APP": 422.425,
-    "SLB": 49.31,
-    "BA": 175.29,
-    "TTD": 15.11,
-    "AMZN": 264.405
+    "META": 649.095,
+    "DIA": 512.195,
+    "XYZ": 80.92,
+    "CRM": 195.33,
+    "PINS": 21.505,
+    "C": 120.32,
+    "APP": 419.92,
+    "BA": 175.91,
+    "SNOW": 295.93,
+    "TTD": 15.19,
+    "AMGN": 481.6,
+    "LLY": 1412.91,
+    "AAPL": 350.305,
+    "MCD": 272.95,
+    "RKT": 15.875,
+    "DIS": 129.54,
+    "SLB": 49.21,
+    "AMZN": 264.44,
+    "SPY": 737.71,
+    "AFRM": 65.63,
+    "MRVL": 151.08
   },
   "halted": false,
   "eod_done": false,
