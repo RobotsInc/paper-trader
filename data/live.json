@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-03T09:38:15-05:00",
+ "updated": "2026-12-03T09:42:26-05:00",
  "date": "2026-12-03",
  "market_open": true,
  "account": {
-  "equity": 98397.1,
-  "cash": 39333.7,
-  "buying_power": 322712.31,
+  "equity": 97813.56,
+  "cash": 78160.88,
+  "buying_power": 367671.01,
   "start_equity": 98378.87,
-  "day_pnl": 18.230000000010477,
-  "day_pnl_pct": 0.018530401904404137
+  "day_pnl": -565.3099999999977,
+  "day_pnl_pct": -0.5746254251548066
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -1602.8999999999942,
-  "pct": -1.602899999999996,
-  "spy_pct": -3.456160639192607
+  "pnl": -2186.4400000000023,
+  "pct": -2.1864400000000006,
+  "spy_pct": -3.4246215306980687
  },
  "regime": {
-  "spy": 734.66,
-  "spy_vwap": 733.7,
-  "spy_day_pct": 0.21,
+  "spy": 734.9,
+  "spy_vwap": 734.13,
+  "spy_day_pct": 0.24,
   "bias": "up",
-  "time": "2026-12-03T09:38-05:00"
+  "time": "2026-12-03T09:42-05:00"
  },
  "scan": {
   "scanned": 180,
@@ -43,40 +43,14 @@
  },
  "positions": [
   {
-   "symbol": "COIN",
-   "side": "long",
-   "qty": 199.0,
-   "entry": 98.949598,
-   "price": 99.525,
-   "upl": 114.504998,
-   "upl_pct": 0.582,
-   "value": 19805.475,
-   "stop": 97.89,
-   "target": null,
-   "opened": "09:36"
-  },
-  {
-   "symbol": "TXN",
-   "side": "long",
-   "qty": 68.0,
-   "entry": 289.35,
-   "price": 287.79,
-   "upl": -106.08,
-   "upl_pct": -0.539,
-   "value": 19569.72,
-   "stop": 287.26,
-   "target": null,
-   "opened": "09:36"
-  },
-  {
    "symbol": "WFC",
    "side": "long",
    "qty": 245.0,
    "entry": 80.32,
-   "price": 80.36,
-   "upl": 9.8,
-   "upl_pct": 0.05,
-   "value": 19688.2,
+   "price": 80.215,
+   "upl": -25.725,
+   "upl_pct": -0.131,
+   "value": 19652.675,
    "stop": 80.05,
    "target": null,
    "opened": "09:37"
@@ -96,8 +70,8 @@
    "score": 18.675,
    "tier": "main",
    "source": "scanner",
-   "price": 10.19,
-   "status": "WATCH",
+   "price": 9.82,
+   "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -114,7 +88,7 @@
    "score": 10.59,
    "tier": "main",
    "source": "core",
-   "price": 262.85,
+   "price": 263.19,
    "status": "ORDER ERROR",
    "ai": "",
    "catalyst": ""
@@ -132,7 +106,7 @@
    "score": 10.486,
    "tier": "main",
    "source": "core",
-   "price": 172.18,
+   "price": 172.045,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -150,7 +124,7 @@
    "score": 8.344,
    "tier": "main",
    "source": "core",
-   "price": 292.6,
+   "price": 288.4,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -168,8 +142,8 @@
    "score": 8.052,
    "tier": "main",
    "source": "scanner",
-   "price": 31.36,
-   "status": "WATCH",
+   "price": 30.62,
+   "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -186,7 +160,7 @@
    "score": 6.832,
    "tier": "main",
    "source": "scanner",
-   "price": 11.18,
+   "price": 10.845,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -204,7 +178,7 @@
    "score": 5.395,
    "tier": "main",
    "source": "core",
-   "price": 461.44,
+   "price": 462.71,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -222,8 +196,8 @@
    "score": 4.982,
    "tier": "main",
    "source": "core",
-   "price": 288.43,
-   "status": "LONG",
+   "price": 287.53,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -240,7 +214,7 @@
    "score": 4.76,
    "tier": "main",
    "source": "core",
-   "price": 271.39,
+   "price": 269.43,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -258,7 +232,7 @@
    "score": 3.829,
    "tier": "main",
    "source": "core",
-   "price": 73.525,
+   "price": 72.9,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -276,7 +250,7 @@
    "score": 3.665,
    "tier": "main",
    "source": "core",
-   "price": 85.51,
+   "price": 85.24,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -312,8 +286,8 @@
    "score": 3.325,
    "tier": "main",
    "source": "core",
-   "price": 99.37,
-   "status": "LONG",
+   "price": 98.89,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -330,7 +304,7 @@
    "score": 3.313,
    "tier": "main",
    "source": "core",
-   "price": 481.88,
+   "price": 482.12,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -348,7 +322,7 @@
    "score": 3.174,
    "tier": "main",
    "source": "core",
-   "price": 301.955,
+   "price": 299.025,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -366,7 +340,7 @@
    "score": 3.059,
    "tier": "main",
    "source": "core",
-   "price": 374.1,
+   "price": 368.65,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -384,8 +358,8 @@
    "score": 2.626,
    "tier": "main",
    "source": "scanner",
-   "price": 30.28,
-   "status": "WATCH",
+   "price": 29.995,
+   "status": "SKIPPED CORRELATED",
    "ai": "",
    "catalyst": ""
   },
@@ -402,7 +376,7 @@
    "score": 2.563,
    "tier": "main",
    "source": "core",
-   "price": 659.88,
+   "price": 659.6,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -420,7 +394,7 @@
    "score": 2.536,
    "tier": "main",
    "source": "core",
-   "price": 71.18,
+   "price": 71.02,
    "status": "SKIPPED CORRELATED",
    "ai": "",
    "catalyst": ""
@@ -438,13 +412,41 @@
    "score": 2.109,
    "tier": "main",
    "source": "core",
-   "price": 242.4,
-   "status": "WATCH",
+   "price": 242.73,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   }
  ],
  "signals": [
+  {
+   "time": "2026-12-03T09:39-05:00",
+   "symbol": "IBIT",
+   "side": "long",
+   "price": 30.3,
+   "stop": 30.11,
+   "target": null,
+   "qty": 647,
+   "or_high": 30.29,
+   "or_low": 29.82,
+   "action": "skipped_correlated",
+   "reason": "same group as COIN (crypto)",
+   "market": "up"
+  },
+  {
+   "time": "2026-12-03T09:38-05:00",
+   "symbol": "MRNA",
+   "side": "short",
+   "price": 241.73,
+   "stop": 243.29,
+   "target": null,
+   "qty": 81,
+   "or_high": 247.6,
+   "or_low": 241.78,
+   "action": "entered",
+   "reason": "",
+   "market": "up"
+  },
   {
    "time": "2026-12-03T09:38-05:00",
    "symbol": "ZS",
@@ -566,6 +568,10 @@
   {
    "t": "09:34",
    "v": 98378.87
+  },
+  {
+   "t": "09:38",
+   "v": 98413.11
   }
  ],
  "days": [

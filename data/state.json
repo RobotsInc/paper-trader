@@ -291,11 +291,11 @@
     "small_tracked": 2
   },
   "regime": {
-    "spy": 734.66,
-    "spy_vwap": 733.7,
-    "spy_day_pct": 0.21,
+    "spy": 734.9,
+    "spy_vwap": 734.13,
+    "spy_day_pct": 0.24,
     "bias": "up",
-    "time": "2026-12-03T09:38-05:00"
+    "time": "2026-12-03T09:42-05:00"
   },
   "ai": {
     "done": true,
@@ -311,7 +311,9 @@
     "WFC",
     "PANW",
     "CRWD",
-    "ZS"
+    "ZS",
+    "MRNA",
+    "IBIT"
   ],
   "signals": [
     {
@@ -425,35 +427,64 @@
       "action": "skipped_side_cap",
       "reason": "already 3 longs",
       "market": "up"
+    },
+    {
+      "time": "2026-12-03T09:38-05:00",
+      "symbol": "MRNA",
+      "side": "short",
+      "price": 241.73,
+      "stop": 243.29,
+      "target": null,
+      "qty": 81,
+      "or_high": 247.6,
+      "or_low": 241.78,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-03T09:39-05:00",
+      "symbol": "IBIT",
+      "side": "long",
+      "price": 30.3,
+      "stop": 30.11,
+      "target": null,
+      "qty": 647,
+      "or_high": 30.29,
+      "or_low": 29.82,
+      "action": "skipped_correlated",
+      "reason": "same group as COIN (crypto)",
+      "market": "up"
     }
   ],
   "shortable": {
-    "IBM": true
+    "IBM": true,
+    "MRNA": true
   },
   "last_prices": {
-    "ZS": 301.955,
-    "TXN": 288.43,
-    "QBTS": 10.19,
+    "IBM": 263.19,
+    "MARA": 5.755,
+    "MRNA": 242.73,
+    "TXN": 287.53,
+    "NET": 368.65,
+    "AI": 7.96,
+    "IBIT": 29.995,
+    "SNOW": 288.4,
+    "ZS": 299.025,
+    "RGTI": 10.845,
     "WFC": 80.245,
-    "COIN": 99.37,
-    "AI": 8.02,
-    "PANW": 461.44,
-    "MARA": 5.835,
-    "NOW": 85.51,
-    "NET": 374.1,
-    "RGTI": 11.18,
-    "SNOW": 292.6,
-    "AMGN": 481.88,
-    "MSTR": 73.525,
-    "MRNA": 242.4,
-    "IBM": 262.85,
-    "IONQ": 31.36,
-    "IBIT": 30.28,
-    "CRM": 172.18,
-    "SPY": 734.66,
-    "MA": 659.88,
-    "HOOD": 71.18,
-    "CRWD": 271.39
+    "SPY": 734.9,
+    "COIN": 98.89,
+    "CRWD": 269.43,
+    "MA": 659.6,
+    "CRM": 172.045,
+    "QBTS": 9.82,
+    "NOW": 85.24,
+    "HOOD": 71.02,
+    "AMGN": 482.12,
+    "IONQ": 30.62,
+    "PANW": 462.71,
+    "MSTR": 72.9
   },
   "halted": false,
   "eod_done": false,
@@ -499,6 +530,17 @@
       "relvol": 6.29,
       "gap_pct": 7.55,
       "iex_spread_pct": 0.251
+    },
+    {
+      "time": "2026-12-03T09:42:26-05:00",
+      "symbol": "MARA",
+      "side": "short",
+      "price": 5.755,
+      "stop": 5.8217,
+      "atr": 0.667,
+      "relvol": 6.65,
+      "gap_pct": 0.51,
+      "iex_spread_pct": 0.174
     }
   ],
   "small_scored": false,
