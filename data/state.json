@@ -291,11 +291,11 @@
     "small_tracked": 2
   },
   "regime": {
-    "spy": 735.88,
-    "spy_vwap": 735.23,
+    "spy": 735.905,
+    "spy_vwap": 735.24,
     "spy_day_pct": 0.38,
     "bias": "up",
-    "time": "2026-12-03T10:45-05:00"
+    "time": "2026-12-03T10:49-05:00"
   },
   "ai": {
     "done": true,
@@ -320,7 +320,8 @@
     "AMGN",
     "IONQ",
     "RGTI",
-    "QBTS"
+    "QBTS",
+    "NET"
   ],
   "signals": [
     {
@@ -560,6 +561,20 @@
       "action": "entered",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-03T10:49-05:00",
+      "symbol": "NET",
+      "side": "long",
+      "price": 378.305,
+      "stop": 375.96,
+      "target": null,
+      "qty": 51,
+      "or_high": 377.785,
+      "or_low": 366.74,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
@@ -570,29 +585,29 @@
     "AMGN": true
   },
   "last_prices": {
-    "CRWD": 274.09,
-    "AMGN": 479.815,
-    "MARA": 5.89,
-    "SPY": 735.88,
-    "IBIT": 30.72,
-    "IONQ": 34.19,
-    "HOOD": 73.45,
-    "AI": 8.135,
-    "MRNA": 237.56,
-    "CRM": 172.865,
-    "MSTR": 73.31,
-    "PANW": 472.0,
-    "WFC": 80.28,
-    "TXN": 291.93,
-    "NET": 376.71,
-    "MA": 661.85,
-    "NOW": 85.735,
-    "ZS": 304.82,
-    "COIN": 99.58,
-    "QBTS": 10.84,
-    "IBM": 271.7,
-    "RGTI": 11.94,
-    "SNOW": 286.355
+    "WFC": 80.43,
+    "QBTS": 10.795,
+    "ZS": 305.04,
+    "NOW": 85.57,
+    "AI": 8.115,
+    "RGTI": 11.91,
+    "CRM": 172.96,
+    "AMGN": 478.43,
+    "CRWD": 273.95,
+    "MRNA": 237.11,
+    "MSTR": 73.34,
+    "IBIT": 30.81,
+    "IONQ": 34.015,
+    "PANW": 470.245,
+    "SNOW": 284.17,
+    "COIN": 98.935,
+    "HOOD": 73.07,
+    "MARA": 5.9,
+    "NET": 378.305,
+    "IBM": 272.29,
+    "SPY": 735.905,
+    "TXN": 291.62,
+    "MA": 662.51
   },
   "halted": false,
   "eod_done": false,
