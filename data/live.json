@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-03T15:11:22-05:00",
+ "updated": "2026-12-03T15:15:25-05:00",
  "date": "2026-12-03",
  "market_open": true,
  "account": {
-  "equity": 96852.59,
-  "cash": 58077.44,
-  "buying_power": 340880.18,
+  "equity": 96383.58,
+  "cash": 96383.58,
+  "buying_power": 385534.32,
   "start_equity": 98378.87,
-  "day_pnl": -1526.2799999999988,
-  "day_pnl_pct": -1.5514307086470946
+  "day_pnl": -1995.2899999999936,
+  "day_pnl_pct": -2.0281692603299817
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,8 +16,8 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -3147.4100000000035,
-  "pct": -3.147410000000006,
+  "pnl": -3616.4199999999983,
+  "pct": -3.616419999999998,
   "spy_pct": -3.036953322119429
  },
  "regime": {
@@ -41,34 +41,7 @@
   "error": null,
   "flags": []
  },
- "positions": [
-  {
-   "symbol": "NET",
-   "side": "long",
-   "qty": 51.0,
-   "entry": 378.49,
-   "price": 376.41,
-   "upl": -106.08,
-   "upl_pct": -0.5499999999999999,
-   "value": 19196.91,
-   "stop": 375.96,
-   "target": null,
-   "opened": "10:49"
-  },
-  {
-   "symbol": "QBTS",
-   "side": "long",
-   "qty": 1854.0,
-   "entry": 10.444228,
-   "price": 10.56,
-   "upl": 214.641288,
-   "upl_pct": 1.1079999999999999,
-   "value": 19578.24,
-   "stop": 10.35,
-   "target": null,
-   "opened": "10:16"
-  }
- ],
+ "positions": [],
  "universe": [
   {
    "symbol": "QBTS",
@@ -84,7 +57,7 @@
    "tier": "main",
    "source": "scanner",
    "price": 10.58,
-   "status": "LONG",
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -354,7 +327,7 @@
    "tier": "main",
    "source": "core",
    "price": 379.71,
-   "status": "LONG",
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -1013,6 +986,10 @@
   {
    "t": "15:07",
    "v": 96945.62
+  },
+  {
+   "t": "15:11",
+   "v": 96859.39
   }
  ],
  "days": [
