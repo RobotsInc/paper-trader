@@ -73,3 +73,9 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-02,XYZ,long,skipped_side_cap,already 3 longs,80.9,80.54,stop,246,-88.56,-1.0
 2026-12-02,AMGN,long,skipped_side_cap,already 3 longs,483.15,481.9,stop,41,-51.25,-1.0
 2026-12-02,LLY,long,skipped_side_cap,already 3 longs,1418.18,1414.39,stop,14,-53.06,-1.0
+2026-12-03,IBM,short,order_error,"422 {""base_price"":""262.8"",""code"":42210000,""message"":""stop_loss.stop_price must be \u003e= base_price + 0.01""}",261.74,262.52,stop,75,-58.5,-1.0
+2026-12-03,HOOD,long,skipped_correlated,same group as COIN (crypto),71.11,70.61,stop,276,-138.0,-1.0
+2026-12-03,PANW,long,skipped_side_cap,already 3 longs,461.44,458.88,stop,42,-107.52,-1.0
+2026-12-03,CRWD,long,skipped_side_cap,already 3 longs,271.39,269.71,stop,72,-120.96,-1.0
+2026-12-03,ZS,long,skipped_side_cap,already 3 longs,301.955,300.09,stop,65,-121.23,-1.0
+2026-12-03,IBIT,long,skipped_correlated,same group as COIN (crypto),30.3,30.11,stop,647,-122.93,-1.0
