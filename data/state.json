@@ -291,11 +291,11 @@
     "small_tracked": 2
   },
   "regime": {
-    "spy": 734.87,
-    "spy_vwap": 734.27,
-    "spy_day_pct": 0.24,
+    "spy": 735.45,
+    "spy_vwap": 734.33,
+    "spy_day_pct": 0.32,
     "bias": "up",
-    "time": "2026-12-03T09:50-05:00"
+    "time": "2026-12-03T09:54-05:00"
   },
   "ai": {
     "done": true,
@@ -314,7 +314,9 @@
     "ZS",
     "MRNA",
     "IBIT",
-    "MSTR"
+    "MSTR",
+    "SNOW",
+    "CRM"
   ],
   "signals": [
     {
@@ -470,37 +472,66 @@
       "action": "entered",
       "reason": "",
       "market": "down"
+    },
+    {
+      "time": "2026-12-03T09:52-05:00",
+      "symbol": "SNOW",
+      "side": "short",
+      "price": 285.75,
+      "stop": 287.43,
+      "target": null,
+      "qty": 68,
+      "or_high": 307.67,
+      "or_low": 285.91,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-03T09:54-05:00",
+      "symbol": "CRM",
+      "side": "long",
+      "price": 172.66,
+      "stop": 171.71,
+      "target": null,
+      "qty": 112,
+      "or_high": 172.415,
+      "or_low": 167.9,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
     "IBM": true,
     "MRNA": true,
-    "MSTR": true
+    "MSTR": true,
+    "SNOW": true
   },
   "last_prices": {
-    "SPY": 734.87,
-    "RGTI": 10.87,
-    "PANW": 458.62,
-    "MARA": 5.725,
-    "MSTR": 71.095,
-    "MA": 660.82,
-    "ZS": 295.23,
-    "IBIT": 29.57,
-    "COIN": 97.85,
-    "QBTS": 9.91,
-    "AMGN": 483.905,
-    "IBM": 266.13,
-    "CRWD": 265.305,
-    "TXN": 288.58,
-    "HOOD": 71.24,
-    "AI": 8.05,
-    "SNOW": 287.79,
-    "CRM": 170.215,
-    "IONQ": 30.985,
-    "NOW": 84.77,
-    "WFC": 80.1,
-    "MRNA": 236.36,
-    "NET": 366.83
+    "WFC": 80.27,
+    "CRWD": 268.53,
+    "IBIT": 29.72,
+    "TXN": 289.33,
+    "PANW": 461.04,
+    "AI": 8.0,
+    "QBTS": 10.14,
+    "MA": 660.77,
+    "IONQ": 31.72,
+    "HOOD": 72.0,
+    "SPY": 735.45,
+    "MARA": 5.79,
+    "RGTI": 11.1,
+    "NET": 371.12,
+    "ZS": 297.31,
+    "SNOW": 287.88,
+    "MRNA": 237.84,
+    "COIN": 98.43,
+    "NOW": 85.33,
+    "MSTR": 71.27,
+    "IBM": 268.32,
+    "AMGN": 482.09,
+    "CRM": 172.66
   },
   "halted": false,
   "eod_done": false,
