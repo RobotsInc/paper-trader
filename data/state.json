@@ -291,11 +291,11 @@
     "small_tracked": 2
   },
   "regime": {
-    "spy": 735.45,
-    "spy_vwap": 734.33,
-    "spy_day_pct": 0.32,
+    "spy": 735.56,
+    "spy_vwap": 734.51,
+    "spy_day_pct": 0.33,
     "bias": "up",
-    "time": "2026-12-03T09:54-05:00"
+    "time": "2026-12-03T09:59-05:00"
   },
   "ai": {
     "done": true,
@@ -316,7 +316,9 @@
     "IBIT",
     "MSTR",
     "SNOW",
-    "CRM"
+    "CRM",
+    "AMGN",
+    "IONQ"
   ],
   "signals": [
     {
@@ -500,38 +502,67 @@
       "action": "entered",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-03T09:57-05:00",
+      "symbol": "AMGN",
+      "side": "short",
+      "price": 480.6,
+      "stop": 481.85,
+      "target": null,
+      "qty": 40,
+      "or_high": 484.135,
+      "or_low": 481.17,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-03T09:58-05:00",
+      "symbol": "IONQ",
+      "side": "long",
+      "price": 32.47,
+      "stop": 32.2,
+      "target": null,
+      "qty": 599,
+      "or_high": 32.43,
+      "or_low": 30.89,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
     "IBM": true,
     "MRNA": true,
     "MSTR": true,
-    "SNOW": true
+    "SNOW": true,
+    "AMGN": true
   },
   "last_prices": {
-    "WFC": 80.27,
-    "CRWD": 268.53,
-    "IBIT": 29.72,
-    "TXN": 289.33,
-    "PANW": 461.04,
-    "AI": 8.0,
-    "QBTS": 10.14,
-    "MA": 660.77,
-    "IONQ": 31.72,
-    "HOOD": 72.0,
-    "SPY": 735.45,
-    "MARA": 5.79,
-    "RGTI": 11.1,
-    "NET": 371.12,
-    "ZS": 297.31,
-    "SNOW": 287.88,
-    "MRNA": 237.84,
-    "COIN": 98.43,
-    "NOW": 85.33,
-    "MSTR": 71.27,
-    "IBM": 268.32,
-    "AMGN": 482.09,
-    "CRM": 172.66
+    "MSTR": 71.7,
+    "SPY": 735.56,
+    "AMGN": 480.2,
+    "CRWD": 270.97,
+    "COIN": 98.5,
+    "WFC": 80.34,
+    "MRNA": 236.74,
+    "IBM": 268.41,
+    "QBTS": 10.27,
+    "ZS": 301.04,
+    "PANW": 467.04,
+    "NOW": 85.7,
+    "MA": 659.29,
+    "RGTI": 11.375,
+    "HOOD": 71.905,
+    "CRM": 173.14,
+    "TXN": 290.15,
+    "AI": 8.1,
+    "IBIT": 29.895,
+    "IONQ": 32.65,
+    "NET": 371.81,
+    "SNOW": 290.27,
+    "MARA": 5.87
   },
   "halted": false,
   "eod_done": false,

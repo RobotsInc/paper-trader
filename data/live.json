@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-03T09:54:58-05:00",
+ "updated": "2026-12-03T09:59:09-05:00",
  "date": "2026-12-03",
  "market_open": true,
  "account": {
-  "equity": 97439.47,
-  "cash": 117045.59,
-  "buying_power": 311591.48,
+  "equity": 97400.22,
+  "cash": 77670.15,
+  "buying_power": 319840.96,
   "start_equity": 98378.87,
-  "day_pnl": -939.3999999999942,
-  "day_pnl_pct": -0.9548798436086914
+  "day_pnl": -978.6499999999942,
+  "day_pnl_pct": -0.994776622256377
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -2560.529999999999,
-  "pct": -2.560529999999994,
-  "spy_pct": -3.3523444070647557
+  "pnl": -2599.779999999999,
+  "pct": -2.599779999999996,
+  "spy_pct": -3.337888982338111
  },
  "regime": {
-  "spy": 735.45,
-  "spy_vwap": 734.33,
-  "spy_day_pct": 0.32,
+  "spy": 735.56,
+  "spy_vwap": 734.51,
+  "spy_day_pct": 0.33,
   "bias": "up",
-  "time": "2026-12-03T09:54-05:00"
+  "time": "2026-12-03T09:59-05:00"
  },
  "scan": {
   "scanned": 180,
@@ -43,17 +43,43 @@
  },
  "positions": [
   {
-   "symbol": "MSTR",
+   "symbol": "AMGN",
    "side": "short",
-   "qty": 275.0,
-   "entry": 70.71,
-   "price": 71.34,
-   "upl": -173.25,
-   "upl_pct": -0.8909999999999999,
-   "value": 19618.5,
-   "stop": 71.83,
+   "qty": 40.0,
+   "entry": 480.47925,
+   "price": 480.04,
+   "upl": 17.57,
+   "upl_pct": 0.091,
+   "value": 19201.6,
+   "stop": 481.85,
    "target": null,
-   "opened": "09:45"
+   "opened": "09:57"
+  },
+  {
+   "symbol": "CRM",
+   "side": "long",
+   "qty": 112.0,
+   "entry": 172.750893,
+   "price": 172.985,
+   "upl": 26.219984,
+   "upl_pct": 0.136,
+   "value": 19374.32,
+   "stop": 171.71,
+   "target": null,
+   "opened": "09:54"
+  },
+  {
+   "symbol": "IONQ",
+   "side": "long",
+   "qty": 599.0,
+   "entry": 32.520049,
+   "price": 32.65,
+   "upl": 77.840649,
+   "upl_pct": 0.4,
+   "value": 19557.35,
+   "stop": 32.2,
+   "target": null,
+   "opened": "09:58"
   }
  ],
  "universe": [
@@ -70,7 +96,7 @@
    "score": 18.675,
    "tier": "main",
    "source": "scanner",
-   "price": 10.14,
+   "price": 10.27,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -88,7 +114,7 @@
    "score": 10.59,
    "tier": "main",
    "source": "core",
-   "price": 268.32,
+   "price": 268.41,
    "status": "ORDER ERROR",
    "ai": "",
    "catalyst": ""
@@ -106,8 +132,8 @@
    "score": 10.486,
    "tier": "main",
    "source": "core",
-   "price": 172.66,
-   "status": "ENTERED",
+   "price": 173.14,
+   "status": "LONG",
    "ai": "",
    "catalyst": ""
   },
@@ -124,7 +150,7 @@
    "score": 8.344,
    "tier": "main",
    "source": "core",
-   "price": 287.88,
+   "price": 290.27,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -142,8 +168,8 @@
    "score": 8.052,
    "tier": "main",
    "source": "scanner",
-   "price": 31.72,
-   "status": "WATCH",
+   "price": 32.65,
+   "status": "LONG",
    "ai": "",
    "catalyst": ""
   },
@@ -160,7 +186,7 @@
    "score": 6.832,
    "tier": "main",
    "source": "scanner",
-   "price": 11.1,
+   "price": 11.375,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -178,7 +204,7 @@
    "score": 5.395,
    "tier": "main",
    "source": "core",
-   "price": 461.04,
+   "price": 467.04,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -196,7 +222,7 @@
    "score": 4.982,
    "tier": "main",
    "source": "core",
-   "price": 289.33,
+   "price": 290.15,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -214,7 +240,7 @@
    "score": 4.76,
    "tier": "main",
    "source": "core",
-   "price": 268.53,
+   "price": 270.97,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -232,8 +258,8 @@
    "score": 3.829,
    "tier": "main",
    "source": "core",
-   "price": 71.27,
-   "status": "SHORT",
+   "price": 71.7,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -250,7 +276,7 @@
    "score": 3.665,
    "tier": "main",
    "source": "core",
-   "price": 85.33,
+   "price": 85.7,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -268,7 +294,7 @@
    "score": 3.655,
    "tier": "main",
    "source": "core",
-   "price": 80.27,
+   "price": 80.34,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -286,7 +312,7 @@
    "score": 3.325,
    "tier": "main",
    "source": "core",
-   "price": 98.43,
+   "price": 98.5,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -304,8 +330,8 @@
    "score": 3.313,
    "tier": "main",
    "source": "core",
-   "price": 482.09,
-   "status": "WATCH",
+   "price": 480.2,
+   "status": "SHORT",
    "ai": "",
    "catalyst": ""
   },
@@ -322,7 +348,7 @@
    "score": 3.174,
    "tier": "main",
    "source": "core",
-   "price": 297.31,
+   "price": 301.04,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -340,7 +366,7 @@
    "score": 3.059,
    "tier": "main",
    "source": "core",
-   "price": 371.12,
+   "price": 371.81,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -358,7 +384,7 @@
    "score": 2.626,
    "tier": "main",
    "source": "scanner",
-   "price": 29.72,
+   "price": 29.895,
    "status": "SKIPPED CORRELATED",
    "ai": "",
    "catalyst": ""
@@ -376,7 +402,7 @@
    "score": 2.563,
    "tier": "main",
    "source": "core",
-   "price": 660.77,
+   "price": 659.29,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -394,7 +420,7 @@
    "score": 2.536,
    "tier": "main",
    "source": "core",
-   "price": 72.0,
+   "price": 71.905,
    "status": "SKIPPED CORRELATED",
    "ai": "",
    "catalyst": ""
@@ -412,13 +438,41 @@
    "score": 2.109,
    "tier": "main",
    "source": "core",
-   "price": 237.84,
+   "price": 236.74,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   }
  ],
  "signals": [
+  {
+   "time": "2026-12-03T09:58-05:00",
+   "symbol": "IONQ",
+   "side": "long",
+   "price": 32.47,
+   "stop": 32.2,
+   "target": null,
+   "qty": 599,
+   "or_high": 32.43,
+   "or_low": 30.89,
+   "action": "entered",
+   "reason": "",
+   "market": "up"
+  },
+  {
+   "time": "2026-12-03T09:57-05:00",
+   "symbol": "AMGN",
+   "side": "short",
+   "price": 480.6,
+   "stop": 481.85,
+   "target": null,
+   "qty": 40,
+   "or_high": 484.135,
+   "or_low": 481.17,
+   "action": "entered",
+   "reason": "",
+   "market": "up"
+  },
   {
    "time": "2026-12-03T09:54-05:00",
    "symbol": "CRM",
@@ -626,6 +680,10 @@
   {
    "t": "09:50",
    "v": 97642.33
+  },
+  {
+   "t": "09:55",
+   "v": 97425.29
   }
  ],
  "days": [
