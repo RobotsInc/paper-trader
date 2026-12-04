@@ -79,3 +79,6 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-03,CRWD,long,skipped_side_cap,already 3 longs,271.39,269.71,stop,72,-120.96,-1.0
 2026-12-03,ZS,long,skipped_side_cap,already 3 longs,301.955,300.09,stop,65,-121.23,-1.0
 2026-12-03,IBIT,long,skipped_correlated,same group as COIN (crypto),30.3,30.11,stop,647,-122.93,-1.0
+2026-12-04,DOCU,long,skipped_side_cap,already 3 longs,92.725,92.28,stop,207,-92.11,-1.0
+2026-12-04,IBM,long,skipped_side_cap,already 3 longs,278.585,277.72,stop,69,-59.68,-1.0
+2026-12-04,AVGO,short,skipped_correlated,same group as ARM (semis),322.31,315.74,time_exit,59,387.63,3.42

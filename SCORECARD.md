@@ -2,30 +2,30 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-16 - 10 trading day(s)
+Since 2026-11-16 - 11 trading day(s)
 
-**Beating buy-and-hold SPY by 0.63 points.** Only 10 trading day(s) so far - too early to judge (wait for 20+).
+**Beating buy-and-hold SPY by 0.99 points.** Only 11 trading day(s) so far - too early to judge (wait for 20+).
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -2.10% | -2.73% |
-| Equity | $96,383.58 | $95,762.32 |
+| Return | -3.13% | -4.12% |
+| Equity | $95,374.64 | $94,399.40 |
 
 ## Stats
 
 | Metric | Value |
 |---|---|
-| Total P&L | -$2,070.21 |
-| P&L after est. slippage (3 bps/side, what real money might see) | -$3,171.50 (-3.22%) |
-| Trades | 95 |
-| Win rate | 22% |
-| Avg win / avg loss | $372.04 / -$127.97 |
-| Profit factor | 0.83 |
-| Max drawdown | -3.76% |
+| Total P&L | -$3,079.15 |
+| P&L after est. slippage (3 bps/side, what real money might see) | -$4,272.14 (-4.34%) |
+| Trades | 103 |
+| Win rate | 21% |
+| Avg win / avg loss | $358.39 / -$130.19 |
+| Profit factor | 0.75 |
+| Max drawdown | -4.76% |
 | Best / worst day | $916.84 / -$1,995.29 |
-| Green days | 5 of 10 |
-| Longs | 45 trades, -$3,506.26 |
-| Shorts | 50 trades, $1,849.57 |
+| Green days | 5 of 11 |
+| Longs | 51 trades, -$4,152.17 |
+| Shorts | 52 trades, $1,491.37 |
 
 ## Is the AI news filter helping?
 
@@ -48,6 +48,7 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | P&L | Bot % | SPY % | Trades | AI blocked |
 |---|---|---|---|---|---|
+| 2026-12-04 | -$1,004.11 | -1.04% | -0.85% | 8 | 0 |
 | 2026-12-03 | -$1,995.29 | -2.03% | +0.73% | 12 | 0 |
 | 2026-12-02 | -$941.89 | -0.95% | +0.29% | 7 | 0 |
 | 2026-12-01 | $68.16 | +0.07% | +0.58% | 5 | 1 |
@@ -57,12 +58,19 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-11-19 | $916.84 | +0.92% | -2.80% | 9 | 1 |
 | 2026-11-18 | -$198.80 | -0.20% | -0.38% | 8 | 0 |
 | 2026-11-17 | $882.79 | +0.90% | -1.03% | 8 | 0 |
-| 2026-11-16 | $100.00 | +0.10% | -1.43% | 8 | 5 |
 
 ## Recent trades
 
 | Date | Symbol | Side | Qty | Entry | Exit | P&L |
 |---|---|---|---|---|---|---|
+| 2026-12-04 | USO | long | 138 | 137.9 | 138.42 | $71.76 |
+| 2026-12-04 | SNOW | long | 64 | 296.95 | 294.94 | -$128.64 |
+| 2026-12-04 | TTD | long | 1177 | 16.28 | 16.15 | -$152.77 |
+| 2026-12-04 | ARM | short | 119 | 160.08 | 162.47 | -$283.86 |
+| 2026-12-04 | MSFT | short | 42 | 454.22 | 455.99 | -$74.34 |
+| 2026-12-04 | NET | long | 51 | 378.0 | 375.22 | -$141.67 |
+| 2026-12-04 | ADBE | long | 85 | 224.79 | 223.59 | -$102.14 |
+| 2026-12-04 | RBLX | long | 330 | 58.42 | 57.84 | -$192.45 |
 | 2026-12-03 | NET | long | 51 | 378.49 | 375.74 | -$140.31 |
 | 2026-12-03 | QBTS | long | 1854 | 10.44 | 10.33 | -$220.14 |
 | 2026-12-03 | RGTI | long | 1700 | 11.4 | 11.33 | -$127.09 |
@@ -70,11 +78,3 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-12-03 | AMGN | short | 40 | 480.48 | 482.11 | -$65.43 |
 | 2026-12-03 | CRM | long | 112 | 172.75 | 171.5 | -$139.69 |
 | 2026-12-03 | SNOW | short | 68 | 285.27 | 287.66 | -$162.99 |
-| 2026-12-03 | MSTR | short | 275 | 70.71 | 71.88 | -$321.75 |
-| 2026-12-03 | MRNA | short | 81 | 241.65 | 243.59 | -$157.14 |
-| 2026-12-03 | WFC | long | 245 | 80.32 | 80.01 | -$75.95 |
-| 2026-12-03 | TXN | long | 68 | 289.35 | 287.09 | -$153.68 |
-| 2026-12-03 | COIN | long | 199 | 98.95 | 97.8 | -$228.77 |
-| 2026-12-02 | SLB | short | 401 | 49.02 | 49.2 | -$72.18 |
-| 2026-12-02 | MRVL | long | 131 | 151.28 | 150.01 | -$166.20 |
-| 2026-12-02 | C | long | 165 | 120.09 | 119.6 | -$80.85 |

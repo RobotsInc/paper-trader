@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-04T15:43:08-05:00",
+ "updated": "2026-12-04T15:47:20-05:00",
  "date": "2026-12-04",
  "market_open": true,
  "account": {
-  "equity": 95385.68,
-  "cash": 76272.68,
-  "buying_power": 358607.12,
+  "equity": 95374.64,
+  "cash": 95374.64,
+  "buying_power": 381498.56,
   "start_equity": 96378.75,
-  "day_pnl": -993.070000000007,
-  "day_pnl_pct": -1.0303827347833527
+  "day_pnl": -1004.1100000000006,
+  "day_pnl_pct": -1.0418375419892878
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,8 +16,8 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -4614.320000000007,
-  "pct": -4.614320000000005,
+  "pnl": -4625.360000000001,
+  "pct": -4.625360000000001,
   "spy_pct": -4.136879730866272
  },
  "regime": {
@@ -41,21 +41,7 @@
   "error": null,
   "flags": []
  },
- "positions": [
-  {
-   "symbol": "USO",
-   "side": "long",
-   "qty": 138.0,
-   "entry": 137.9,
-   "price": 138.5,
-   "upl": 82.8,
-   "upl_pct": 0.43499999999999994,
-   "value": 19113.0,
-   "stop": 137.39,
-   "target": null,
-   "opened": "11:31"
-  }
- ],
+ "positions": [],
  "universe": [
   {
    "symbol": "TTD",
@@ -395,7 +381,7 @@
    "tier": "main",
    "source": "core",
    "price": 138.41,
-   "status": "LONG",
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -958,6 +944,10 @@
   {
    "t": "15:39",
    "v": 95379.77
+  },
+  {
+   "t": "15:43",
+   "v": 95385.68
   }
  ],
  "days": [
@@ -1164,9 +1154,106 @@
    "spy_pct": "0.727",
    "longs": "8",
    "shorts": "4"
+  },
+  {
+   "date": "2026-12-04",
+   "start_equity": "96378.75",
+   "end_equity": "95374.64",
+   "pnl": "-1004.11",
+   "pnl_pct": "-1.042",
+   "trades": "8",
+   "wins": "1",
+   "signals": "11",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "734.21",
+   "spy_close": "727.95",
+   "spy_pct": "-0.853",
+   "longs": "6",
+   "shorts": "2"
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-04",
+   "symbol": "USO",
+   "side": "long",
+   "qty": "138.0",
+   "entry": "137.9",
+   "exit": "138.42",
+   "pnl": "71.76",
+   "pnl_pct": "0.38"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "SNOW",
+   "side": "long",
+   "qty": "64.0",
+   "entry": "296.95",
+   "exit": "294.94",
+   "pnl": "-128.64",
+   "pnl_pct": "-0.68"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "TTD",
+   "side": "long",
+   "qty": "1177.0",
+   "entry": "16.28",
+   "exit": "16.15",
+   "pnl": "-152.77",
+   "pnl_pct": "-0.8"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "ARM",
+   "side": "short",
+   "qty": "119.0",
+   "entry": "160.08",
+   "exit": "162.47",
+   "pnl": "-283.86",
+   "pnl_pct": "-1.49"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "MSFT",
+   "side": "short",
+   "qty": "42.0",
+   "entry": "454.22",
+   "exit": "455.99",
+   "pnl": "-74.34",
+   "pnl_pct": "-0.39"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "NET",
+   "side": "long",
+   "qty": "51.0",
+   "entry": "378.0",
+   "exit": "375.22",
+   "pnl": "-141.67",
+   "pnl_pct": "-0.73"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "ADBE",
+   "side": "long",
+   "qty": "85.0",
+   "entry": "224.79",
+   "exit": "223.59",
+   "pnl": "-102.14",
+   "pnl_pct": "-0.53"
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "RBLX",
+   "side": "long",
+   "qty": "330.0",
+   "entry": "58.42",
+   "exit": "57.84",
+   "pnl": "-192.45",
+   "pnl_pct": "-1.0"
+  },
   {
    "date": "2026-12-03",
    "symbol": "NET",
@@ -1386,117 +1473,37 @@
    "exit": "180.96",
    "pnl": "535.23",
    "pnl_pct": "2.71"
-  },
-  {
-   "date": "2026-12-01",
-   "symbol": "MSTR",
-   "side": "long",
-   "qty": "229.0",
-   "entry": "86.57",
-   "exit": "85.6",
-   "pnl": "-222.8",
-   "pnl_pct": "-1.12"
-  },
-  {
-   "date": "2026-12-01",
-   "symbol": "USO",
-   "side": "long",
-   "qty": "138.0",
-   "entry": "143.45",
-   "exit": "142.87",
-   "pnl": "-80.64",
-   "pnl_pct": "-0.41"
-  },
-  {
-   "date": "2026-11-30",
-   "symbol": "MRK",
-   "side": "long",
-   "qty": "139.0",
-   "entry": "141.35",
-   "exit": "142.62",
-   "pnl": "176.99",
-   "pnl_pct": "0.9"
-  },
-  {
-   "date": "2026-11-30",
-   "symbol": "RBLX",
-   "side": "short",
-   "qty": "342.0",
-   "entry": "57.46",
-   "exit": "56.67",
-   "pnl": "270.18",
-   "pnl_pct": "1.37"
-  },
-  {
-   "date": "2026-11-30",
-   "symbol": "MU",
-   "side": "long",
-   "qty": "28.0",
-   "entry": "700.31",
-   "exit": "698.0",
-   "pnl": "-64.58",
-   "pnl_pct": "-0.33"
-  },
-  {
-   "date": "2026-11-30",
-   "symbol": "SLB",
-   "side": "short",
-   "qty": "397.0",
-   "entry": "49.59",
-   "exit": "49.38",
-   "pnl": "83.37",
-   "pnl_pct": "0.42"
-  },
-  {
-   "date": "2026-11-30",
-   "symbol": "LULU",
-   "side": "short",
-   "qty": "189.0",
-   "entry": "103.67",
-   "exit": "102.26",
-   "pnl": "266.49",
-   "pnl_pct": "1.36"
-  },
-  {
-   "date": "2026-11-23",
-   "symbol": "INTC",
-   "side": "long",
-   "qty": "167.0",
-   "entry": "58.84",
-   "exit": "58.87",
-   "pnl": "5.01",
-   "pnl_pct": "0.05"
   }
  ],
  "summary": {
-  "days": 10,
+  "days": 11,
   "start_equity": 98453.79,
-  "end_equity": 96383.58000000003,
-  "return_pct": -2.103,
-  "spy_return_pct": -2.734,
-  "trades": 95,
-  "win_rate": 22.1,
-  "avg_win": 372.04,
-  "avg_loss": -127.97,
-  "profit_factor": 0.83,
-  "max_drawdown_pct": -3.76,
+  "end_equity": 95374.64000000003,
+  "return_pct": -3.128,
+  "spy_return_pct": -4.118,
+  "trades": 103,
+  "win_rate": 21.4,
+  "avg_win": 358.39,
+  "avg_loss": -130.19,
+  "profit_factor": 0.75,
+  "max_drawdown_pct": -4.76,
   "best_day": 916.84,
   "worst_day": -1995.29,
   "green_days": 5,
   "by_side": {
    "long": {
-    "trades": 45,
-    "pnl": -3506.26,
-    "win_rate": 15.6
+    "trades": 51,
+    "pnl": -4152.17,
+    "win_rate": 15.7
    },
    "short": {
-    "trades": 50,
-    "pnl": 1849.57,
-    "win_rate": 28.0
+    "trades": 52,
+    "pnl": 1491.37,
+    "win_rate": 26.9
    }
   },
-  "est_slippage": 1101.29,
-  "return_after_slippage_pct": -3.221,
+  "est_slippage": 1192.99,
+  "return_after_slippage_pct": -4.339,
   "ai_blocked": 9,
   "ai_blocked_pnl": 824.67
  }
