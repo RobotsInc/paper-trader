@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-04T09:38:56-05:00",
+ "updated": "2026-12-04T09:42:44-05:00",
  "date": "2026-12-04",
  "market_open": true,
  "account": {
-  "equity": 95948.79,
-  "cash": 115064.1,
-  "buying_power": 314973.61,
+  "equity": 95431.52,
+  "cash": 95431.52,
+  "buying_power": 381726.08,
   "start_equity": 96378.75,
-  "day_pnl": -429.9600000000064,
-  "day_pnl_pct": -0.4461149371619899
+  "day_pnl": -947.2299999999959,
+  "day_pnl_pct": -0.9828203831238724
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -4051.2100000000064,
-  "pct": -4.051210000000005,
-  "spy_pct": -3.397024810765348
+  "pnl": -4568.479999999996,
+  "pct": -4.568479999999997,
+  "spy_pct": -3.443676408746854
  },
  "regime": {
-  "spy": 735.11,
-  "spy_vwap": 734.74,
-  "spy_day_pct": 0.12,
+  "spy": 734.755,
+  "spy_vwap": 734.61,
+  "spy_day_pct": 0.07,
   "bias": "up",
-  "time": "2026-12-04T09:38-05:00"
+  "time": "2026-12-04T09:42-05:00"
  },
  "scan": {
   "scanned": 184,
@@ -41,47 +41,7 @@
   "error": null,
   "flags": []
  },
- "positions": [
-  {
-   "symbol": "ADBE",
-   "side": "long",
-   "qty": 85.0,
-   "entry": 224.791647,
-   "price": 224.9175,
-   "upl": 10.697505,
-   "upl_pct": 0.055999999999999994,
-   "value": 19117.9875,
-   "stop": 223.7,
-   "target": null,
-   "opened": "09:36"
-  },
-  {
-   "symbol": "ARM",
-   "side": "short",
-   "qty": 119.0,
-   "entry": 160.08,
-   "price": 160.94,
-   "upl": -102.34,
-   "upl_pct": -0.5369999999999999,
-   "value": 19151.86,
-   "stop": 161.98,
-   "target": null,
-   "opened": "09:38"
-  },
-  {
-   "symbol": "MSFT",
-   "side": "short",
-   "qty": 42.0,
-   "entry": 454.22,
-   "price": 454.32,
-   "upl": -4.2,
-   "upl_pct": -0.022000000000000002,
-   "value": 19081.44,
-   "stop": 456.04,
-   "target": null,
-   "opened": "09:36"
-  }
- ],
+ "positions": [],
  "universe": [
   {
    "symbol": "TTD",
@@ -96,8 +56,8 @@
    "score": 11.194,
    "tier": "main",
    "source": "core",
-   "price": 16.21,
-   "status": "WATCH",
+   "price": 16.09,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -114,7 +74,7 @@
    "score": 9.222,
    "tier": "main",
    "source": "scanner",
-   "price": 92.26,
+   "price": 91.44,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -132,7 +92,7 @@
    "score": 4.186,
    "tier": "main",
    "source": "core",
-   "price": 269.075,
+   "price": 269.15,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -150,7 +110,7 @@
    "score": 3.86,
    "tier": "main",
    "source": "core",
-   "price": 99.64,
+   "price": 100.105,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -168,7 +128,7 @@
    "score": 3.025,
    "tier": "main",
    "source": "core",
-   "price": 374.19,
+   "price": 374.215,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -186,8 +146,8 @@
    "score": 2.979,
    "tier": "main",
    "source": "core",
-   "price": 160.76,
-   "status": "SHORT",
+   "price": 163.465,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -204,8 +164,8 @@
    "score": 2.106,
    "tier": "main",
    "source": "core",
-   "price": 454.25,
-   "status": "SHORT",
+   "price": 455.85,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -222,7 +182,7 @@
    "score": 1.861,
    "tier": "main",
    "source": "core",
-   "price": 46.915,
+   "price": 46.865,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -240,7 +200,7 @@
    "score": 1.788,
    "tier": "main",
    "source": "core",
-   "price": 58.23,
+   "price": 58.47,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -258,7 +218,7 @@
    "score": 1.785,
    "tier": "main",
    "source": "core",
-   "price": 288.91,
+   "price": 287.98,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -276,7 +236,7 @@
    "score": 1.736,
    "tier": "main",
    "source": "core",
-   "price": 277.215,
+   "price": 277.365,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -312,7 +272,7 @@
    "score": 1.611,
    "tier": "main",
    "source": "core",
-   "price": 63.69,
+   "price": 63.28,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -330,8 +290,8 @@
    "score": 1.454,
    "tier": "main",
    "source": "core",
-   "price": 323.6,
-   "status": "WATCH",
+   "price": 324.12,
+   "status": "SKIPPED CORRELATED",
    "ai": "",
    "catalyst": ""
   },
@@ -348,7 +308,7 @@
    "score": 1.432,
    "tier": "main",
    "source": "core",
-   "price": 292.44,
+   "price": 294.57,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -366,7 +326,7 @@
    "score": 1.426,
    "tier": "main",
    "source": "core",
-   "price": 88.055,
+   "price": 88.075,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -384,8 +344,8 @@
    "score": 1.417,
    "tier": "main",
    "source": "core",
-   "price": 224.935,
-   "status": "LONG",
+   "price": 224.03,
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -402,7 +362,7 @@
    "score": 1.385,
    "tier": "main",
    "source": "core",
-   "price": 277.48,
+   "price": 278.04,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -420,8 +380,8 @@
    "score": 1.383,
    "tier": "main",
    "source": "core",
-   "price": 137.29,
-   "status": "BELOW RANGE",
+   "price": 137.41,
+   "status": "WATCH",
    "ai": "",
    "catalyst": ""
   },
@@ -438,13 +398,41 @@
    "score": 1.367,
    "tier": "main",
    "source": "core",
-   "price": 648.35,
+   "price": 643.13,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
   }
  ],
  "signals": [
+  {
+   "time": "2026-12-04T09:41-05:00",
+   "symbol": "TTD",
+   "side": "long",
+   "price": 16.26,
+   "stop": 16.17,
+   "target": null,
+   "qty": 1177,
+   "or_high": 16.24,
+   "or_low": 15.69,
+   "action": "entered",
+   "reason": "",
+   "market": "down"
+  },
+  {
+   "time": "2026-12-04T09:40-05:00",
+   "symbol": "AVGO",
+   "side": "short",
+   "price": 322.31,
+   "stop": 324.23,
+   "target": null,
+   "qty": 59,
+   "or_high": 328.56,
+   "or_low": 322.6,
+   "action": "skipped_correlated",
+   "reason": "same group as ARM (semis)",
+   "market": "down"
+  },
   {
    "time": "2026-12-04T09:38-05:00",
    "symbol": "ARM",
@@ -552,6 +540,10 @@
   {
    "t": "09:35",
    "v": 96378.75
+  },
+  {
+   "t": "09:39",
+   "v": 95961.68
   }
  ],
  "days": [
