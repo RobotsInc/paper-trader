@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-04T09:28:48-05:00",
+ "updated": "2026-12-04T09:34:58-05:00",
  "date": "2026-12-04",
- "market_open": false,
+ "market_open": true,
  "account": {
   "equity": 96378.75,
   "cash": 96378.75,
   "buying_power": 385515.0,
-  "start_equity": 96383.58,
-  "day_pnl": -4.830000000001746,
-  "day_pnl_pct": -0.005011227016060715
+  "start_equity": 96378.75,
+  "day_pnl": 0.0,
+  "day_pnl_pct": 0.0
  },
  "inception": {
   "date": "2026-11-12",
@@ -32,7 +32,12 @@
  "positions": [],
  "universe": [],
  "signals": [],
- "equity_today": [],
+ "equity_today": [
+  {
+   "t": "09:30",
+   "v": 96378.75
+  }
+ ],
  "days": [
   {
    "date": "2026-11-12",
