@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 731.39,
-    "spy_vwap": 731.73,
-    "spy_day_pct": -0.38,
+    "spy": 731.04,
+    "spy_vwap": 731.72,
+    "spy_day_pct": -0.43,
     "bias": "down",
-    "time": "2026-12-04T11:29-05:00"
+    "time": "2026-12-04T11:33-05:00"
   },
   "ai": {
     "done": true,
@@ -313,7 +313,8 @@
     "ARM",
     "AVGO",
     "TTD",
-    "SNOW"
+    "SNOW",
+    "USO"
   ],
   "signals": [
     {
@@ -455,6 +456,20 @@
       "action": "entered",
       "reason": "",
       "market": "down"
+    },
+    {
+      "time": "2026-12-04T11:31-05:00",
+      "symbol": "USO",
+      "side": "long",
+      "price": 137.85,
+      "stop": 137.39,
+      "target": null,
+      "qty": 138,
+      "or_high": 137.65,
+      "or_low": 137.38,
+      "action": "entered",
+      "reason": "",
+      "market": "down"
     }
   ],
   "shortable": {
@@ -462,27 +477,27 @@
     "ARM": true
   },
   "last_prices": {
-    "RBLX": 58.33,
-    "AFRM": 63.24,
-    "USO": 137.18,
-    "META": 635.98,
-    "IBM": 277.99,
-    "SPY": 731.39,
-    "ABBV": 288.71,
-    "IWM": 276.94,
-    "SNOW": 298.32,
-    "NOW": 87.55,
-    "AVGO": 317.73,
-    "DOCU": 89.955,
-    "TTD": 15.695,
-    "ORCL": 99.025,
-    "ARM": 162.405,
-    "MSFT": 452.85,
-    "ADBE": 223.475,
-    "BAC": 46.7,
-    "NFLX": 59.27,
-    "NET": 369.985,
-    "JNJ": 268.715
+    "AFRM": 63.17,
+    "ADBE": 222.91,
+    "NET": 368.34,
+    "IWM": 276.65,
+    "DOCU": 89.355,
+    "RBLX": 58.145,
+    "META": 634.25,
+    "JNJ": 268.625,
+    "TTD": 15.645,
+    "IBM": 279.41,
+    "ORCL": 98.525,
+    "ABBV": 288.86,
+    "SPY": 731.04,
+    "SNOW": 297.215,
+    "MSFT": 452.9,
+    "BAC": 46.74,
+    "AVGO": 317.39,
+    "ARM": 162.28,
+    "NFLX": 59.16,
+    "NOW": 87.44,
+    "USO": 137.955
   },
   "halted": false,
   "eod_done": false,
