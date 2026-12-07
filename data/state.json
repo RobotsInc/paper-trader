@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 723.495,
-    "spy_vwap": 723.68,
-    "spy_day_pct": -0.17,
+    "spy": 723.67,
+    "spy_vwap": 723.67,
+    "spy_day_pct": -0.15,
     "bias": "down",
-    "time": "2026-12-07T09:59-05:00"
+    "time": "2026-12-07T10:03-05:00"
   },
   "ai": {
     "done": true,
@@ -316,7 +316,8 @@
     "NOW",
     "CRWV",
     "COIN",
-    "SHOP"
+    "SHOP",
+    "LULU"
   ],
   "signals": [
     {
@@ -500,6 +501,20 @@
       "action": "entered",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-07T10:02-05:00",
+      "symbol": "LULU",
+      "side": "short",
+      "price": 101.585,
+      "stop": 102.04,
+      "target": null,
+      "qty": 186,
+      "or_high": 102.86,
+      "or_low": 101.72,
+      "action": "entered",
+      "reason": "",
+      "market": "down"
     }
   ],
   "shortable": {
@@ -507,30 +522,31 @@
     "MOD": true,
     "IBM": true,
     "SNDK": true,
-    "NOW": true
+    "NOW": true,
+    "LULU": true
   },
   "last_prices": {
-    "LRCX": 184.64,
-    "PFE": 28.86,
-    "NFLX": 58.775,
-    "SNDK": 90.85,
-    "SMCI": 23.24,
-    "IBIT": 26.315,
-    "LULU": 102.21,
-    "COIN": 94.075,
-    "IONQ": 31.725,
-    "AFRM": 63.52,
-    "TSLA": 360.9,
-    "SHOP": 155.66,
-    "APP": 405.515,
-    "RBLX": 64.655,
-    "IBM": 274.535,
-    "MOD": 197.47,
-    "NOW": 85.0,
-    "RIVN": 12.07,
-    "SPY": 723.495,
-    "CRWV": 45.41,
-    "BKV": 13.24
+    "TSLA": 361.8,
+    "MOD": 199.32,
+    "CRWV": 46.32,
+    "NFLX": 58.79,
+    "IONQ": 32.17,
+    "APP": 405.15,
+    "RBLX": 64.22,
+    "SPY": 723.67,
+    "SNDK": 91.64,
+    "NOW": 85.31,
+    "BKV": 12.99,
+    "IBM": 276.19,
+    "LRCX": 184.675,
+    "AFRM": 63.4,
+    "IBIT": 26.68,
+    "COIN": 94.96,
+    "SMCI": 23.35,
+    "RIVN": 12.08,
+    "PFE": 28.87,
+    "SHOP": 155.235,
+    "LULU": 101.54
   },
   "halted": false,
   "eod_done": false,

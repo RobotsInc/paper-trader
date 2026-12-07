@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-07T09:59:31-05:00",
+ "updated": "2026-12-07T10:03:42-05:00",
  "date": "2026-12-07",
  "market_open": true,
  "account": {
-  "equity": 94474.77,
-  "cash": 56146.25,
-  "buying_power": 331904.84,
+  "equity": 94627.52,
+  "cash": 75025.56,
+  "buying_power": 309624.55,
   "start_equity": 95371.48,
-  "day_pnl": -896.7099999999919,
-  "day_pnl_pct": -0.9402286721355235
+  "day_pnl": -743.9599999999919,
+  "day_pnl_pct": -0.7800654870827151
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -5525.229999999996,
-  "pct": -5.525229999999992,
-  "spy_pct": -4.923386248948702
+  "pnl": -5372.479999999996,
+  "pct": -5.372479999999991,
+  "spy_pct": -4.900388982338111
  },
  "regime": {
-  "spy": 723.495,
-  "spy_vwap": 723.68,
-  "spy_day_pct": -0.17,
+  "spy": 723.67,
+  "spy_vwap": 723.67,
+  "spy_day_pct": -0.15,
   "bias": "down",
-  "time": "2026-12-07T09:59-05:00"
+  "time": "2026-12-07T10:03-05:00"
  },
  "scan": {
   "scanned": 190,
@@ -47,23 +47,36 @@
    "side": "long",
    "qty": 204.0,
    "entry": 92.65,
-   "price": 94.019,
-   "upl": 279.276,
-   "upl_pct": 1.478,
-   "value": 19179.876,
+   "price": 95.15,
+   "upl": 510.0,
+   "upl_pct": 2.698,
+   "value": 19410.6,
    "stop": 91.92,
    "target": null,
    "opened": "09:41"
+  },
+  {
+   "symbol": "LULU",
+   "side": "short",
+   "qty": 186.0,
+   "entry": 101.501667,
+   "price": 101.62,
+   "upl": -22.009938,
+   "upl_pct": -0.117,
+   "value": 18901.32,
+   "stop": 102.04,
+   "target": null,
+   "opened": "10:02"
   },
   {
    "symbol": "SHOP",
    "side": "long",
    "qty": 123.0,
    "entry": 153.6,
-   "price": 155.68,
-   "upl": 255.84,
-   "upl_pct": 1.354,
-   "value": 19148.64,
+   "price": 155.225,
+   "upl": 199.875,
+   "upl_pct": 1.058,
+   "value": 19092.675,
    "stop": 152.53,
    "target": null,
    "opened": "09:42"
@@ -83,7 +96,7 @@
    "score": 49.182,
    "tier": "main",
    "source": "scanner",
-   "price": 13.24,
+   "price": 12.99,
    "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
@@ -101,7 +114,7 @@
    "score": 7.016,
    "tier": "main",
    "source": "scanner",
-   "price": 197.47,
+   "price": 199.32,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -119,7 +132,7 @@
    "score": 5.85,
    "tier": "main",
    "source": "core",
-   "price": 360.9,
+   "price": 361.8,
    "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
@@ -137,7 +150,7 @@
    "score": 5.077,
    "tier": "main",
    "source": "core",
-   "price": 64.655,
+   "price": 64.22,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -155,7 +168,7 @@
    "score": 4.128,
    "tier": "main",
    "source": "scanner",
-   "price": 31.725,
+   "price": 32.17,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -173,7 +186,7 @@
    "score": 3.991,
    "tier": "main",
    "source": "core",
-   "price": 155.66,
+   "price": 155.235,
    "status": "LONG",
    "ai": "",
    "catalyst": ""
@@ -191,7 +204,7 @@
    "score": 2.692,
    "tier": "main",
    "source": "scanner",
-   "price": 26.315,
+   "price": 26.68,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -209,7 +222,7 @@
    "score": 2.475,
    "tier": "main",
    "source": "core",
-   "price": 28.86,
+   "price": 28.87,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -227,7 +240,7 @@
    "score": 2.172,
    "tier": "main",
    "source": "core",
-   "price": 63.52,
+   "price": 63.4,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -245,7 +258,7 @@
    "score": 2.008,
    "tier": "main",
    "source": "scanner",
-   "price": 90.85,
+   "price": 91.64,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -263,7 +276,7 @@
    "score": 1.977,
    "tier": "main",
    "source": "scanner",
-   "price": 45.41,
+   "price": 46.32,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -281,7 +294,7 @@
    "score": 1.954,
    "tier": "main",
    "source": "core",
-   "price": 12.07,
+   "price": 12.08,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -299,7 +312,7 @@
    "score": 1.885,
    "tier": "main",
    "source": "core",
-   "price": 94.075,
+   "price": 94.96,
    "status": "LONG",
    "ai": "",
    "catalyst": ""
@@ -317,7 +330,7 @@
    "score": 1.862,
    "tier": "main",
    "source": "core",
-   "price": 274.535,
+   "price": 276.19,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -335,7 +348,7 @@
    "score": 1.77,
    "tier": "main",
    "source": "core",
-   "price": 405.515,
+   "price": 405.15,
    "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
@@ -353,8 +366,8 @@
    "score": 1.75,
    "tier": "main",
    "source": "core",
-   "price": 102.21,
-   "status": "WATCH",
+   "price": 101.54,
+   "status": "SHORT",
    "ai": "",
    "catalyst": ""
   },
@@ -371,7 +384,7 @@
    "score": 1.743,
    "tier": "main",
    "source": "core",
-   "price": 184.64,
+   "price": 184.675,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -389,7 +402,7 @@
    "score": 1.702,
    "tier": "main",
    "source": "core",
-   "price": 85.0,
+   "price": 85.31,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -407,7 +420,7 @@
    "score": 1.642,
    "tier": "main",
    "source": "core",
-   "price": 23.24,
+   "price": 23.35,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -425,13 +438,27 @@
    "score": 1.542,
    "tier": "main",
    "source": "core",
-   "price": 58.775,
+   "price": 58.79,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   }
  ],
  "signals": [
+  {
+   "time": "2026-12-07T10:02-05:00",
+   "symbol": "LULU",
+   "side": "short",
+   "price": 101.585,
+   "stop": 102.04,
+   "target": null,
+   "qty": 186,
+   "or_high": 102.86,
+   "or_low": 101.72,
+   "action": "entered",
+   "reason": "",
+   "market": "down"
+  },
   {
    "time": "2026-12-07T09:42-05:00",
    "symbol": "SHOP",
@@ -643,6 +670,10 @@
   {
    "t": "09:55",
    "v": 94468.48
+  },
+  {
+   "t": "09:59",
+   "v": 94466.57
   }
  ],
  "days": [
