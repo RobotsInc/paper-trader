@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-07T10:28:40-05:00",
+ "updated": "2026-12-07T10:32:50-05:00",
  "date": "2026-12-07",
  "market_open": true,
  "account": {
-  "equity": 94666.8,
-  "cash": 56023.8,
-  "buying_power": 332295.6,
+  "equity": 94985.42,
+  "cash": 74895.56,
+  "buying_power": 311152.94,
   "start_equity": 95371.48,
-  "day_pnl": -704.679999999993,
-  "day_pnl_pct": -0.7388791701670061
+  "day_pnl": -386.0599999999977,
+  "day_pnl_pct": -0.4047960669164352
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -5333.199999999997,
-  "pct": -5.3331999999999935,
-  "spy_pct": -4.885276492851142
+  "pnl": -5014.580000000002,
+  "pct": -5.014580000000002,
+  "spy_pct": -4.888561816652659
  },
  "regime": {
-  "spy": 723.785,
-  "spy_vwap": 723.64,
-  "spy_day_pct": -0.13,
+  "spy": 723.76,
+  "spy_vwap": 723.65,
+  "spy_day_pct": -0.14,
   "bias": "up",
-  "time": "2026-12-07T10:28-05:00"
+  "time": "2026-12-07T10:32-05:00"
  },
  "scan": {
   "scanned": 190,
@@ -47,23 +47,36 @@
    "side": "long",
    "qty": 204.0,
    "entry": 92.65,
-   "price": 96.26,
-   "upl": 736.44,
-   "upl_pct": 3.8960000000000004,
-   "value": 19637.04,
+   "price": 96.32,
+   "upl": 748.68,
+   "upl_pct": 3.961,
+   "value": 19649.28,
    "stop": 91.92,
    "target": null,
    "opened": "09:41"
+  },
+  {
+   "symbol": "IONQ",
+   "side": "short",
+   "qty": 612.0,
+   "entry": 30.836209,
+   "price": 30.42,
+   "upl": 254.719908,
+   "upl_pct": 1.35,
+   "value": 18617.04,
+   "stop": 31.17,
+   "target": null,
+   "opened": "10:30"
   },
   {
    "symbol": "SHOP",
    "side": "long",
    "qty": 123.0,
    "entry": 153.6,
-   "price": 154.52,
-   "upl": 113.16,
-   "upl_pct": 0.599,
-   "value": 19005.96,
+   "price": 154.83,
+   "upl": 151.29,
+   "upl_pct": 0.8009999999999999,
+   "value": 19044.09,
    "stop": 152.53,
    "target": null,
    "opened": "09:42"
@@ -83,7 +96,7 @@
    "score": 49.182,
    "tier": "main",
    "source": "scanner",
-   "price": 13.12,
+   "price": 12.915,
    "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
@@ -101,7 +114,7 @@
    "score": 7.016,
    "tier": "main",
    "source": "scanner",
-   "price": 196.61,
+   "price": 197.13,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -119,7 +132,7 @@
    "score": 5.85,
    "tier": "main",
    "source": "core",
-   "price": 365.005,
+   "price": 367.06,
    "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
@@ -137,7 +150,7 @@
    "score": 5.077,
    "tier": "main",
    "source": "core",
-   "price": 63.125,
+   "price": 63.075,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -155,8 +168,8 @@
    "score": 4.128,
    "tier": "main",
    "source": "scanner",
-   "price": 31.23,
-   "status": "WATCH",
+   "price": 30.49,
+   "status": "SHORT",
    "ai": "",
    "catalyst": ""
   },
@@ -173,7 +186,7 @@
    "score": 3.991,
    "tier": "main",
    "source": "core",
-   "price": 154.495,
+   "price": 154.78,
    "status": "LONG",
    "ai": "",
    "catalyst": ""
@@ -191,7 +204,7 @@
    "score": 2.692,
    "tier": "main",
    "source": "scanner",
-   "price": 26.62,
+   "price": 26.75,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -209,7 +222,7 @@
    "score": 2.475,
    "tier": "main",
    "source": "core",
-   "price": 28.895,
+   "price": 28.885,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -227,7 +240,7 @@
    "score": 2.172,
    "tier": "main",
    "source": "core",
-   "price": 63.405,
+   "price": 63.425,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -245,7 +258,7 @@
    "score": 2.008,
    "tier": "main",
    "source": "scanner",
-   "price": 92.75,
+   "price": 92.51,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -263,7 +276,7 @@
    "score": 1.977,
    "tier": "main",
    "source": "scanner",
-   "price": 46.09,
+   "price": 46.21,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -281,7 +294,7 @@
    "score": 1.954,
    "tier": "main",
    "source": "core",
-   "price": 12.11,
+   "price": 12.145,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -299,7 +312,7 @@
    "score": 1.885,
    "tier": "main",
    "source": "core",
-   "price": 96.26,
+   "price": 96.2,
    "status": "LONG",
    "ai": "",
    "catalyst": ""
@@ -317,7 +330,7 @@
    "score": 1.862,
    "tier": "main",
    "source": "core",
-   "price": 273.02,
+   "price": 272.085,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -335,7 +348,7 @@
    "score": 1.77,
    "tier": "main",
    "source": "core",
-   "price": 405.0,
+   "price": 405.875,
    "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
@@ -353,7 +366,7 @@
    "score": 1.75,
    "tier": "main",
    "source": "core",
-   "price": 101.86,
+   "price": 101.85,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -371,7 +384,7 @@
    "score": 1.743,
    "tier": "main",
    "source": "core",
-   "price": 186.99,
+   "price": 186.9,
    "status": "SKIPPED SIDE CAP",
    "ai": "",
    "catalyst": ""
@@ -389,7 +402,7 @@
    "score": 1.702,
    "tier": "main",
    "source": "core",
-   "price": 84.96,
+   "price": 85.095,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -407,7 +420,7 @@
    "score": 1.642,
    "tier": "main",
    "source": "core",
-   "price": 23.26,
+   "price": 23.295,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -425,13 +438,27 @@
    "score": 1.542,
    "tier": "main",
    "source": "core",
-   "price": 58.79,
+   "price": 58.94,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   }
  ],
  "signals": [
+  {
+   "time": "2026-12-07T10:30-05:00",
+   "symbol": "IONQ",
+   "side": "short",
+   "price": 30.87,
+   "stop": 31.17,
+   "target": null,
+   "qty": 612,
+   "or_high": 32.45,
+   "or_low": 31,
+   "action": "entered",
+   "reason": "",
+   "market": "up"
+  },
   {
    "time": "2026-12-07T10:02-05:00",
    "symbol": "LULU",
@@ -685,6 +712,10 @@
   {
    "t": "10:24",
    "v": 94694.32
+  },
+  {
+   "t": "10:28",
+   "v": 94674.14
   }
  ],
  "days": [
