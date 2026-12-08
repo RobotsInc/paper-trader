@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-08T09:28:06-05:00",
+ "updated": "2026-12-08T09:34:15-05:00",
  "date": "2026-12-08",
- "market_open": false,
+ "market_open": true,
  "account": {
-  "equity": 94658.53,
-  "cash": 74564.53,
-  "buying_power": 354521.32,
-  "start_equity": 94638.13,
-  "day_pnl": 20.39999999999418,
-  "day_pnl_pct": 0.02155579363201099
+  "equity": 94579.77,
+  "cash": 94579.77,
+  "buying_power": 378319.08,
+  "start_equity": 94629.46,
+  "day_pnl": -49.69000000000233,
+  "day_pnl_pct": -0.052510074558176356
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,8 +16,8 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -5341.470000000001,
-  "pct": -5.341470000000004,
+  "pnl": -5420.229999999996,
+  "pct": -5.420229999999993,
   "spy_pct": null
  },
  "regime": {},
@@ -29,24 +29,15 @@
   "error": null,
   "flags": []
  },
- "positions": [
-  {
-   "symbol": "COIN",
-   "side": "long",
-   "qty": 204.0,
-   "entry": 92.65,
-   "price": 98.5,
-   "upl": 1193.4,
-   "upl_pct": 6.314,
-   "value": 20094.0,
-   "stop": null,
-   "target": null,
-   "opened": ""
-  }
- ],
+ "positions": [],
  "universe": [],
  "signals": [],
- "equity_today": [],
+ "equity_today": [
+  {
+   "t": "09:30",
+   "v": 94629.46
+  }
+ ],
  "days": [
   {
    "date": "2026-11-12",
