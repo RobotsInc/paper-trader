@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-08T09:38:07-05:00",
+ "updated": "2026-12-08T09:41:49-05:00",
  "date": "2026-12-08",
  "market_open": true,
  "account": {
-  "equity": 94499.85,
-  "cash": 94526.32,
-  "buying_power": 268875.26,
+  "equity": 94561.19,
+  "cash": 75506.23,
+  "buying_power": 265332.99,
   "start_equity": 94629.46,
-  "day_pnl": -129.61000000000058,
-  "day_pnl_pct": -0.13696580324985552
+  "day_pnl": -68.27000000000407,
+  "day_pnl_pct": -0.07214455202428915
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -5500.149999999994,
-  "pct": -5.5001499999999925,
-  "spy_pct": -4.85636564339782
+  "pnl": -5438.809999999998,
+  "pct": -5.438809999999994,
+  "spy_pct": -4.864907485281744
  },
  "regime": {
-  "spy": 724.005,
-  "spy_vwap": 723.46,
-  "spy_day_pct": 0.16,
+  "spy": 723.94,
+  "spy_vwap": 723.61,
+  "spy_day_pct": 0.15,
   "bias": "up",
-  "time": "2026-12-08T09:38-05:00"
+  "time": "2026-12-08T09:41-05:00"
  },
  "scan": {
   "scanned": 185,
@@ -47,10 +47,10 @@
    "side": "short",
    "qty": 744.0,
    "entry": 25.389731,
-   "price": 25.21,
-   "upl": 133.719864,
-   "upl_pct": 0.7080000000000001,
-   "value": 18756.24,
+   "price": 25.095,
+   "upl": 219.279864,
+   "upl_pct": 1.161,
+   "value": 18670.68,
    "stop": 25.71,
    "target": null,
    "opened": "09:36"
@@ -60,23 +60,36 @@
    "side": "long",
    "qty": 196.0,
    "entry": 96.756735,
-   "price": 96.73,
-   "upl": -5.24006,
-   "upl_pct": -0.027999999999999997,
-   "value": 18959.08,
+   "price": 96.23,
+   "upl": -103.24006,
+   "upl_pct": -0.544,
+   "value": 18861.08,
    "stop": 95.94,
    "target": null,
    "opened": "09:36"
+  },
+  {
+   "symbol": "NOW",
+   "side": "long",
+   "qty": 223.0,
+   "entry": 84.99,
+   "price": 85.14,
+   "upl": 33.45,
+   "upl_pct": 0.17600000000000002,
+   "value": 18986.22,
+   "stop": 84.48,
+   "target": null,
+   "opened": "09:40"
   },
   {
    "symbol": "SPOT",
    "side": "long",
    "qty": 29.0,
    "entry": 643.847241,
-   "price": 642.12,
-   "upl": -50.089989,
-   "upl_pct": -0.268,
-   "value": 18621.48,
+   "price": 645.75,
+   "upl": 55.180011,
+   "upl_pct": 0.296,
+   "value": 18726.75,
    "stop": 640.98,
    "target": null,
    "opened": "09:37"
@@ -86,10 +99,10 @@
    "side": "short",
    "qty": 119.0,
    "entry": 158.603193,
-   "price": 158.41,
-   "upl": 22.989967,
-   "upl_pct": 0.122,
-   "value": 18850.79,
+   "price": 158.39,
+   "upl": 25.369967,
+   "upl_pct": 0.134,
+   "value": 18848.41,
    "stop": 159.24,
    "target": null,
    "opened": "09:36"
@@ -109,7 +122,7 @@
    "score": 15.274,
    "tier": "main",
    "source": "scanner",
-   "price": 25.28,
+   "price": 25.05,
    "status": "SHORT",
    "ai": "",
    "catalyst": ""
@@ -127,7 +140,7 @@
    "score": 7.82,
    "tier": "main",
    "source": "scanner",
-   "price": 22.12,
+   "price": 22.07,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -145,7 +158,7 @@
    "score": 7.08,
    "tier": "main",
    "source": "scanner",
-   "price": 100.09,
+   "price": 100.39,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -163,8 +176,8 @@
    "score": 3.048,
    "tier": "main",
    "source": "core",
-   "price": 664.9,
-   "status": "ABOVE RANGE",
+   "price": 663.25,
+   "status": "WATCH",
    "ai": "",
    "catalyst": ""
   },
@@ -181,7 +194,7 @@
    "score": 2.871,
    "tier": "main",
    "source": "core",
-   "price": 96.595,
+   "price": 96.47,
    "status": "LONG",
    "ai": "",
    "catalyst": ""
@@ -199,7 +212,7 @@
    "score": 2.853,
    "tier": "main",
    "source": "core",
-   "price": 268.87,
+   "price": 268.89,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -217,7 +230,7 @@
    "score": 2.849,
    "tier": "main",
    "source": "core",
-   "price": 170.88,
+   "price": 173.01,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -235,7 +248,7 @@
    "score": 2.804,
    "tier": "main",
    "source": "core",
-   "price": 355.83,
+   "price": 357.92,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -253,7 +266,7 @@
    "score": 2.793,
    "tier": "main",
    "source": "scanner",
-   "price": 29.325,
+   "price": 29.32,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -271,8 +284,8 @@
    "score": 2.536,
    "tier": "main",
    "source": "core",
-   "price": 84.28,
-   "status": "WATCH",
+   "price": 85.225,
+   "status": "LONG",
    "ai": "",
    "catalyst": ""
   },
@@ -289,8 +302,8 @@
    "score": 2.19,
    "tier": "main",
    "source": "core",
-   "price": 1091.82,
-   "status": "WATCH",
+   "price": 1093.81,
+   "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -307,7 +320,7 @@
    "score": 1.724,
    "tier": "main",
    "source": "core",
-   "price": 642.69,
+   "price": 644.94,
    "status": "LONG",
    "ai": "",
    "catalyst": ""
@@ -325,7 +338,7 @@
    "score": 1.719,
    "tier": "main",
    "source": "core",
-   "price": 62.515,
+   "price": 62.72,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -343,8 +356,8 @@
    "score": 1.613,
    "tier": "main",
    "source": "core",
-   "price": 157.565,
-   "status": "WATCH",
+   "price": 157.9,
+   "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
   },
@@ -361,8 +374,8 @@
    "score": 1.564,
    "tier": "main",
    "source": "core",
-   "price": 154.22,
-   "status": "WATCH",
+   "price": 153.01,
+   "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
   },
@@ -379,7 +392,7 @@
    "score": 1.496,
    "tier": "main",
    "source": "core",
-   "price": 57.94,
+   "price": 58.075,
    "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
@@ -397,7 +410,7 @@
    "score": 1.479,
    "tier": "main",
    "source": "core",
-   "price": 158.66,
+   "price": 158.42,
    "status": "SHORT",
    "ai": "",
    "catalyst": ""
@@ -415,7 +428,7 @@
    "score": 1.418,
    "tier": "main",
    "source": "core",
-   "price": 366.795,
+   "price": 365.72,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -433,8 +446,8 @@
    "score": 1.415,
    "tier": "main",
    "source": "core",
-   "price": 1442.81,
-   "status": "WATCH",
+   "price": 1450.0,
+   "status": "SKIPPED MAX POSITIONS",
    "ai": "",
    "catalyst": ""
   },
@@ -451,13 +464,69 @@
    "score": 1.282,
    "tier": "main",
    "source": "core",
-   "price": 96.91,
+   "price": 96.25,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   }
  ],
  "signals": [
+  {
+   "time": "2026-12-08T09:40-05:00",
+   "symbol": "LLY",
+   "side": "long",
+   "price": 1446.74,
+   "stop": 1442.93,
+   "target": null,
+   "qty": 13,
+   "or_high": 1446.53,
+   "or_low": 1427.2,
+   "action": "skipped_max_positions",
+   "reason": "",
+   "market": "up"
+  },
+  {
+   "time": "2026-12-08T09:40-05:00",
+   "symbol": "NOW",
+   "side": "long",
+   "price": 84.9,
+   "stop": 84.48,
+   "target": null,
+   "qty": 223,
+   "or_high": 84.83,
+   "or_low": 83.45,
+   "action": "entered",
+   "reason": "",
+   "market": "up"
+  },
+  {
+   "time": "2026-12-08T09:39-05:00",
+   "symbol": "QCOM",
+   "side": "long",
+   "price": 158.01,
+   "stop": 157.13,
+   "target": null,
+   "qty": 119,
+   "or_high": 157.895,
+   "or_low": 156.71,
+   "action": "skipped_max_positions",
+   "reason": "",
+   "market": "up"
+  },
+  {
+   "time": "2026-12-08T09:38-05:00",
+   "symbol": "ARM",
+   "side": "short",
+   "price": 153.815,
+   "stop": 155.28,
+   "target": null,
+   "qty": 122,
+   "or_high": 155.95,
+   "or_low": 154.01,
+   "action": "skipped_max_positions",
+   "reason": "",
+   "market": "up"
+  },
   {
    "time": "2026-12-08T09:38-05:00",
    "symbol": "PYPL",
@@ -565,6 +634,10 @@
   {
    "t": "09:34",
    "v": 94579.77
+  },
+  {
+   "t": "09:38",
+   "v": 94464.25
   }
  ],
  "days": [

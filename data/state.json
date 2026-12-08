@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 724.005,
-    "spy_vwap": 723.46,
-    "spy_day_pct": 0.16,
+    "spy": 723.94,
+    "spy_vwap": 723.61,
+    "spy_day_pct": 0.15,
     "bias": "up",
-    "time": "2026-12-08T09:38-05:00"
+    "time": "2026-12-08T09:41-05:00"
   },
   "ai": {
     "done": true,
@@ -310,7 +310,11 @@
     "ORCL",
     "SPOT",
     "T",
-    "PYPL"
+    "PYPL",
+    "ARM",
+    "QCOM",
+    "NOW",
+    "LLY"
   ],
   "signals": [
     {
@@ -410,6 +414,62 @@
       "action": "skipped_max_positions",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-08T09:38-05:00",
+      "symbol": "ARM",
+      "side": "short",
+      "price": 153.815,
+      "stop": 155.28,
+      "target": null,
+      "qty": 122,
+      "or_high": 155.95,
+      "or_low": 154.01,
+      "action": "skipped_max_positions",
+      "reason": "",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-08T09:39-05:00",
+      "symbol": "QCOM",
+      "side": "long",
+      "price": 158.01,
+      "stop": 157.13,
+      "target": null,
+      "qty": 119,
+      "or_high": 157.895,
+      "or_low": 156.71,
+      "action": "skipped_max_positions",
+      "reason": "",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-08T09:40-05:00",
+      "symbol": "NOW",
+      "side": "long",
+      "price": 84.9,
+      "stop": 84.48,
+      "target": null,
+      "qty": 223,
+      "or_high": 84.83,
+      "or_low": 83.45,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-08T09:40-05:00",
+      "symbol": "LLY",
+      "side": "long",
+      "price": 1446.74,
+      "stop": 1442.93,
+      "target": null,
+      "qty": 13,
+      "or_high": 1446.53,
+      "or_low": 1427.2,
+      "action": "skipped_max_positions",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
@@ -417,27 +477,27 @@
     "XBI": true
   },
   "last_prices": {
-    "LLY": 1442.81,
-    "NOW": 84.28,
-    "SPY": 724.005,
-    "T": 22.12,
-    "DASH": 170.88,
-    "UNH": 366.795,
-    "META": 664.9,
-    "PYPL": 57.94,
-    "JNJ": 268.87,
-    "UBER": 62.515,
-    "ARM": 154.22,
-    "QCOM": 157.565,
-    "GDDY": 100.09,
-    "LULU": 96.595,
-    "TSLA": 355.83,
-    "SPOT": 642.69,
-    "XBI": 158.66,
-    "IONQ": 29.325,
-    "ORCL": 96.91,
-    "COGT": 25.28,
-    "COST": 1091.82
+    "TSLA": 357.92,
+    "ORCL": 96.25,
+    "QCOM": 157.9,
+    "IONQ": 29.32,
+    "LULU": 96.47,
+    "COST": 1093.81,
+    "PYPL": 58.075,
+    "SPY": 723.94,
+    "GDDY": 100.39,
+    "UNH": 365.72,
+    "NOW": 85.225,
+    "DASH": 173.01,
+    "LLY": 1450.0,
+    "T": 22.07,
+    "XBI": 158.42,
+    "META": 663.25,
+    "ARM": 153.01,
+    "COGT": 25.05,
+    "UBER": 62.72,
+    "JNJ": 268.89,
+    "SPOT": 644.94
   },
   "halted": false,
   "eod_done": false,
