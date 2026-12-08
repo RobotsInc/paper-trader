@@ -82,3 +82,7 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-04,DOCU,long,skipped_side_cap,already 3 longs,92.725,92.28,stop,207,-92.11,-1.0
 2026-12-04,IBM,long,skipped_side_cap,already 3 longs,278.585,277.72,stop,69,-59.68,-1.0
 2026-12-04,AVGO,short,skipped_correlated,same group as ARM (semis),322.31,315.74,time_exit,59,387.63,3.42
+2026-12-07,LRCX,short,skipped_side_cap,already 3 shorts,184.205,185.83,stop,103,-167.38,-1.0
+2026-12-07,BKV,short,skipped_max_positions,,13.495,13.59,stop,1411,-134.05,-1.0
+2026-12-07,TSLA,short,skipped_max_positions,,358.63,360.81,stop,53,-115.54,-1.0
+2026-12-07,APP,long,skipped_max_positions,,400.69,398.12,stop,47,-120.79,-1.0
