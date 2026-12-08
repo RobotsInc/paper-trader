@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:41:44-05:00",
+ "updated": "2026-12-08T15:45:50-05:00",
  "date": "2026-12-08",
  "market_open": true,
  "account": {
@@ -954,6 +954,10 @@
   {
    "t": "15:37",
    "v": 93633.5
+  },
+  {
+   "t": "15:41",
+   "v": 93633.5
   }
  ],
  "days": [
@@ -1194,9 +1198,96 @@
    "spy_pct": "-0.505",
    "longs": "3",
    "shorts": "7"
+  },
+  {
+   "date": "2026-12-08",
+   "start_equity": "94629.46",
+   "end_equity": "93633.5",
+   "pnl": "-995.96",
+   "pnl_pct": "-1.052",
+   "trades": "7",
+   "wins": "0",
+   "signals": "12",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "722.82",
+   "spy_close": "724.95",
+   "spy_pct": "0.295",
+   "longs": "5",
+   "shorts": "2"
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-08",
+   "symbol": "NOW",
+   "side": "long",
+   "qty": "223.0",
+   "entry": "84.99",
+   "exit": "84.45",
+   "pnl": "-120.42",
+   "pnl_pct": "-0.64"
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "T",
+   "side": "long",
+   "qty": "854.0",
+   "entry": "22.13",
+   "exit": "22.05",
+   "pnl": "-67.32",
+   "pnl_pct": "-0.36"
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "SPOT",
+   "side": "long",
+   "qty": "29.0",
+   "entry": "643.85",
+   "exit": "640.96",
+   "pnl": "-83.73",
+   "pnl_pct": "-0.45"
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "XBI",
+   "side": "short",
+   "qty": "119.0",
+   "entry": "158.6",
+   "exit": "159.29",
+   "pnl": "-81.82",
+   "pnl_pct": "-0.43"
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "LULU",
+   "side": "long",
+   "qty": "196.0",
+   "entry": "96.76",
+   "exit": "95.91",
+   "pnl": "-165.96",
+   "pnl_pct": "-0.88"
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "ORCL",
+   "side": "long",
+   "qty": "193.0",
+   "entry": "97.91",
+   "exit": "96.97",
+   "pnl": "-181.3",
+   "pnl_pct": "-0.96"
+  },
+  {
+   "date": "2026-12-08",
+   "symbol": "COGT",
+   "side": "short",
+   "qty": "744.0",
+   "entry": "25.39",
+   "exit": "25.72",
+   "pnl": "-245.72",
+   "pnl_pct": "-1.3"
+  },
   {
    "date": "2026-12-07",
    "symbol": "IONQ",
@@ -1426,107 +1517,37 @@
    "exit": "482.11",
    "pnl": "-65.43",
    "pnl_pct": "-0.34"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "CRM",
-   "side": "long",
-   "qty": "112.0",
-   "entry": "172.75",
-   "exit": "171.5",
-   "pnl": "-139.69",
-   "pnl_pct": "-0.72"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "SNOW",
-   "side": "short",
-   "qty": "68.0",
-   "entry": "285.27",
-   "exit": "287.66",
-   "pnl": "-162.99",
-   "pnl_pct": "-0.84"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "MSTR",
-   "side": "short",
-   "qty": "275.0",
-   "entry": "70.71",
-   "exit": "71.88",
-   "pnl": "-321.75",
-   "pnl_pct": "-1.65"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "MRNA",
-   "side": "short",
-   "qty": "81.0",
-   "entry": "241.65",
-   "exit": "243.59",
-   "pnl": "-157.14",
-   "pnl_pct": "-0.8"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "WFC",
-   "side": "long",
-   "qty": "245.0",
-   "entry": "80.32",
-   "exit": "80.01",
-   "pnl": "-75.95",
-   "pnl_pct": "-0.39"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "TXN",
-   "side": "long",
-   "qty": "68.0",
-   "entry": "289.35",
-   "exit": "287.09",
-   "pnl": "-153.68",
-   "pnl_pct": "-0.78"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "COIN",
-   "side": "long",
-   "qty": "199.0",
-   "entry": "98.95",
-   "exit": "97.8",
-   "pnl": "-228.77",
-   "pnl_pct": "-1.16"
   }
  ],
  "summary": {
-  "days": 12,
+  "days": 13,
   "start_equity": 98453.79,
-  "end_equity": 94638.13000000002,
-  "return_pct": -3.876,
-  "spy_return_pct": -5.022,
-  "trades": 113,
-  "win_rate": 19.5,
+  "end_equity": 93633.5,
+  "return_pct": -4.896,
+  "spy_return_pct": -4.513,
+  "trades": 120,
+  "win_rate": 18.3,
   "avg_win": 358.39,
-  "avg_loss": -136.79,
-  "profit_factor": 0.63,
-  "max_drawdown_pct": -5.5,
+  "avg_loss": -136.67,
+  "profit_factor": 0.59,
+  "max_drawdown_pct": -6.5,
   "best_day": 916.84,
   "worst_day": -1995.29,
   "green_days": 5,
   "by_side": {
    "long": {
-    "trades": 54,
-    "pnl": -4618.85,
-    "win_rate": 14.8
+    "trades": 59,
+    "pnl": -5237.58,
+    "win_rate": 13.6
    },
    "short": {
-    "trades": 59,
-    "pnl": 55.61,
-    "win_rate": 23.7
+    "trades": 61,
+    "pnl": -271.93,
+    "win_rate": 23.0
    }
   },
-  "est_slippage": 1306.86,
-  "return_after_slippage_pct": -5.203,
+  "est_slippage": 1386.06,
+  "return_after_slippage_pct": -6.304,
   "ai_blocked": 9,
   "ai_blocked_pnl": 824.67
  }

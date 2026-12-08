@@ -86,3 +86,8 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-07,BKV,short,skipped_max_positions,,13.495,13.59,stop,1411,-134.05,-1.0
 2026-12-07,TSLA,short,skipped_max_positions,,358.63,360.81,stop,53,-115.54,-1.0
 2026-12-07,APP,long,skipped_max_positions,,400.69,398.12,stop,47,-120.79,-1.0
+2026-12-08,PYPL,long,skipped_max_positions,,57.94,57.77,stop,326,-55.42,-1.0
+2026-12-08,ARM,short,skipped_max_positions,,153.815,154.06,time_exit,122,-29.89,-0.17
+2026-12-08,QCOM,long,skipped_max_positions,,158.01,157.13,stop,119,-104.72,-1.0
+2026-12-08,LLY,long,skipped_max_positions,,1446.74,1442.93,stop,13,-49.53,-1.0
+2026-12-08,UBER,long,skipped_max_positions,,63.13,62.89,stop,300,-72.0,-1.0
