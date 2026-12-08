@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-08T09:11:45-05:00",
+ "updated": "2026-12-08T09:13:48-05:00",
  "date": "2026-12-08",
  "market_open": false,
  "account": {
-  "equity": 94617.73,
+  "equity": 94638.13,
   "cash": 74564.53,
-  "buying_power": 354407.08,
+  "buying_power": 354464.2,
   "start_equity": 94638.13,
-  "day_pnl": -20.40000000000873,
-  "day_pnl_pct": -0.02155579363202209
+  "day_pnl": 0.0,
+  "day_pnl_pct": 0.0
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,8 +16,8 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -5382.270000000004,
-  "pct": -5.38227,
+  "pnl": -5361.869999999995,
+  "pct": -5.361869999999991,
   "spy_pct": null
  },
  "regime": {},
@@ -35,10 +35,10 @@
    "side": "long",
    "qty": 204.0,
    "entry": 92.65,
-   "price": 98.3,
-   "upl": 1152.6,
-   "upl_pct": 6.098,
-   "value": 20053.2,
+   "price": 98.4,
+   "upl": 1173.0,
+   "upl_pct": 6.2059999999999995,
+   "value": 20073.6,
    "stop": null,
    "target": null,
    "opened": ""
