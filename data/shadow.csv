@@ -91,3 +91,6 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-08,QCOM,long,skipped_max_positions,,158.01,157.13,stop,119,-104.72,-1.0
 2026-12-08,LLY,long,skipped_max_positions,,1446.74,1442.93,stop,13,-49.53,-1.0
 2026-12-08,UBER,long,skipped_max_positions,,63.13,62.89,stop,300,-72.0,-1.0
+2026-12-09,AMAT,long,skipped_correlated,same group as MU (semis),322.145,319.72,stop,58,-140.65,-1.0
+2026-12-09,MRNA,long,skipped_side_cap,already 3 longs,267.99,266.34,stop,69,-113.85,-1.0
+2026-12-09,AVAV,long,skipped_side_cap,already 3 longs,131.66,130.81,stop,142,-120.7,-1.0

@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-09T15:42:07-05:00",
+ "updated": "2026-12-09T15:46:12-05:00",
  "date": "2026-12-09",
  "market_open": true,
  "account": {
-  "equity": 92965.94,
-  "cash": 74406.1,
-  "buying_power": 349591.95,
+  "equity": 93098.8,
+  "cash": 93098.8,
+  "buying_power": 372395.2,
   "start_equity": 93630.35,
-  "day_pnl": -664.4100000000035,
-  "day_pnl_pct": -0.7096096511441052
+  "day_pnl": -531.5500000000029,
+  "day_pnl_pct": -0.5677112175699439
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,8 +16,8 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -7034.059999999998,
-  "pct": -7.0340599999999975,
+  "pnl": -6901.199999999997,
+  "pct": -6.901199999999996,
   "spy_pct": -5.761143818334736
  },
  "regime": {
@@ -41,21 +41,7 @@
   "error": null,
   "flags": []
  },
- "positions": [
-  {
-   "symbol": "MU",
-   "side": "long",
-   "qty": 26.0,
-   "entry": 699.848846,
-   "price": 713.84,
-   "upl": 363.770004,
-   "upl_pct": 1.999,
-   "value": 18559.84,
-   "stop": 693.64,
-   "target": null,
-   "opened": "09:36"
-  }
- ],
+ "positions": [],
  "universe": [
   {
    "symbol": "AVAV",
@@ -269,7 +255,7 @@
    "tier": "main",
    "source": "core",
    "price": 719.035,
-   "status": "LONG",
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -962,6 +948,10 @@
   {
    "t": "15:38",
    "v": 92910.17
+  },
+  {
+   "t": "15:42",
+   "v": 92973.35
   }
  ],
  "days": [
@@ -1219,9 +1209,106 @@
    "spy_pct": "0.295",
    "longs": "5",
    "shorts": "2"
+  },
+  {
+   "date": "2026-12-09",
+   "start_equity": "93630.35",
+   "end_equity": "93098.8",
+   "pnl": "-531.55",
+   "pnl_pct": "-0.568",
+   "trades": "8",
+   "wins": "1",
+   "signals": "11",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "722.53",
+   "spy_close": "721.33",
+   "spy_pct": "-0.166",
+   "longs": "4",
+   "shorts": "4"
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-09",
+   "symbol": "NU",
+   "side": "long",
+   "qty": "1446.0",
+   "entry": "12.99",
+   "exit": "12.93",
+   "pnl": "-86.76",
+   "pnl_pct": "-0.46"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "COIN",
+   "side": "long",
+   "qty": "173.0",
+   "entry": "107.63",
+   "exit": "106.8",
+   "pnl": "-143.92",
+   "pnl_pct": "-0.77"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "ADBE",
+   "side": "short",
+   "qty": "88.0",
+   "entry": "212.02",
+   "exit": "212.99",
+   "pnl": "-85.36",
+   "pnl_pct": "-0.46"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "RBLX",
+   "side": "long",
+   "qty": "270.0",
+   "entry": "69.17",
+   "exit": "68.73",
+   "pnl": "-118.55",
+   "pnl_pct": "-0.63"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "PLAB",
+   "side": "short",
+   "qty": "917.0",
+   "entry": "20.3",
+   "exit": "20.63",
+   "pnl": "-301.67",
+   "pnl_pct": "-1.62"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "RIVN",
+   "side": "short",
+   "qty": "1616.0",
+   "entry": "11.55",
+   "exit": "11.65",
+   "pnl": "-154.24",
+   "pnl_pct": "-0.83"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "MU",
+   "side": "long",
+   "qty": "26.0",
+   "entry": "699.85",
+   "exit": "718.95",
+   "pnl": "496.63",
+   "pnl_pct": "2.73"
+  },
+  {
+   "date": "2026-12-09",
+   "symbol": "LULU",
+   "side": "short",
+   "qty": "202.0",
+   "entry": "92.42",
+   "exit": "93.1",
+   "pnl": "-137.68",
+   "pnl_pct": "-0.74"
+  },
   {
    "date": "2026-12-08",
    "symbol": "NOW",
@@ -1441,117 +1528,37 @@
    "exit": "455.99",
    "pnl": "-74.34",
    "pnl_pct": "-0.39"
-  },
-  {
-   "date": "2026-12-04",
-   "symbol": "NET",
-   "side": "long",
-   "qty": "51.0",
-   "entry": "378.0",
-   "exit": "375.22",
-   "pnl": "-141.67",
-   "pnl_pct": "-0.73"
-  },
-  {
-   "date": "2026-12-04",
-   "symbol": "ADBE",
-   "side": "long",
-   "qty": "85.0",
-   "entry": "224.79",
-   "exit": "223.59",
-   "pnl": "-102.14",
-   "pnl_pct": "-0.53"
-  },
-  {
-   "date": "2026-12-04",
-   "symbol": "RBLX",
-   "side": "long",
-   "qty": "330.0",
-   "entry": "58.42",
-   "exit": "57.84",
-   "pnl": "-192.45",
-   "pnl_pct": "-1.0"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "NET",
-   "side": "long",
-   "qty": "51.0",
-   "entry": "378.49",
-   "exit": "375.74",
-   "pnl": "-140.31",
-   "pnl_pct": "-0.73"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "QBTS",
-   "side": "long",
-   "qty": "1854.0",
-   "entry": "10.44",
-   "exit": "10.33",
-   "pnl": "-220.14",
-   "pnl_pct": "-1.14"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "RGTI",
-   "side": "long",
-   "qty": "1700.0",
-   "entry": "11.4",
-   "exit": "11.33",
-   "pnl": "-127.09",
-   "pnl_pct": "-0.66"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "IONQ",
-   "side": "long",
-   "qty": "599.0",
-   "entry": "32.52",
-   "exit": "32.18",
-   "pnl": "-202.35",
-   "pnl_pct": "-1.04"
-  },
-  {
-   "date": "2026-12-03",
-   "symbol": "AMGN",
-   "side": "short",
-   "qty": "40.0",
-   "entry": "480.48",
-   "exit": "482.11",
-   "pnl": "-65.43",
-   "pnl_pct": "-0.34"
   }
  ],
  "summary": {
-  "days": 13,
+  "days": 14,
   "start_equity": 98453.79,
-  "end_equity": 93633.5,
-  "return_pct": -4.896,
-  "spy_return_pct": -4.513,
-  "trades": 120,
-  "win_rate": 18.3,
-  "avg_win": 358.39,
-  "avg_loss": -136.67,
-  "profit_factor": 0.59,
-  "max_drawdown_pct": -6.5,
+  "end_equity": 93098.79999999999,
+  "return_pct": -5.439,
+  "spy_return_pct": -4.99,
+  "trades": 128,
+  "win_rate": 18.0,
+  "avg_win": 364.4,
+  "avg_loss": -137.36,
+  "profit_factor": 0.58,
+  "max_drawdown_pct": -7.04,
   "best_day": 916.84,
   "worst_day": -1995.29,
   "green_days": 5,
   "by_side": {
    "long": {
-    "trades": 59,
-    "pnl": -5237.58,
-    "win_rate": 13.6
+    "trades": 63,
+    "pnl": -5090.18,
+    "win_rate": 14.3
    },
    "short": {
-    "trades": 61,
-    "pnl": -271.93,
-    "win_rate": 23.0
+    "trades": 65,
+    "pnl": -950.88,
+    "win_rate": 21.5
    }
   },
-  "est_slippage": 1386.06,
-  "return_after_slippage_pct": -6.304,
+  "est_slippage": 1475.64,
+  "return_after_slippage_pct": -6.938,
   "ai_blocked": 9,
   "ai_blocked_pnl": 824.67
  }
