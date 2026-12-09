@@ -33,12 +33,12 @@ The AI blocked 9 trade(s) the rules wanted. Simulated outcome of those trades: $
 
 ## Small-cap experiment ($5-$10 stocks: tracked, not traded)
 
-Real bid-ask spread at signal time, main list: median **0.081%** over 213 signals (the backtest assumed 0.06% round trip).
+Real bid-ask spread at signal time, main list: median **0.083%** over 224 signals (the backtest assumed 0.06% round trip).
 Real spread, small caps: median **0.247%**.
 
 | | Signals | Avg R before costs | Avg R after the spread | Won (after spread) |
 |---|---|---|---|---|
-| $5-$10 stocks | 5 | +2.491 | +2.174 | 2/5 |
+| $5-$10 stocks | 6 | +1.910 | +1.620 | 2/6 |
 
 R = profit as a multiple of the risk to the stop. Positive after the spread over 50+ signals would justify trading this tier; until then it's just watched.
 
