@@ -291,11 +291,11 @@
     "small_tracked": 1
   },
   "regime": {
-    "spy": 726.41,
-    "spy_vwap": 724.35,
-    "spy_day_pct": 0.54,
+    "spy": 726.63,
+    "spy_vwap": 724.74,
+    "spy_day_pct": 0.57,
     "bias": "up",
-    "time": "2026-12-09T09:45-05:00"
+    "time": "2026-12-09T09:49-05:00"
   },
   "ai": {
     "done": true,
@@ -311,7 +311,9 @@
     "PLAB",
     "ADBE",
     "RBLX",
-    "COIN"
+    "COIN",
+    "MRNA",
+    "AVAV"
   ],
   "signals": [
     {
@@ -425,6 +427,34 @@
       "action": "entered",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-09T09:47-05:00",
+      "symbol": "MRNA",
+      "side": "long",
+      "price": 267.99,
+      "stop": 266.34,
+      "target": null,
+      "qty": 69,
+      "or_high": 267.93,
+      "or_low": 259.795,
+      "action": "skipped_side_cap",
+      "reason": "already 3 longs",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-09T09:47-05:00",
+      "symbol": "AVAV",
+      "side": "long",
+      "price": 131.66,
+      "stop": 130.81,
+      "target": null,
+      "qty": 142,
+      "or_high": 131.56,
+      "or_low": 121.58,
+      "action": "skipped_side_cap",
+      "reason": "already 3 longs",
+      "market": "up"
     }
   ],
   "shortable": {
@@ -434,28 +464,28 @@
     "ADBE": true
   },
   "last_prices": {
-    "SPY": 726.41,
-    "APP": 433.88,
-    "AMAT": 321.69,
-    "PLAB": 20.58,
-    "ADBE": 212.9,
-    "MARA": 5.245,
-    "LULU": 92.76,
-    "COIN": 107.91,
-    "CHWY": 25.54,
-    "AVAV": 131.12,
-    "RBLX": 69.47,
-    "SCHW": 94.98,
-    "NU": 12.82,
-    "MOD": 252.77,
-    "MSFT": 465.155,
-    "AXP": 315.77,
-    "RIVN": 11.51,
-    "MU": 708.72,
-    "MRNA": 265.29,
-    "RTX": 205.33,
-    "ABNB": 187.27,
-    "NET": 362.375
+    "NU": 12.845,
+    "AVAV": 132.03,
+    "MOD": 252.75,
+    "MRNA": 267.34,
+    "ABNB": 187.62,
+    "MU": 711.395,
+    "SCHW": 94.85,
+    "RTX": 205.975,
+    "COIN": 109.04,
+    "APP": 431.69,
+    "NET": 361.44,
+    "RIVN": 11.4,
+    "AXP": 316.34,
+    "MSFT": 464.73,
+    "SPY": 726.63,
+    "RBLX": 69.06,
+    "CHWY": 25.695,
+    "MARA": 5.28,
+    "LULU": 94.2,
+    "AMAT": 321.25,
+    "PLAB": 20.645,
+    "ADBE": 214.03
   },
   "halted": false,
   "eod_done": false,
