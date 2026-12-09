@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-09T09:38:07-05:00",
+ "updated": "2026-12-09T09:41:51-05:00",
  "date": "2026-12-09",
  "market_open": true,
  "account": {
-  "equity": 93442.8,
-  "cash": 93961.4,
-  "buying_power": 276832.37,
+  "equity": 93715.07,
+  "cash": 112577.44,
+  "buying_power": 256086.04,
   "start_equity": 93630.35,
-  "day_pnl": -187.5500000000029,
-  "day_pnl_pct": -0.20030898100883432
+  "day_pnl": 84.72000000000116,
+  "day_pnl_pct": 0.09048348105074044
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,16 +16,16 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -6557.199999999997,
-  "pct": -6.557199999999996,
-  "spy_pct": -4.786059714045421
+  "pnl": -6284.929999999993,
+  "pct": -6.284929999999989,
+  "spy_pct": -4.7716042893187645
  },
  "regime": {
-  "spy": 724.54,
-  "spy_vwap": 723.55,
-  "spy_day_pct": 0.28,
+  "spy": 724.65,
+  "spy_vwap": 723.68,
+  "spy_day_pct": 0.29,
   "bias": "up",
-  "time": "2026-12-09T09:38-05:00"
+  "time": "2026-12-09T09:41-05:00"
  },
  "scan": {
   "scanned": 180,
@@ -47,23 +47,36 @@
    "side": "long",
    "qty": 26.0,
    "entry": 699.848846,
-   "price": 701.66,
-   "upl": 47.090004,
-   "upl_pct": 0.259,
-   "value": 18243.16,
+   "price": 704.24,
+   "upl": 114.170004,
+   "upl_pct": 0.627,
+   "value": 18310.24,
    "stop": 693.64,
    "target": null,
    "opened": "09:36"
+  },
+  {
+   "symbol": "PLAB",
+   "side": "short",
+   "qty": 917.0,
+   "entry": 20.301026,
+   "price": 20.21,
+   "upl": 83.470842,
+   "upl_pct": 0.44799999999999995,
+   "value": 18532.57,
+   "stop": 20.58,
+   "target": null,
+   "opened": "09:40"
   },
   {
    "symbol": "RIVN",
    "side": "short",
    "qty": 1616.0,
    "entry": 11.55,
-   "price": 11.61,
-   "upl": -96.96,
-   "upl_pct": -0.519,
-   "value": 18761.76,
+   "price": 11.535,
+   "upl": 24.24,
+   "upl_pct": 0.13,
+   "value": 18640.56,
    "stop": 11.64,
    "target": null,
    "opened": "09:37"
@@ -83,7 +96,7 @@
    "score": 53.265,
    "tier": "main",
    "source": "scanner",
-   "price": 130.0,
+   "price": 129.38,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -101,8 +114,8 @@
    "score": 12.456,
    "tier": "main",
    "source": "scanner",
-   "price": 25.07,
-   "status": "WATCH",
+   "price": 25.535,
+   "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -119,7 +132,7 @@
    "score": 9.983,
    "tier": "main",
    "source": "core",
-   "price": 92.25,
+   "price": 92.41,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -137,7 +150,7 @@
    "score": 9.38,
    "tier": "main",
    "source": "scanner",
-   "price": 253.025,
+   "price": 252.99,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -155,8 +168,8 @@
    "score": 6.625,
    "tier": "main",
    "source": "core",
-   "price": 203.76,
-   "status": "WATCH",
+   "price": 204.58,
+   "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -173,8 +186,8 @@
    "score": 5.396,
    "tier": "main",
    "source": "scanner",
-   "price": 21.04,
-   "status": "WATCH",
+   "price": 20.49,
+   "status": "SHORT",
    "ai": "",
    "catalyst": ""
   },
@@ -191,7 +204,7 @@
    "score": 4.164,
    "tier": "main",
    "source": "core",
-   "price": 11.6,
+   "price": 11.535,
    "status": "SHORT",
    "ai": "",
    "catalyst": ""
@@ -209,7 +222,7 @@
    "score": 3.848,
    "tier": "main",
    "source": "scanner",
-   "price": 12.79,
+   "price": 12.8,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -227,8 +240,8 @@
    "score": 3.49,
    "tier": "main",
    "source": "core",
-   "price": 435.3,
-   "status": "WATCH",
+   "price": 434.16,
+   "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -245,7 +258,7 @@
    "score": 2.832,
    "tier": "main",
    "source": "core",
-   "price": 213.34,
+   "price": 212.68,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -263,7 +276,7 @@
    "score": 2.532,
    "tier": "main",
    "source": "core",
-   "price": 106.15,
+   "price": 106.865,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -281,7 +294,7 @@
    "score": 2.473,
    "tier": "main",
    "source": "core",
-   "price": 701.65,
+   "price": 704.27,
    "status": "LONG",
    "ai": "",
    "catalyst": ""
@@ -299,7 +312,7 @@
    "score": 2.393,
    "tier": "main",
    "source": "core",
-   "price": 314.32,
+   "price": 314.16,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -317,7 +330,7 @@
    "score": 2.245,
    "tier": "main",
    "source": "core",
-   "price": 187.06,
+   "price": 186.56,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -335,7 +348,7 @@
    "score": 2.169,
    "tier": "main",
    "source": "core",
-   "price": 321.01,
+   "price": 320.03,
    "status": "SKIPPED CORRELATED",
    "ai": "",
    "catalyst": ""
@@ -353,7 +366,7 @@
    "score": 1.977,
    "tier": "main",
    "source": "core",
-   "price": 363.67,
+   "price": 358.43,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -371,7 +384,7 @@
    "score": 1.779,
    "tier": "main",
    "source": "core",
-   "price": 68.92,
+   "price": 68.935,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -389,7 +402,7 @@
    "score": 1.739,
    "tier": "main",
    "source": "core",
-   "price": 94.325,
+   "price": 94.49,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -407,7 +420,7 @@
    "score": 1.729,
    "tier": "main",
    "source": "core",
-   "price": 465.15,
+   "price": 465.13,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -425,13 +438,27 @@
    "score": 1.719,
    "tier": "main",
    "source": "core",
-   "price": 261.18,
+   "price": 261.35,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
   }
  ],
  "signals": [
+  {
+   "time": "2026-12-09T09:40-05:00",
+   "symbol": "PLAB",
+   "side": "short",
+   "price": 20.38,
+   "stop": 20.58,
+   "target": null,
+   "qty": 917,
+   "or_high": 22.085,
+   "or_low": 20.505,
+   "action": "entered",
+   "reason": "",
+   "market": "up"
+  },
   {
    "time": "2026-12-09T09:37-05:00",
    "symbol": "RIVN",
@@ -497,6 +524,10 @@
   {
    "t": "09:34",
    "v": 93630.35
+  },
+  {
+   "t": "09:38",
+   "v": 93433.58
   }
  ],
  "days": [

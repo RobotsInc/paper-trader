@@ -291,11 +291,11 @@
     "small_tracked": 1
   },
   "regime": {
-    "spy": 724.54,
-    "spy_vwap": 723.55,
-    "spy_day_pct": 0.28,
+    "spy": 724.65,
+    "spy_vwap": 723.68,
+    "spy_day_pct": 0.29,
     "bias": "up",
-    "time": "2026-12-09T09:38-05:00"
+    "time": "2026-12-09T09:41-05:00"
   },
   "ai": {
     "done": true,
@@ -307,7 +307,8 @@
     "LULU",
     "MU",
     "AMAT",
-    "RIVN"
+    "RIVN",
+    "PLAB"
   ],
   "signals": [
     {
@@ -365,35 +366,50 @@
       "action": "entered",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-09T09:40-05:00",
+      "symbol": "PLAB",
+      "side": "short",
+      "price": 20.38,
+      "stop": 20.58,
+      "target": null,
+      "qty": 917,
+      "or_high": 22.085,
+      "or_low": 20.505,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
     "LULU": true,
-    "RIVN": true
+    "RIVN": true,
+    "PLAB": true
   },
   "last_prices": {
-    "COIN": 106.15,
-    "RIVN": 11.6,
-    "ADBE": 213.34,
-    "SCHW": 94.325,
-    "MU": 701.65,
-    "LULU": 92.25,
-    "APP": 435.3,
-    "MOD": 253.025,
-    "CHWY": 25.07,
-    "NET": 363.67,
-    "ABNB": 187.06,
-    "MSFT": 465.15,
-    "AVAV": 130.0,
-    "RTX": 203.76,
-    "AMAT": 321.01,
-    "MRNA": 261.18,
-    "NU": 12.79,
-    "SPY": 724.54,
-    "MARA": 5.18,
-    "AXP": 314.32,
-    "RBLX": 68.92,
-    "PLAB": 21.04
+    "CHWY": 25.535,
+    "ABNB": 186.56,
+    "MSFT": 465.13,
+    "AMAT": 320.03,
+    "RIVN": 11.535,
+    "RBLX": 68.935,
+    "MOD": 252.99,
+    "SCHW": 94.49,
+    "MRNA": 261.35,
+    "AXP": 314.16,
+    "SPY": 724.65,
+    "RTX": 204.58,
+    "COIN": 106.865,
+    "MARA": 5.105,
+    "NET": 358.43,
+    "AVAV": 129.38,
+    "MU": 704.27,
+    "NU": 12.8,
+    "LULU": 92.41,
+    "ADBE": 212.68,
+    "PLAB": 20.49,
+    "APP": 434.16
   },
   "halted": false,
   "eod_done": false,
