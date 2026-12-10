@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 717.34,
-    "spy_vwap": 721.63,
-    "spy_day_pct": -0.1,
+    "spy": 715.68,
+    "spy_vwap": 721.48,
+    "spy_day_pct": -0.33,
     "bias": "down",
-    "time": "2026-12-10T10:15-05:00"
+    "time": "2026-12-10T10:19-05:00"
   },
   "ai": {
     "done": true,
@@ -317,7 +317,8 @@
     "PLTR",
     "SPCX",
     "SOFI",
-    "ADBE"
+    "ADBE",
+    "NET"
   ],
   "signals": [
     {
@@ -515,35 +516,50 @@
       "action": "entered",
       "reason": "",
       "market": "down"
+    },
+    {
+      "time": "2026-12-10T10:18-05:00",
+      "symbol": "NET",
+      "side": "short",
+      "price": 346.06,
+      "stop": 348.5,
+      "target": null,
+      "qty": 53,
+      "or_high": 358.78,
+      "or_low": 346.675,
+      "action": "entered",
+      "reason": "",
+      "market": "down"
     }
   ],
   "shortable": {
     "CAT": true,
     "GM": true,
-    "SOFI": true
+    "SOFI": true,
+    "NET": true
   },
   "last_prices": {
-    "SPCX": 141.79,
-    "CAT": 539.58,
-    "KLAC": 140.21,
-    "ADBE": 204.67,
-    "PFE": 28.615,
-    "DASH": 169.23,
-    "GLUE": 11.14,
-    "SPY": 717.34,
-    "SCHE": 32.26,
-    "MCD": 280.76,
-    "LULU": 95.36,
-    "IWM": 268.41,
-    "RIVN": 11.22,
-    "C": 111.63,
-    "PLTR": 188.08,
-    "GM": 81.58,
-    "GLD": 343.55,
-    "AVGO": 331.52,
-    "NET": 347.22,
-    "UBER": 61.51,
-    "SOFI": 13.145
+    "DASH": 168.68,
+    "PLTR": 187.55,
+    "GLUE": 11.13,
+    "SPY": 715.68,
+    "ADBE": 204.12,
+    "GM": 81.16,
+    "C": 111.38,
+    "KLAC": 139.43,
+    "SPCX": 141.205,
+    "GLD": 343.69,
+    "NET": 346.325,
+    "SOFI": 13.07,
+    "RIVN": 11.115,
+    "UBER": 61.41,
+    "IWM": 267.79,
+    "SCHE": 32.14,
+    "MCD": 280.53,
+    "PFE": 28.635,
+    "AVGO": 330.43,
+    "LULU": 94.49,
+    "CAT": 539.26
   },
   "halted": false,
   "eod_done": false,
