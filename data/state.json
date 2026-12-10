@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 723.335,
-    "spy_vwap": 721.63,
-    "spy_day_pct": 0.73,
+    "spy": 724.47,
+    "spy_vwap": 722.82,
+    "spy_day_pct": 0.89,
     "bias": "up",
-    "time": "2026-12-10T09:39-05:00"
+    "time": "2026-12-10T09:43-05:00"
   },
   "ai": {
     "done": true,
@@ -312,7 +312,9 @@
     "CAT",
     "DASH",
     "C",
-    "GM"
+    "GM",
+    "KLAC",
+    "PLTR"
   ],
   "signals": [
     {
@@ -440,6 +442,34 @@
       "action": "entered",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-10T09:40-05:00",
+      "symbol": "KLAC",
+      "side": "long",
+      "price": 143.4,
+      "stop": 142.36,
+      "target": null,
+      "qty": 130,
+      "or_high": 143.2,
+      "or_low": 140.395,
+      "action": "skipped_side_cap",
+      "reason": "already 3 longs",
+      "market": "up"
+    },
+    {
+      "time": "2026-12-10T09:42-05:00",
+      "symbol": "PLTR",
+      "side": "long",
+      "price": 190.205,
+      "stop": 189.34,
+      "target": null,
+      "qty": 98,
+      "or_high": 190.08,
+      "or_low": 186.73,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
@@ -447,27 +477,27 @@
     "GM": true
   },
   "last_prices": {
-    "MCD": 281.6,
-    "ADBE": 203.04,
-    "SCHE": 32.42,
-    "GM": 80.995,
-    "IWM": 269.73,
-    "SPCX": 139.595,
-    "RIVN": 11.145,
-    "C": 112.65,
-    "GLUE": 11.48,
-    "GLD": 345.085,
-    "SPY": 723.335,
-    "AVGO": 339.9,
-    "NET": 350.31,
-    "CAT": 552.2,
-    "UBER": 62.29,
-    "KLAC": 142.675,
-    "SOFI": 13.4,
-    "PLTR": 189.31,
-    "DASH": 169.25,
+    "GM": 81.35,
+    "MCD": 280.02,
+    "GLUE": 11.21,
+    "NET": 354.69,
+    "LULU": 97.91,
+    "SOFI": 13.47,
+    "RIVN": 11.335,
+    "SPY": 724.47,
+    "SCHE": 32.435,
+    "UBER": 61.96,
+    "ADBE": 202.72,
+    "AVGO": 339.17,
+    "SPCX": 140.005,
+    "GLD": 344.68,
+    "PLTR": 191.07,
+    "C": 113.505,
+    "KLAC": 143.605,
+    "IWM": 270.12,
     "PFE": 28.71,
-    "LULU": 98.635
+    "CAT": 551.09,
+    "DASH": 170.62
   },
   "halted": false,
   "eod_done": false,
