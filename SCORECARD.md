@@ -2,30 +2,30 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-16 - 14 trading day(s)
+Since 2026-11-16 - 15 trading day(s)
 
-**Trailing buy-and-hold SPY by 0.45 points.** Only 14 trading day(s) so far - too early to judge (wait for 20+).
+**Beating buy-and-hold SPY by 1.30 points.** Only 15 trading day(s) so far - too early to judge (wait for 20+).
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -5.44% | -4.99% |
-| Equity | $93,098.80 | $93,540.93 |
+| Return | -5.77% | -7.07% |
+| Equity | $92,774.79 | $91,497.20 |
 
 ## Stats
 
 | Metric | Value |
 |---|---|
-| Total P&L | -$5,354.99 |
-| P&L after est. slippage (3 bps/side, what real money might see) | -$6,830.63 (-6.94%) |
-| Trades | 128 |
+| Total P&L | -$5,679.00 |
+| P&L after est. slippage (3 bps/side, what real money might see) | -$7,254.55 (-7.37%) |
+| Trades | 137 |
 | Win rate | 18% |
-| Avg win / avg loss | $364.40 / -$137.36 |
-| Profit factor | 0.58 |
-| Max drawdown | -7.04% |
+| Avg win / avg loss | $374.44 / -$135.83 |
+| Profit factor | 0.59 |
+| Max drawdown | -7.36% |
 | Best / worst day | $916.84 / -$1,995.29 |
-| Green days | 5 of 14 |
-| Longs | 63 trades, -$5,090.18 |
-| Shorts | 65 trades, -$950.88 |
+| Green days | 5 of 15 |
+| Longs | 68 trades, -$5,674.74 |
+| Shorts | 69 trades, -$687.22 |
 
 ## Is the AI news filter helping?
 
@@ -48,6 +48,7 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | P&L | Bot % | SPY % | Trades | AI blocked |
 |---|---|---|---|---|---|
+| 2026-12-10 | -$320.90 | -0.34% | -1.74% | 9 | 0 |
 | 2026-12-09 | -$531.55 | -0.57% | -0.17% | 8 | 0 |
 | 2026-12-08 | -$995.96 | -1.05% | +0.29% | 7 | 0 |
 | 2026-12-07 | -$733.35 | -0.77% | -0.51% | 10 | 0 |
@@ -57,24 +58,23 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-12-01 | $68.16 | +0.07% | +0.58% | 5 | 1 |
 | 2026-11-30 | $732.45 | +0.74% | +0.41% | 5 | 0 |
 | 2026-11-23 | -$164.49 | -0.17% | -0.24% | 17 | 2 |
-| 2026-11-20 | -$1,443.03 | -1.44% | -2.81% | 16 | 0 |
 
 ## Recent trades
 
 | Date | Symbol | Side | Qty | Entry | Exit | P&L |
 |---|---|---|---|---|---|---|
+| 2026-12-10 | NET | short | 53 | 345.54 | 348.83 | -$174.37 |
+| 2026-12-10 | ADBE | long | 90 | 205.11 | 204.23 | -$79.59 |
+| 2026-12-10 | SOFI | short | 1407 | 13.21 | 12.78 | $605.29 |
+| 2026-12-10 | PLTR | long | 98 | 190.74 | 189.24 | -$147.51 |
+| 2026-12-10 | LULU | long | 189 | 98.53 | 97.76 | -$145.71 |
+| 2026-12-10 | CAT | short | 34 | 548.13 | 550.22 | -$71.08 |
+| 2026-12-10 | RIVN | long | 1680 | 11.09 | 11.01 | -$130.38 |
+| 2026-12-10 | AVGO | long | 55 | 335.06 | 333.58 | -$81.37 |
+| 2026-12-10 | GM | short | 229 | 81.12 | 81.54 | -$96.18 |
 | 2026-12-09 | NU | long | 1446 | 12.99 | 12.93 | -$86.76 |
 | 2026-12-09 | COIN | long | 173 | 107.63 | 106.8 | -$143.92 |
 | 2026-12-09 | ADBE | short | 88 | 212.02 | 212.99 | -$85.36 |
 | 2026-12-09 | RBLX | long | 270 | 69.17 | 68.73 | -$118.55 |
 | 2026-12-09 | PLAB | short | 917 | 20.3 | 20.63 | -$301.67 |
 | 2026-12-09 | RIVN | short | 1616 | 11.55 | 11.65 | -$154.24 |
-| 2026-12-09 | MU | long | 26 | 699.85 | 718.95 | $496.63 |
-| 2026-12-09 | LULU | short | 202 | 92.42 | 93.1 | -$137.68 |
-| 2026-12-08 | NOW | long | 223 | 84.99 | 84.45 | -$120.42 |
-| 2026-12-08 | T | long | 854 | 22.13 | 22.05 | -$67.32 |
-| 2026-12-08 | SPOT | long | 29 | 643.85 | 640.96 | -$83.73 |
-| 2026-12-08 | XBI | short | 119 | 158.6 | 159.29 | -$81.82 |
-| 2026-12-08 | LULU | long | 196 | 96.76 | 95.91 | -$165.96 |
-| 2026-12-08 | ORCL | long | 193 | 97.91 | 96.97 | -$181.30 |
-| 2026-12-08 | COGT | short | 744 | 25.39 | 25.72 | -$245.72 |

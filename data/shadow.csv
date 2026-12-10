@@ -94,3 +94,9 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-09,AMAT,long,skipped_correlated,same group as MU (semis),322.145,319.72,stop,58,-140.65,-1.0
 2026-12-09,MRNA,long,skipped_side_cap,already 3 longs,267.99,266.34,stop,69,-113.85,-1.0
 2026-12-09,AVAV,long,skipped_side_cap,already 3 longs,131.66,130.81,stop,142,-120.7,-1.0
+2026-12-10,GLUE,long,order_error,"422 {""base_price"":""11.425"",""code"":42210000,""message"":""stop_loss.stop_price must be \u003c= base_price - 0.01""}",11.525,11.44,stop,1615,-137.28,-1.0
+2026-12-10,UBER,long,skipped_side_cap,already 3 longs,62.2,61.98,stop,299,-65.78,-1.0
+2026-12-10,DASH,long,skipped_side_cap,already 3 longs,169.58,168.84,stop,109,-80.66,-1.0
+2026-12-10,C,long,skipped_side_cap,already 3 longs,112.41,112.09,stop,165,-52.8,-1.0
+2026-12-10,KLAC,long,skipped_side_cap,already 3 longs,143.4,142.36,stop,130,-135.2,-1.0
+2026-12-10,SPCX,long,skipped_side_cap,already 3 longs,140.96,140.16,stop,132,-105.6,-1.0
