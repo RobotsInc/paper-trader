@@ -1,57 +1,76 @@
-# Backtest: 2025-11-11 to 2026-11-11 (252 trading days)
+# Backtest: 2025-12-10 to 2026-12-10 (252 trading days)
 
-- Universe: the bot's core list (110 symbols traded), 1-minute bars from the `sip` feed.
-- Costs: 3 bps slippage per side on market fills (targets fill at their limit).
-- **Train** = 2025-11-11 to 2026-07-15 (168 days). **Test** = 2026-07-16 to 2026-11-11 (84 days). Rule sets are ranked on train only; test is the honest check.
-- Portfolio = the bot's real limits (0.5% risk/trade, 5 positions, 3 per side, 20%/position, 150% gross, one per group per side), starting at $100k. SPY buy & hold over the whole period: +11.3%.
+- Universe: the bot's core list (109 symbols traded), 1-minute bars from the `sip` feed.
+- Costs: 5 bps per side on market and stop fills (targets fill at their limit) - about what live trading actually paid. Stress column: 8 bps per side.
+- Bot filters applied: stops closer than 0.30% are skipped; paper-recipe entries are resting stop-limit orders at the range edge, skipped if the bar opens more than 0.25 stop-widths past it.
+- **Train** = 2025-12-10 to 2026-08-12 (168 days). **Test** = 2026-08-13 to 2026-12-10 (84 days). Rule sets are ranked on train only; test is the honest check.
+- Portfolio = the bot's real limits (0.5% risk/trade, 5 positions, 3 per side, 20%/position, 150% gross, one per group per side), starting at $100k. SPY buy & hold over the whole period: +2.3%.
 - R = profit divided by the trade's initial risk (entry to stop). +0.10R/trade is a real edge; t-stat above ~2 means it's unlikely to be luck.
 
 ## Ranked by train-period Sharpe
 
 | # | Rule set | Train Sharpe | Train return | **Test Sharpe** | **Test return** | Test avg R (net) | Test hit % | Trades/day | Avg stop distance |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Paper recipe (5-min) · 25% ATR stop · 2R target | 2.03 | +18.8% | **-3.64** | **-14.9%** | -0.124 | 35% | 16.0 | 0.92% |
-| 2 | Paper recipe (5-min) · 25% ATR stop · hold to close | 1.92 | +21.1% | **-1.05** | **-8.0%** | -0.059 | 32% | 16.0 | 0.92% |
-| 3 | Paper recipe (5-min) · 10% ATR stop · hold to close (paper) | 1.33 | +11.5% | **-0.07** | **-1.1%** | -0.048 | 15% | 16.0 | 0.37% |
-| 4 | Paper recipe (5-min) · range middle stop · hold to close | 1.30 | +12.8% | **-0.02** | **-0.8%** | -0.093 | 31% | 15.9 | 0.90% |
-| 5 | Paper recipe (5-min) · range middle stop · 2R target | 1.28 | +11.4% | **0.74** | **+3.0%** | -0.072 | 38% | 15.9 | 0.90% |
-| 6 | 5-min range · range middle stop · hold to close | 0.70 | +6.7% | **-0.86** | **-4.8%** | -0.052 | 30% | 39.7 | 0.74% |
-| 7 | 5-min range · range middle stop · 2R target | 0.60 | +4.4% | **-0.59** | **-2.8%** | -0.055 | 37% | 39.7 | 0.74% |
-| 8 | 15-min range · range middle stop · 2R target (current bot) | -0.16 | -1.7% | **-0.48** | **-2.1%** | -0.079 | 38% | 38.4 | 0.91% |
-| 9 | 5-min range · 10% ATR stop · hold to close | -0.21 | -2.3% | **-1.02** | **-5.6%** | -0.090 | 17% | 39.7 | 0.38% |
-| 10 | 5-min range · 25% ATR stop · hold to close | -0.35 | -4.0% | **-0.23** | **-1.5%** | -0.052 | 35% | 39.7 | 0.95% |
-| 11 | Paper recipe (5-min) · 10% ATR stop · 2R target | -0.50 | -2.4% | **-1.22** | **-2.9%** | -0.150 | 35% | 16.0 | 0.37% |
-| 12 | 15-min range · 25% ATR stop · hold to close | -1.19 | -10.5% | **-0.63** | **-3.0%** | -0.068 | 36% | 38.4 | 0.93% |
-| 13 | 15-min range · range middle stop · hold to close | -1.19 | -9.8% | **-1.13** | **-4.8%** | -0.097 | 35% | 38.4 | 0.91% |
-| 14 | 5-min range · 25% ATR stop · 2R target | -1.65 | -13.0% | **-1.64** | **-6.9%** | -0.071 | 37% | 39.7 | 0.95% |
-| 15 | 15-min range · 25% ATR stop · 2R target | -1.71 | -12.4% | **-0.96** | **-4.0%** | -0.087 | 38% | 38.4 | 0.93% |
-| 16 | 15-min range · 10% ATR stop · hold to close | -1.88 | -15.6% | **-2.84** | **-11.2%** | -0.169 | 19% | 38.4 | 0.37% |
-| 17 | 5-min range · 10% ATR stop · 2R target | -2.54 | -12.6% | **-4.39** | **-11.3%** | -0.126 | 35% | 39.7 | 0.38% |
-| 18 | 15-min range · 10% ATR stop · 2R target | -4.52 | -24.2% | **-5.80** | **-14.3%** | -0.170 | 34% | 38.4 | 0.37% |
+| 1 | Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close (current bot = paper recipe) | 1.73 | +17.2% | **-0.49** | **-3.7%** | +0.018 | 18% | 9.0 | 0.50% |
+| 2 | Paper recipe (5-min, resting entry) · 10% ATR stop · breakeven at 1R | 1.20 | +10.1% | **-0.93** | **-5.6%** | +0.012 | 9% | 9.0 | 0.50% |
+| 3 | Paper recipe (5-min, resting entry) · range middle stop · breakeven at 1R | 0.84 | +8.2% | **0.44** | **+2.3%** | -0.063 | 24% | 13.9 | 1.02% |
+| 4 | Paper recipe (5-min, resting entry) · range middle stop · hold to close | 0.61 | +6.1% | **0.23** | **+0.9%** | -0.090 | 32% | 13.9 | 1.02% |
+| 5 | Paper recipe (5-min, resting entry) · range middle stop · 2R target | 0.60 | +5.4% | **0.84** | **+3.8%** | -0.066 | 38% | 13.9 | 1.02% |
+| 6 | Paper recipe (5-min, resting entry) · 10% ATR stop · half off at 2R | 0.43 | +2.5% | **-0.83** | **-3.4%** | -0.028 | 37% | 9.0 | 0.50% |
+| 7 | Paper recipe (5-min, resting entry) · range middle stop · half off at 2R | 0.42 | +3.5% | **0.47** | **+2.2%** | -0.078 | 38% | 13.9 | 1.02% |
+| 8 | Paper recipe (5-min, resting entry) · 25% ATR stop · hold to close | 0.41 | +3.7% | **-1.19** | **-8.7%** | -0.097 | 33% | 15.4 | 0.97% |
+| 9 | Paper recipe (5-min, resting entry) · 25% ATR stop · 2R target | 0.39 | +3.0% | **-2.66** | **-11.3%** | -0.143 | 36% | 15.4 | 0.97% |
+| 10 | Paper recipe (5-min, resting entry) · 25% ATR stop · half off at 2R | 0.25 | +1.7% | **-2.14** | **-10.9%** | -0.120 | 36% | 15.4 | 0.97% |
+| 11 | 5-min range · range middle stop · hold to close | -0.01 | -1.0% | **-1.62** | **-9.3%** | -0.125 | 30% | 35.5 | 0.82% |
+| 12 | Paper recipe (5-min, resting entry) · 25% ATR stop · breakeven at 1R | -0.12 | -2.0% | **-1.42** | **-9.4%** | -0.111 | 22% | 15.4 | 0.97% |
+| 13 | Paper recipe (5-min, resting entry) · range middle stop · 1R trailing stop | -0.26 | -2.9% | **0.38** | **+1.4%** | -0.072 | 46% | 13.9 | 1.02% |
+| 14 | Paper recipe (5-min, resting entry) · 25% ATR stop · 1R trailing stop | -0.43 | -4.3% | **-2.37** | **-9.3%** | -0.132 | 44% | 15.4 | 0.97% |
+| 15 | 15-min range · range middle stop · 2R target (original rules) | -0.64 | -5.4% | **-4.40** | **-16.3%** | -0.134 | 37% | 36.0 | 0.97% |
+| 16 | 5-min range · 10% ATR stop · hold to close | -0.73 | -7.9% | **-1.25** | **-7.0%** | -0.144 | 17% | 23.3 | 0.51% |
+| 17 | 5-min range · range middle stop · 2R target | -0.98 | -8.6% | **-2.27** | **-9.7%** | -0.093 | 37% | 35.5 | 0.82% |
+| 18 | 5-min range · 25% ATR stop · hold to close | -1.48 | -14.4% | **-0.02** | **-0.5%** | -0.095 | 35% | 39.1 | 0.98% |
+| 19 | 15-min range · range middle stop · hold to close | -1.65 | -12.9% | **-4.75** | **-18.2%** | -0.146 | 34% | 36.0 | 0.97% |
+| 20 | 15-min range · 25% ATR stop · 2R target | -2.02 | -14.8% | **-4.78** | **-18.1%** | -0.147 | 37% | 37.6 | 0.97% |
+| 21 | Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target | -2.05 | -9.5% | **-1.31** | **-3.3%** | -0.073 | 37% | 9.0 | 0.50% |
+| 22 | 15-min range · 25% ATR stop · hold to close | -2.18 | -16.4% | **-3.62** | **-15.7%** | -0.114 | 36% | 37.6 | 0.97% |
+| 23 | 15-min range · 10% ATR stop · hold to close | -2.49 | -21.8% | **-4.13** | **-17.7%** | -0.213 | 19% | 22.4 | 0.50% |
+| 24 | 5-min range · 25% ATR stop · 2R target | -2.70 | -21.4% | **-1.34** | **-5.8%** | -0.109 | 38% | 39.1 | 0.98% |
+| 25 | Paper recipe (5-min, resting entry) · 10% ATR stop · 1R trailing stop | -3.78 | -15.4% | **-2.42** | **-5.7%** | -0.078 | 43% | 9.0 | 0.50% |
+| 26 | 5-min range · 10% ATR stop · 2R target | -4.39 | -23.7% | **-3.39** | **-9.1%** | -0.112 | 35% | 23.3 | 0.51% |
+| 27 | 15-min range · 10% ATR stop · 2R target | -4.39 | -23.4% | **-6.71** | **-18.1%** | -0.210 | 33% | 22.4 | 0.50% |
 
 ## How trades ended (whole period)
 
-| Rule set | Trades | Avg R gross | Avg R net | t-stat (net) | Hit stop | Hit target | Held to close | Max drawdown |
-|---|---|---|---|---|---|---|---|---|
-| Paper recipe (5-min) · 25% ATR stop · 2R target | 4025 | +0.022 | -0.051 | -2.39 | 59% | 28% | 13% | -16.9% |
-| Paper recipe (5-min) · 25% ATR stop · hold to close | 4025 | +0.066 | -0.019 | -0.62 | 62% | 0% | 38% | -13.7% |
-| Paper recipe (5-min) · 10% ATR stop · hold to close | 4025 | +0.187 | -0.026 | -0.45 | 83% | 0% | 17% | -8.4% |
-| Paper recipe (5-min) · range middle stop · hold to close | 4005 | +0.082 | -0.034 | -1.08 | 65% | 0% | 35% | -10.6% |
-| Paper recipe (5-min) · range middle stop · 2R target | 4005 | +0.056 | -0.043 | -1.96 | 59% | 29% | 12% | -6.2% |
-| 5-min range · range middle stop · hold to close | 9998 | +0.090 | -0.024 | -1.19 | 66% | 0% | 34% | -12.7% |
-| 5-min range · range middle stop · 2R target | 9998 | +0.070 | -0.026 | -1.88 | 59% | 31% | 10% | -8.7% |
-| 15-min range · range middle stop · 2R target | 9679 | +0.026 | -0.053 | -4.14 | 52% | 23% | 25% | -12.6% |
-| 5-min range · 10% ATR stop · hold to close | 9998 | +0.166 | -0.032 | -1.08 | 81% | 0% | 19% | -17.8% |
-| 5-min range · 25% ATR stop · hold to close | 9998 | +0.059 | -0.020 | -1.25 | 58% | 0% | 42% | -16.3% |
-| Paper recipe (5-min) · 10% ATR stop · 2R target | 4025 | +0.065 | -0.112 | -4.75 | 64% | 35% | 0% | -9.0% |
-| 15-min range · 25% ATR stop · hold to close | 9679 | +0.030 | -0.051 | -3.36 | 53% | 0% | 47% | -18.2% |
-| 15-min range · range middle stop · hold to close | 9679 | +0.017 | -0.074 | -4.69 | 55% | 0% | 45% | -19.6% |
-| 5-min range · 25% ATR stop · 2R target | 9998 | +0.033 | -0.037 | -2.78 | 56% | 26% | 19% | -21.0% |
-| 15-min range · 25% ATR stop · 2R target | 9679 | +0.017 | -0.055 | -4.34 | 52% | 22% | 26% | -18.3% |
-| 15-min range · 10% ATR stop · hold to close | 9679 | +0.060 | -0.143 | -5.16 | 80% | 0% | 20% | -28.6% |
-| 5-min range · 10% ATR stop · 2R target | 9998 | +0.078 | -0.086 | -5.75 | 64% | 36% | 0% | -23.5% |
-| 15-min range · 10% ATR stop · 2R target | 9679 | +0.022 | -0.147 | -9.85 | 65% | 34% | 1% | -36.6% |
+| Rule set | Trades | Win % | Avg R gross | Avg R net | Avg R (stress costs) | t-stat (net) | Hit stop | Hit target | Held to close | Max drawdown |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close | 2274 | 18% | +0.251 | +0.032 | -0.100 | 0.37 | 81% | 0% | 19% | -9.8% |
+| Paper recipe (5-min, resting entry) · 10% ATR stop · breakeven at 1R | 2274 | 10% | +0.197 | -0.023 | -0.154 | -0.30 | 90% | 0% | 10% | -12.2% |
+| Paper recipe (5-min, resting entry) · range middle stop · breakeven at 1R | 3500 | 24% | +0.084 | -0.048 | -0.127 | -1.74 | 74% | 0% | 26% | -13.0% |
+| Paper recipe (5-min, resting entry) · range middle stop · hold to close | 3500 | 33% | +0.084 | -0.048 | -0.127 | -1.53 | 63% | 0% | 37% | -12.5% |
+| Paper recipe (5-min, resting entry) · range middle stop · 2R target | 3500 | 38% | +0.056 | -0.056 | -0.123 | -2.42 | 58% | 29% | 14% | -8.6% |
+| Paper recipe (5-min, resting entry) · 10% ATR stop · half off at 2R | 2274 | 36% | +0.168 | -0.031 | -0.151 | -0.62 | 64% | 0% | 0% | -8.0% |
+| Paper recipe (5-min, resting entry) · range middle stop · half off at 2R | 3500 | 38% | +0.070 | -0.052 | -0.125 | -2.04 | 58% | 0% | 14% | -9.6% |
+| Paper recipe (5-min, resting entry) · 25% ATR stop · hold to close | 3871 | 33% | +0.055 | -0.073 | -0.150 | -2.42 | 63% | 0% | 37% | -16.8% |
+| Paper recipe (5-min, resting entry) · 25% ATR stop · 2R target | 3871 | 37% | +0.014 | -0.096 | -0.163 | -4.41 | 59% | 27% | 13% | -20.3% |
+| Paper recipe (5-min, resting entry) · 25% ATR stop · half off at 2R | 3871 | 37% | +0.035 | -0.085 | -0.156 | -3.48 | 59% | 0% | 13% | -17.6% |
+| 5-min range · range middle stop · hold to close | 8949 | 30% | +0.063 | -0.089 | -0.180 | -4.46 | 65% | 0% | 35% | -14.8% |
+| Paper recipe (5-min, resting entry) · 25% ATR stop · breakeven at 1R | 3871 | 23% | +0.045 | -0.083 | -0.160 | -3.02 | 75% | 0% | 25% | -17.0% |
+| Paper recipe (5-min, resting entry) · range middle stop · 1R trailing stop | 3500 | 46% | +0.060 | -0.072 | -0.151 | -3.49 | 91% | 0% | 9% | -11.5% |
+| Paper recipe (5-min, resting entry) · 25% ATR stop · 1R trailing stop | 3871 | 45% | +0.029 | -0.099 | -0.176 | -5.02 | 92% | 0% | 8% | -18.0% |
+| 15-min range · range middle stop · 2R target | 9071 | 38% | +0.016 | -0.098 | -0.165 | -7.36 | 52% | 22% | 27% | -21.2% |
+| 5-min range · 10% ATR stop · hold to close | 5861 | 19% | +0.150 | -0.069 | -0.200 | -1.84 | 80% | 0% | 20% | -17.2% |
+| 5-min range · range middle stop · 2R target | 8949 | 37% | +0.059 | -0.070 | -0.147 | -4.71 | 59% | 30% | 11% | -19.7% |
+| 5-min range · 25% ATR stop · hold to close | 9854 | 35% | +0.041 | -0.085 | -0.161 | -5.34 | 58% | 0% | 42% | -20.8% |
+| 15-min range · range middle stop · hold to close | 9071 | 35% | +0.010 | -0.118 | -0.195 | -7.51 | 54% | 0% | 46% | -29.4% |
+| 15-min range · 25% ATR stop · 2R target | 9464 | 38% | +0.012 | -0.101 | -0.169 | -7.83 | 52% | 21% | 27% | -30.5% |
+| Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target | 2274 | 36% | +0.085 | -0.094 | -0.202 | -3.01 | 64% | 36% | 0% | -13.3% |
+| 15-min range · 25% ATR stop · hold to close | 9464 | 36% | +0.025 | -0.103 | -0.179 | -6.74 | 53% | 0% | 47% | -29.4% |
+| 15-min range · 10% ATR stop · hold to close | 5638 | 19% | +0.026 | -0.195 | -0.327 | -5.74 | 79% | 0% | 21% | -36.0% |
+| 5-min range · 25% ATR stop · 2R target | 9854 | 38% | +0.022 | -0.088 | -0.154 | -6.64 | 56% | 25% | 19% | -28.5% |
+| Paper recipe (5-min, resting entry) · 10% ATR stop · 1R trailing stop | 2274 | 42% | +0.087 | -0.132 | -0.263 | -4.64 | 100% | 0% | 0% | -20.8% |
+| 5-min range · 10% ATR stop · 2R target | 5861 | 36% | +0.083 | -0.097 | -0.205 | -4.97 | 64% | 36% | 0% | -31.4% |
+| 15-min range · 10% ATR stop · 2R target | 5638 | 34% | +0.026 | -0.157 | -0.267 | -8.04 | 65% | 34% | 1% | -37.2% |
 
 ![Equity](equity.png)
 
-Limits: core list only (no historical top-mover lists), 1-minute bars, no dynamic correlation guard or daily loss limit. Files: `results.csv`, `trades.csv.gz`.
+Limits: core list only (no historical top-mover lists), 1-minute bars, no dynamic correlation guard or daily loss limit. "Half off at 2R" trades that hit the target count in neither the stop nor the target column. Files: `results.csv`, `trades.csv.gz`.
