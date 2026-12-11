@@ -11,6 +11,10 @@ on:
         description: "Cost per side in basis points (5 = 0.05%, what live trading paid)"
         required: true
         default: "5"
+      focus:
+        description: "1 = only the live rules (+2 comparisons), for multi-year runs; 0 = every variant"
+        required: true
+        default: "0"
       feed:
         description: "sip (all exchanges, free for history) or iex"
         required: true
@@ -44,6 +48,7 @@ jobs:
           BT_MONTHS: ${{ github.event.inputs.months }}
           BT_SLIPPAGE_BPS: ${{ github.event.inputs.slippage_bps }}
           BT_FEED: ${{ github.event.inputs.feed }}
+          BT_FOCUS: ${{ github.event.inputs.focus }}
         run: python bot/backtest.py
 
       - name: Save results to repo

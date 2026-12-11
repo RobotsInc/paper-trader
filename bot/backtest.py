@@ -47,6 +47,9 @@ MONTHS = int(os.getenv("BT_MONTHS", "12"))
 # The 3 bps used until 2026-12-11 was too kind. STRESS is a pessimistic second scoring.
 SLIP = float(os.getenv("BT_SLIPPAGE_BPS", "5")) / 1e4
 STRESS = float(os.getenv("BT_STRESS_BPS", "8")) / 1e4
+# BT_FOCUS=1: only the paper recipe with the live bot's stop and exit (plus range-middle stop and 2R
+# target for comparison) - for multi-year runs, where all variants would make the trade file too big.
+FOCUS = os.getenv("BT_FOCUS", "0") == "1"
 FEED = os.getenv("BT_FEED", "sip")                         # free plan allows SIP history > 15 min old
 START_EQUITY = 100_000.0
 OPEN_MIN = 9 * 60 + 30
@@ -406,17 +409,31 @@ def main():
             days.append(d)
             if "SPY" in bars:
                 spy.append((d, bars["SPY"][-1][4]))
+            spy_b = bars.get("SPY") or []
             for ename, (k, direction, vwap_on, chase, how) in ENTRIES.items():
-                for s, score in select(bars, hist, k, how):
+                if FOCUS and ename != "paper5m":
+                    continue
+                for rank, (s, score) in enumerate(select(bars, hist, k, how), 1):
                     ent = find_entry(bars[s], k, direction, vwap_on, chase, cutoff)
                     if not ent:
                         continue
                     i, side, px, hi, lo = ent
                     atr = hist.atr(s)
+                    # features of the setup, logged so filters can be studied afterwards
+                    m_in = bars[s][i][0]
+                    spy_now = next((b[4] for b in reversed(spy_b) if b[0] <= m_in), None)
+                    feat = {"rank": rank, "relvol": round(score, 2),
+                            "gap_pct": round((bars[s][0][1] / hist.daily[s][-1][2] - 1) * 100, 2),
+                            "range_atr": round((hi - lo) / atr, 3), "atr_pct": round(atr / px * 100, 2),
+                            "spy_pct": round((spy_now / spy_b[0][1] - 1) * 100 * side, 3) if spy_now and spy_b else ""}
                     edge = (hi if side > 0 else lo) if ename == "paper5m" else None
                     for stop_rule in STOPS:
+                        if FOCUS and stop_rule not in (0.10, "mid"):
+                            continue
                         for tgt in TARGETS:
                             if tgt in NEW_EXITS and ename != "paper5m":
+                                continue
+                            if FOCUS and tgt not in ("close", "2R"):
                                 continue
                             r = run_exit(bars[s], i, side, px, hi, lo, atr, stop_rule, tgt, flat, edge)
                             if not r:
@@ -430,7 +447,7 @@ def main():
                                 "t_in": bars[s][i][0], "t_out": m_out, "entry": px, "stop": stop,
                                 "risk": risk, "exit": sum(f * x for f, x, _ in legs), "exit_type": exit_label(legs),
                                 "pnl_gross": g, "pnl_net": nt, "r_gross": g / risk, "r_net": nt / risk,
-                                "r_stress": ns / risk, "risk_pct": risk / px * 100})
+                                "r_stress": ns / risk, "risk_pct": risk / px * 100, **feat})
         for s, b in bars.items():
             hist.add_day(s, b)
         if n % 20 == 0:
@@ -488,13 +505,15 @@ def write_report(trades, days, spy, feed):
     with gzip.open(OUT / "trades.csv.gz", "wt", newline="") as f:
         w = csv.writer(f)
         w.writerow(["variant", "date", "symbol", "side", "entry_min", "exit_min", "entry", "stop", "exit",
-                    "exit_type", "risk_pct", "r_gross", "r_net", "r_stress"])
+                    "exit_type", "risk_pct", "r_gross", "r_net", "r_stress",
+                    "rank", "relvol", "gap_pct", "range_atr", "atr_pct", "spy_pct"])
         for v, ts in trades.items():
             for t in ts:
                 w.writerow([variant_name(*v), t["date"], t["symbol"], "long" if t["side"] > 0 else "short",
                             t["t_in"], t["t_out"], round(t["entry"], 4), round(t["stop"], 4), round(t["exit"], 4),
                             t["exit_type"], round(t["risk_pct"], 3), round(t["r_gross"], 3), round(t["r_net"], 3),
-                            round(t["r_stress"], 3)])
+                            round(t["r_stress"], 3), t.get("rank", ""), t.get("relvol", ""), t.get("gap_pct", ""),
+                            t.get("range_atr", ""), t.get("atr_pct", ""), t.get("spy_pct", "")])
 
     spy_ret = (spy[-1][1] / spy[0][1] - 1) * 100 if len(spy) > 1 else None
     plot(curves, rows, spy)
