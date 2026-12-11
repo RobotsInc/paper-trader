@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 703.975,
-    "spy_vwap": 703.84,
-    "spy_day_pct": 0.15,
-    "bias": "up",
-    "time": "2026-12-11T09:54-05:00"
+    "spy": 703.62,
+    "spy_vwap": 703.87,
+    "spy_day_pct": 0.1,
+    "bias": "down",
+    "time": "2026-12-11T09:57-05:00"
   },
   "ai": {
     "done": true,
@@ -308,7 +308,8 @@
     "AAL",
     "NET",
     "SNOW",
-    "GE"
+    "GE",
+    "OXY"
   ],
   "signals": [
     {
@@ -380,35 +381,50 @@
       "action": "entered",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-11T09:56-05:00",
+      "symbol": "OXY",
+      "side": "short",
+      "price": 49.95,
+      "stop": 50.08,
+      "target": null,
+      "qty": 369,
+      "or_high": 50.44,
+      "or_low": 49.97,
+      "action": "entered",
+      "reason": "",
+      "market": "down"
     }
   ],
   "shortable": {
     "USO": false,
     "NET": true,
-    "SNOW": true
+    "SNOW": true,
+    "OXY": true
   },
   "last_prices": {
-    "USO": 127.7,
-    "WMT": 125.61,
-    "UBER": 60.56,
-    "GME": 22.28,
-    "APP": 443.75,
-    "SPY": 703.975,
-    "XLE": 59.08,
-    "XLK": 154.64,
-    "NET": 328.7,
-    "AVGO": 335.105,
-    "XOM": 153.09,
-    "AAL": 12.615,
-    "NFLX": 60.06,
-    "SNOW": 270.26,
-    "RBLX": 72.43,
-    "IBM": 277.24,
-    "XLF": 54.51,
-    "DELL": 308.36,
-    "OXY": 50.09,
-    "CVX": 199.78,
-    "GE": 343.4
+    "AVGO": 335.28,
+    "GE": 344.6,
+    "AAL": 12.66,
+    "NET": 328.81,
+    "APP": 447.06,
+    "SNOW": 270.5,
+    "GME": 22.19,
+    "XOM": 152.925,
+    "WMT": 126.175,
+    "OXY": 49.92,
+    "DELL": 304.95,
+    "USO": 127.42,
+    "IBM": 276.84,
+    "RBLX": 72.82,
+    "SPY": 703.62,
+    "NFLX": 59.79,
+    "CVX": 199.59,
+    "XLE": 58.96,
+    "XLF": 54.505,
+    "UBER": 60.435,
+    "XLK": 154.45
   },
   "halted": false,
   "eod_done": false,
