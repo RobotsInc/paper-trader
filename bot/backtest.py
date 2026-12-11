@@ -63,8 +63,10 @@ ENTRIES = {
 STOPS = {"mid": "range middle", 0.10: "10% ATR", 0.25: "25% ATR"}
 TARGETS = {"2R": "2R target", "close": "hold to close",
            # exits that win more often without capping the big days (paper-recipe entries only)
-           "be1R": "breakeven at 1R", "half2R": "half off at 2R", "trail1R": "1R trailing stop"}
-NEW_EXITS = ("be1R", "half2R", "trail1R")
+           "be1R": "breakeven at 1R", "half2R": "half off at 2R", "trail1R": "1R trailing stop",
+           # fixed-percent profit targets: sell everything once the trade is up this much
+           "p0.5": "+0.5% target", "p1": "+1% target", "p2": "+2% target", "p3": "+3% target"}
+NEW_EXITS = ("be1R", "half2R", "trail1R", "p0.5", "p1", "p2", "p3")
 
 
 def variant_name(e, s, t):
@@ -182,6 +184,8 @@ def run_exit(bars, i, side, px, hi, lo, atr, stop_rule, target_rule, flat, edge=
         return None  # opened past the stop-limit's limit price: live order would not fill
     init_stop = stop
     target = px + side * REWARD_RISK * risk if target_rule in ("2R", "half2R") else None
+    if target_rule.startswith("p"):
+        target = px * (1 + side * float(target_rule[1:]) / 100)
     left, legs, best = 1.0, [], px
 
     def done(price, kind, m):
@@ -196,7 +200,7 @@ def run_exit(bars, i, side, px, hi, lo, atr, stop_rule, target_rule, flat, edge=
             if (c - stop) * side <= 0:
                 return done(stop, "stop", m)
             if target is not None and (c - target) * side >= 0:
-                if target_rule == "2R":
+                if target_rule != "half2R":
                     return done(target, "target", m)
                 legs.append((0.5, target, "target")); left, target = 0.5, None
             best = max(best * side, c * side) * side
@@ -204,13 +208,13 @@ def run_exit(bars, i, side, px, hi, lo, atr, stop_rule, target_rule, flat, edge=
         if (o - stop) * side <= 0:
             return done(o, "stop", m)          # gapped through the stop
         if target is not None and (o - target) * side >= 0:
-            if target_rule == "2R":
+            if target_rule != "half2R":
                 return done(o, "target", m)
             legs.append((0.5, o, "target")); left, target = 0.5, None
         if ((l if side > 0 else h) - stop) * side <= 0:
             return done(stop, "stop", m)
         if target is not None and ((h if side > 0 else l) - target) * side >= 0:
-            if target_rule == "2R":
+            if target_rule != "half2R":
                 return done(target, "target", m)
             legs.append((0.5, target, "target")); left, target = 0.5, None
         # move the stop only after the bar is over (no peeking inside a bar)
