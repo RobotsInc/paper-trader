@@ -65,8 +65,11 @@ TARGETS = {"2R": "2R target", "close": "hold to close",
            # exits that win more often without capping the big days (paper-recipe entries only)
            "be1R": "breakeven at 1R", "half2R": "half off at 2R", "trail1R": "1R trailing stop",
            # fixed-percent profit targets: sell everything once the trade is up this much
-           "p0.5": "+0.5% target", "p1": "+1% target", "p2": "+2% target", "p3": "+3% target"}
-NEW_EXITS = ("be1R", "half2R", "trail1R", "p0.5", "p1", "p2", "p3")
+           "p0.5": "+0.5% target", "p1": "+1% target", "p2": "+2% target", "p3": "+3% target",
+           # profit locks: once up A R, the stop rises to keep F of the best profit so far
+           "lock1_50": "lock 50% after 1R", "lock2_50": "lock 50% after 2R", "lock3_50": "lock 50% after 3R",
+           "lock2_33": "lock 33% after 2R", "lock3_67": "lock 67% after 3R"}
+NEW_EXITS = tuple(k for k in TARGETS if k not in ("2R", "close"))
 
 
 def variant_name(e, s, t):
@@ -224,6 +227,10 @@ def run_exit(bars, i, side, px, hi, lo, atr, stop_rule, target_rule, flat, edge=
                 stop = px if (px - stop) * side > 0 else stop
             elif target_rule == "trail1R":
                 stop = max(stop * side, (best - side * risk) * side) * side
+        if target_rule.startswith("lock"):
+            act, frac = target_rule[4:].split("_")
+            if (best - px) * side >= float(act) * risk:
+                stop = max(stop * side, (px + float(frac) / 100 * (best - px)) * side) * side
     m, o, h, l, c, v = bars[-1]
     return done(c, "close", m)
 
