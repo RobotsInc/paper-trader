@@ -7,8 +7,9 @@ every 30 seconds for ~4 minutes. Each check:
   2. at ~9:36 ET, scans the market for the 20 "stocks in play" (highest relative volume)
      and asks the AI desk for a briefing and a long/short/block bias on each,
   3. until 14:30 ET, trades breakouts of the 5-minute opening range in the direction of the
-     first candle, with a stop at 10% of the stock's daily ATR held by Alpaca; no profit
-     target - winners ride until the close,
+     first candle - via stop-limit orders parked at the range edge when price gets close - with a
+     stop at 10% of the stock's daily ATR held by Alpaca; no profit target - winners ride until
+     the close,
   4. after 15:45 ET, closes everything and writes the day's results,
   5. writes data/live.json for the dashboard.
 
@@ -123,7 +124,7 @@ def start_new_day(state, today, equity):
     state.update(date=today, start_equity=equity, ranges={}, scan={}, regime={},
                  ai={"done": False, "decisions": {}, "briefing": ""}, traded=[], signals=[],
                  shortable={}, last_prices={}, halted=False, eod_done=False, session_seen=False,
-                 small={}, small_signals=[], small_scored=False)
+                 small={}, small_signals=[], small_scored=False, armed={}, plans={}, no_arm=[])
     state.update(keep)
 
 
@@ -162,7 +163,7 @@ def main():
     if state.get("date") != today:
         start_new_day(state, today, equity)
     for k, v in (("scan", {}), ("regime", {}), ("shortable", {}), ("last_prices", {}), ("small", {}),
-                 ("small_signals", [])):
+                 ("small_signals", []), ("armed", {}), ("plans", {})):
         state.setdefault(k, v)
     if mode == "rescan":  # rebuild today's scanner list + AI desk now (keeps today's trades)
         state["ranges"] = {}
@@ -235,7 +236,8 @@ def trade(state, now, equity):
         return
     if equity <= state["start_equity"] * (1 - C.DAILY_LOSS_LIMIT):
         log("Daily loss limit hit - closing everything and stopping for today")
-        alpaca.close_all()
+        alpaca.close_all()  # also cancels resting entries
+        state["armed"] = {}
         state["halted"] = True
         return
 
@@ -257,7 +259,10 @@ def trade(state, now, equity):
             log(f"Small-cap experiment (tracked, not traded): " + ", ".join(r["symbol"] for r in small))
     if not state["ai"]["done"]:
         run_ai_filter(state, now)
+    manage_orders(state, now)
     if now.time() > hm(C.ENTRY_CUTOFF):
+        for s in list(state["armed"]):
+            disarm(state, s, "entry cutoff")
         log_once("Past entry cutoff - managing open trades only")
         return
     scan(state, now, equity)
@@ -296,7 +301,7 @@ def scan(state, now, equity):
         skipped = {x["symbol"] for x in state["signals"] if x["action"] == "skipped_market"}
         state["traded"] = [s for s in state["traded"] if s not in skipped]
         state["signals"] = [x for x in state["signals"] if x["action"] != "skipped_market"]
-    cands = [s for s in state["ranges"] if s not in state["traded"]]
+    cands = [s for s in state["ranges"] if s not in state["traded"] and s not in state["armed"]]
     held = {p["symbol"]: p["side"] for p in alpaca.positions()}
     prices = alpaca.latest_prices(sorted(set(state["ranges"]) | set(state["small"]) | {"SPY"}))  # all names
     day_bars = alpaca.bars(sorted(set(cands) | set(held) | {"SPY"}), utc_iso(et_dt(state["date"], C.MARKET_OPEN)))
@@ -309,6 +314,9 @@ def scan(state, now, equity):
                        "spy_day_pct": round((spy_px / spy_open - 1) * 100, 2) if spy_px and spy_open else None,
                        "bias": market, "time": now.isoformat(timespec="minutes")}
     track_small(state, now, prices)
+    if C.ENTRY_MODE == "resting":
+        arm_entries(state, now, equity, prices, day_bars)
+        cands = [s for s in cands if s not in state["armed"]]
     if not cands:
         return
 
@@ -334,9 +342,11 @@ def scan(state, now, equity):
     signals.sort(reverse=True)  # most in-play names get the open slots first
 
     positions = alpaca.positions()
-    open_count = len(positions)
+    armed = state["armed"]
+    open_count = len(positions) + len(armed)  # parked entries hold their slot
     held = {p["symbol"]: p["side"] for p in positions}
-    gross = sum(abs(float(p["market_value"])) for p in positions)
+    held.update({s: a["side"] for s, a in armed.items()})
+    gross = sum(abs(float(p["market_value"])) for p in positions) + sum(a["qty"] * a["trigger"] for a in armed.values())
     buying_power = float(alpaca.account()["buying_power"])
 
     for score, s, side, px in signals:
@@ -398,6 +408,174 @@ def scan(state, now, equity):
         state["signals"].append(sig)
         log(f"{side.upper()} {s} @ {px:.2f} (range {r['low']:.2f}-{r['high']:.2f}) -> {sig['action']} "
             f"qty {qty} stop {stop} target {target or 'close'} {sig['reason']}")
+
+
+# ---------- resting entries ----------
+def plan_trade(r, side, ref_px):
+    """Stop, risk per share for a trade entered at ref_px (same rule as the market path)."""
+    sgn = 1 if side == "long" else -1
+    if C.STOP_ATR and r.get("atr"):
+        stop = round(ref_px - sgn * C.STOP_ATR * r["atr"], 2)
+    else:
+        stop = round((r["high"] + r["low"]) / 2, 2)
+    return stop, abs(ref_px - stop)
+
+
+def arm_entries(state, now, equity, prices, day_bars):
+    """Park a stop-limit entry at the range edge for names whose price is close to breaking out,
+    and pull orders whose price has drifted away. Parked orders count toward every position cap,
+    so even if they all fill the limits still hold."""
+    armed = state["armed"]
+    for s, a in list(armed.items()):  # drifted away -> free the slot for a closer name
+        px = prices.get(s)
+        if px and (1 if a["side"] == "long" else -1) * (a["trigger"] - px) > C.DISARM_BEYOND_R * a["risk"]:
+            disarm(state, s, "price moved away")
+
+    positions = alpaca.positions()
+    held = {p["symbol"]: p["side"] for p in positions}
+    held.update({s: a["side"] for s, a in armed.items()})
+    open_count = len(held)
+    gross = sum(abs(float(p["market_value"])) for p in positions) + sum(a["qty"] * a["trigger"] for a in armed.values())
+    ready = []
+    for s, r in state["ranges"].items():
+        if s in state["traded"] or s in armed or s in held or s in state.get("no_arm", []) or not prices.get(s):
+            continue
+        d = r.get("dir", 0)
+        if C.DIRECTION != "candle" or d == 0 or (d < 0 and not C.ALLOW_SHORTS):
+            continue
+        side = "long" if d > 0 else "short"
+        sgn = 1 if side == "long" else -1
+        trigger = round(r["high"] + 0.01, 2) if side == "long" else round(r["low"] - 0.01, 2)
+        stop, risk = plan_trade(r, side, trigger)
+        if risk < max(0.01, trigger * C.MIN_STOP_PCT):
+            continue
+        dist = sgn * (trigger - prices[s]) / risk
+        if dist <= 0 or dist > C.ARM_WITHIN_R:  # already broken out (market path handles it) or still far
+            continue
+        ai = state["ai"]["decisions"].get(s, {}).get("decision", "both")
+        if ai == "block" or ai in ("long", "short") and ai != side:
+            continue  # the market path logs the block if it breaks out
+        ready.append((r.get("score", 0), s, side, trigger, stop, risk))
+    ready.sort(reverse=True)
+    for score, s, side, trigger, stop, risk in ready:
+        if open_count >= C.MAX_OPEN_POSITIONS:
+            break
+        if sum(1 for v in held.values() if v == side) >= C.MAX_PER_SIDE:
+            continue
+        if overlapping(s, side, held, day_bars):
+            continue
+        if side == "short" and not is_shortable(state, s):
+            continue
+        room = max(0.0, equity * C.MAX_GROSS_EXPOSURE - gross)
+        qty = min(math.floor(equity * C.RISK_PER_TRADE / risk), math.floor(equity * C.MAX_POSITION_PCT / trigger),
+                  math.floor(room / trigger))
+        if qty < 1:
+            continue
+        sgn = 1 if side == "long" else -1
+        limit = round(trigger + sgn * max(0.01, C.ENTRY_LIMIT_R * risk), 2)
+        n = state.setdefault("arm_seq", 0) + 1
+        state["arm_seq"] = n
+        try:
+            o = alpaca.submit_stop_entry(s, qty, "buy" if side == "long" else "sell", trigger, limit,
+                                         f"orb-{state['date']}-{s}-{side}-r{n}")
+        except Exception as e:
+            log(f"Could not park entry for {s}: {str(e)[:150]} - it can still trade by market order")
+            state.setdefault("no_arm", []).append(s)
+            continue
+        armed[s] = {"id": o["id"], "side": side, "trigger": trigger, "limit": limit, "stop": stop,
+                    "risk": round(risk, 4), "qty": qty, "time": now.isoformat(timespec="minutes"),
+                    "or_high": state["ranges"][s]["high"], "or_low": state["ranges"][s]["low"]}
+        held[s] = side
+        open_count += 1
+        gross += qty * trigger
+        log(f"PARKED {side.upper()} {s}: stop-limit {trigger:.2f}/{limit:.2f}, protective stop {stop:.2f}, qty {qty}")
+
+
+def disarm(state, s, why):
+    a = state["armed"].pop(s, None)
+    if not a:
+        return
+    try:
+        alpaca.cancel_order(a["id"])
+    except Exception as e:
+        log(f"Cancel of parked {s} entry failed: {str(e)[:120]}")
+    log(f"Pulled parked {a['side']} entry for {s} ({why})")
+
+
+def manage_orders(state, now):
+    """Every check: book parked entries that filled, give each such position its protective stop."""
+    armed = state["armed"]
+    for s, a in list(armed.items()):
+        try:
+            o = alpaca.get_order(a["id"])
+        except Exception as e:
+            log(f"Order check failed for {s}: {str(e)[:120]}")
+            continue
+        filled = float(o.get("filled_qty") or 0)
+        status = o.get("status")
+        if filled > 0:
+            if status != "filled":
+                try:
+                    alpaca.cancel_order(a["id"])  # partial fill: keep what we got, stop buying more
+                except Exception:
+                    pass
+            fill_px = float(o.get("filled_avg_price") or a["trigger"])
+            state["plans"][s] = {"side": a["side"], "stop": a["stop"], "needs_stop": True}
+            state["traded"].append(s)
+            state["signals"].append({"time": a["time"], "symbol": s, "side": a["side"], "price": a["trigger"],
+                                     "stop": a["stop"], "target": None, "qty": int(filled), "or_high": a["or_high"],
+                                     "or_low": a["or_low"], "action": "entered", "reason": "resting entry",
+                                     "fill": fill_px, "market": state.get("regime", {}).get("bias", "")})
+            del armed[s]
+            log(f"FILLED parked {a['side']} {s}: {int(filled)} @ {fill_px:.2f} (trigger {a['trigger']:.2f})")
+        elif status in ("canceled", "expired", "rejected", "done_for_day"):
+            del armed[s]
+            if status == "rejected":
+                state["traded"].append(s)
+                log(f"Parked entry for {s} was rejected")
+        else:
+            px = state["last_prices"].get(s)
+            sgn = 1 if a["side"] == "long" else -1
+            if px and sgn * (px - a["limit"]) > 0:  # jumped past our limit price without filling
+                disarm(state, s, "price jumped past the limit")
+                state["traded"].append(s)
+                state["signals"].append({"time": now.isoformat(timespec="minutes"), "symbol": s, "side": a["side"],
+                                         "price": a["trigger"], "stop": a["stop"], "target": None, "qty": a["qty"],
+                                         "or_high": a["or_high"], "or_low": a["or_low"], "action": "missed_limit",
+                                         "reason": "gapped past the stop-limit", "market": ""})
+    ensure_stops(state)
+
+
+def ensure_stops(state):
+    """A position from a parked entry has no stop until the bot adds one - do it now."""
+    need = {s: p for s, p in state["plans"].items() if p.get("needs_stop")}
+    if not need:
+        return
+    positions = {p["symbol"]: p for p in alpaca.positions()}
+    has_stop = {o["symbol"] for o in alpaca.orders() if o.get("type") in ("stop", "stop_limit", "trailing_stop")
+                and o.get("side") in ("sell", "buy") and (o.get("client_order_id") or "").startswith("stop-")}
+    for s, plan in need.items():
+        pos = positions.get(s)
+        if not pos:
+            continue  # nothing filled yet / already closed
+        if s in has_stop:  # placed on an earlier try whose reply we never saw
+            plan["needs_stop"] = False
+            continue
+        qty = abs(int(float(pos["qty"])))
+        exit_side = "sell" if plan["side"] == "long" else "buy"
+        try:
+            n = plan["tries"] = plan.get("tries", 0) + 1
+            alpaca.submit_stop(s, qty, exit_side, plan["stop"], f"stop-{state['date']}-{s}-{n}")
+            plan["needs_stop"] = False
+            log(f"Protective stop set for {s} at {plan['stop']:.2f}")
+        except Exception as e:
+            # Usually means price is already beyond the stop: get out now rather than ride unprotected.
+            log(f"Stop for {s} rejected ({str(e)[:120]}) - closing the position")
+            try:
+                alpaca.close_position(s)
+                plan["needs_stop"] = False
+            except Exception as e2:
+                log(f"Close of {s} failed too, will retry next check: {str(e2)[:120]}")
 
 
 def _returns_5m(bars):

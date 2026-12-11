@@ -15,13 +15,25 @@ picked over the old rules by a 12-month backtest ([`data/backtest/REPORT.md`](da
    Keeps names >= $5 with 14-day average volume >= 1M shares and a 14-day ATR >= $0.50, then ranks by
    **relative volume**: the first 5 minutes' volume vs. the same 5 minutes averaged over the last 14 days.
    The top **20** with relative volume >= 1 are today's "stocks in play".
-2. **AI desk.** Google Gemini (free tier) reads the last ~20h of headlines for those names and writes a
+2. **AI desk (off since 2026-12-01).** Google Gemini (free tier) reads the last ~20h of headlines for those names and writes a
    market briefing plus, for each name, a catalyst and a bias: `both`, `long` only, `short` only, or
    `block` (event risk: earnings today, CEO crisis, M&A, regulatory...).
 3. **Entries.** The first 5 minutes set each stock's range, and the first candle picks the direction:
    closed green -> buy if price breaks **above** the range; closed red -> short if it breaks **below**.
-4. **Exits.** Stop at **10% of the stock's 14-day ATR** from entry, held by Alpaca. **No profit target** -
+   Since 2026-12-11 the bot **parks a stop-limit order at the range edge** once price is within one
+   stop-width of it, so the fill happens at the edge (the trade the backtest tested) instead of up to 30s
+   late at market. Parked orders count toward every position limit and are pulled if price drifts away,
+   at 2:30 PM, or if price jumps past the limit price. Once filled, the bot adds the protective stop on
+   its next check (~30s). A breakout that happens with no order parked still enters at market as before.
+4. **Exits.** Stop at **10% of the stock's 14-day ATR** from entry, held by Alpaca. Trades whose stop
+   would be closer than **0.30%** of price are skipped (costs eat them). **No profit target** -
    winners ride until ~3:45 PM, when everything is closed. No new trades after 2:30 PM. Never holds overnight.
+
+## Decision rule (written 2026-12-11, before the results are in)
+Live results Nov 12 - Dec 9: 139 trades, -0.42R per trade; about 0.28R of every losing trade was fill
+slippage. The resting entries and the 0.30% stop floor went live to fix that. **After 40 trading days
+on these rules, if the average trade is still below zero after realistic costs (5 bps/side), the
+strategy is retired rather than re-tuned.** Long vs. short is not judged before ~60 trading days.
 
 ## Small-cap experiment ($5-$10, tracked - not traded)
 The scanner also picks up to 15 in-play stocks priced $5-$10 and logs every breakout they give - but never

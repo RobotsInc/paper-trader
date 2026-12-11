@@ -57,6 +57,8 @@ def write(state, now, is_open):
             status = held[sym].get("side", "long").upper()
         elif sym in sig_by_sym:
             status = sig_by_sym[sym]["action"].replace("_", " ").upper()
+        elif sym in (state.get("armed") or {}):
+            status = "PARKED " + state["armed"][sym]["side"].upper()
         elif d.get("decision") == "block":
             status = "AI BLOCK"
         elif px and px > r["high"]:

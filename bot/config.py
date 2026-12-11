@@ -37,14 +37,22 @@ ALLOW_SHORTS = True
 MARKET_FILTER = False        # True = longs only when SPY > its VWAP, shorts only when SPY < its VWAP.
 VWAP_FILTER = False          # True = longs only above the stock's VWAP, shorts only below
 MAX_CHASE = None             # skip if price is more than this many range-widths past the breakout (None = off)
+# Resting entries (since 2026-12-11): instead of spotting a breakout up to 30s late and sending a market
+# order (live fills averaged ~0.15R worse than the trigger), the bot parks a stop-limit order at the range
+# edge once price gets close, so the fill happens at the edge - the trade the backtest tested.
+ENTRY_MODE = "resting"       # "resting" = stop-limit orders at the range edge; "market" = old behaviour
+ARM_WITHIN_R = 1.0           # park the order when price is within 1 stop-width of the range edge
+DISARM_BEYOND_R = 2.0        # pull it (freeing the slot) if price drifts back > 2 stop-widths away
+ENTRY_LIMIT_R = 0.25         # stop-limit: pay at most 0.25 stop-widths past the edge, else no fill
 MAX_CHASE_ATR = 0.2          # skip if price is already > 0.2 x ATR past the range edge (2 stop-widths): the
                              # backtest entered at the edge, so a late, stretched entry isn't the tested trade
 
 # ---- Exits ----
 STOP_ATR = 0.10              # stop = 10% of the stock's 14-day ATR from entry (None = middle of the range)
 TARGET_R = None              # profit target as a multiple of risk; None = no target, hold until FLATTEN_AT
-MIN_STOP_PCT = 0.0025        # skip calm names whose stop would be < 0.25% away: trading costs eat
-                             # tight stops (backtest: no edge even before costs below ~0.25%)
+MIN_STOP_PCT = 0.003         # skip calm names whose stop would be < 0.30% away: trading costs eat
+                             # tight stops (backtest: stops under ~0.30% lost money after costs in both
+                             # the train and test stretches; was 0.25% until 2026-12-11)
 EST_SLIPPAGE_BPS = 3         # paper fills are perfect; the scorecard also shows P&L after this much
                              # slippage per side (0.03%) to estimate real-money results
 
@@ -77,7 +85,7 @@ SMALLCAP_TRACK = True
 SMALLCAP_MIN_PRICE = 5.0
 SMALLCAP_MAX = 15
 
-# ---- AI desk (Google Gemini free tier). Set repo variable AI_FILTER=off to disable. ----
-AI_FILTER = os.getenv("AI_FILTER", "on").lower() == "on"
+# ---- AI desk (Google Gemini free tier). Off unless AI_FILTER=on. ----
+AI_FILTER = os.getenv("AI_FILTER", "off").lower() == "on"  # off by default since 2026-12-01 (no evidence it helps)
 AI_MODEL = os.getenv("AI_MODEL", "auto")  # "auto" tries free Flash models in order
 NEWS_LOOKBACK_HOURS = 20

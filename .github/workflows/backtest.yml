@@ -8,9 +8,9 @@ on:
         required: true
         default: "12"
       slippage_bps:
-        description: "Slippage per side in basis points (3 = 0.03%)"
+        description: "Cost per side in basis points (5 = 0.05%, what live trading paid)"
         required: true
-        default: "3"
+        default: "5"
       feed:
         description: "sip (all exchanges, free for history) or iex"
         required: true
