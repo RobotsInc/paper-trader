@@ -1,13 +1,25 @@
 variant,period,trades,hit%,avg_R_net,avg_R_gross,avg_R_stress,total_R_net,t_stat,stop%,target%,close%,avg_stop_dist%,port_return%,sharpe,maxdd%,green_days%
-"Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close",all,6959,16.8,-0.03,0.198,-0.167,-207.3,-0.71,82.6,0.0,17.4,0.48,-8.55,-0.11,-29.82,37.5
-"Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close",train,4175,15.9,-0.076,0.156,-0.215,-317.5,-1.55,83.5,0.0,16.5,0.48,-18.11,-0.6,-27.89,34.4
-"Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close",test,2784,18.0,0.04,0.262,-0.094,110.2,0.53,81.2,0.0,18.8,0.49,11.72,0.63,-9.81,43.6
-"Paper recipe (5-min, resting entry) · range middle stop · hold to close",all,13048,30.8,-0.064,0.083,-0.152,-835.3,-3.8,63.9,0.0,36.1,0.91,-40.61,-0.75,-46.69,43.3
-"Paper recipe (5-min, resting entry) · range middle stop · hold to close",train,8481,30.1,-0.068,0.084,-0.16,-579.1,-3.2,64.6,0.0,35.4,0.87,-41.66,-1.25,-43.6,41.8
-"Paper recipe (5-min, resting entry) · range middle stop · hold to close",test,4567,32.0,-0.056,0.081,-0.138,-256.2,-2.05,62.6,0.0,37.4,0.98,1.89,0.17,-12.49,46.6
-"Paper recipe (5-min, resting entry) · range middle stop · 2R target",all,13048,37.4,-0.071,0.053,-0.146,-925.5,-5.85,58.5,29.2,12.3,0.91,-44.61,-1.1,-52.24,45.0
-"Paper recipe (5-min, resting entry) · range middle stop · 2R target",train,8481,37.1,-0.078,0.051,-0.155,-660.2,-5.15,58.9,29.4,11.7,0.87,-45.97,-1.83,-46.78,43.6
-"Paper recipe (5-min, resting entry) · range middle stop · 2R target",test,4567,38.0,-0.058,0.058,-0.128,-265.3,-2.85,57.8,28.8,13.4,0.98,2.62,0.21,-12.79,47.8
-"Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target",all,6959,36.4,-0.097,0.09,-0.209,-676.0,-5.4,63.4,36.2,0.4,0.48,-38.16,-1.96,-38.92,43.5
-"Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target",train,4175,36.5,-0.098,0.091,-0.212,-409.1,-4.22,63.4,36.3,0.3,0.48,-26.6,-2.04,-27.03,44.6
-"Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target",test,2784,36.3,-0.096,0.087,-0.205,-266.9,-3.38,63.5,36.1,0.4,0.49,-15.77,-1.86,-16.52,41.2
+"LIVE BOT: longs only, range >= 0.5 ATR · range middle stop · 2R target",all,2969,40.2,-0.009,0.087,-0.067,-26.3,-0.36,52.9,25.7,21.4,1.15,11.9,0.37,-14.84,41.1
+"LIVE BOT: longs only, range >= 0.5 ATR · range middle stop · 2R target",train,1909,40.4,0.005,0.107,-0.056,9.3,0.16,52.7,26.8,20.5,1.08,17.22,0.77,-7.3,41.9
+"LIVE BOT: longs only, range >= 0.5 ATR · range middle stop · 2R target",test,1060,39.9,-0.034,0.052,-0.085,-35.6,-0.84,53.3,23.8,22.9,1.27,-4.57,-0.33,-12.98,39.4
+"LIVE BOT: longs only, range >= 0.5 ATR · 10% ATR stop · hold to close",all,1267,15.3,0.235,0.475,0.092,298.1,1.59,84.1,0.0,15.9,0.45,24.54,0.79,-6.34,14.5
+"LIVE BOT: longs only, range >= 0.5 ATR · 10% ATR stop · hold to close",train,696,15.4,0.118,0.36,-0.028,82.0,0.8,84.1,0.0,15.9,0.44,10.55,0.67,-6.34,13.0
+"LIVE BOT: longs only, range >= 0.5 ATR · 10% ATR stop · hold to close",test,571,15.2,0.378,0.614,0.237,216.0,1.38,84.2,0.0,15.8,0.45,12.62,0.99,-5.54,17.6
+"LIVE BOT: longs only, range >= 0.5 ATR · range middle stop · hold to close",all,2969,36.2,-0.02,0.091,-0.086,-58.0,-0.66,55.7,0.0,44.3,1.15,14.07,0.35,-12.87,35.8
+"LIVE BOT: longs only, range >= 0.5 ATR · range middle stop · hold to close",train,1909,35.8,-0.017,0.101,-0.087,-31.8,-0.44,55.9,0.0,44.1,1.08,11.52,0.45,-10.27,35.4
+"LIVE BOT: longs only, range >= 0.5 ATR · range middle stop · hold to close",test,1060,37.0,-0.025,0.073,-0.083,-26.3,-0.51,55.3,0.0,44.7,1.27,2.25,0.2,-12.2,36.4
+"Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close",all,6968,16.8,-0.031,0.198,-0.167,-212.6,-0.73,82.6,0.0,17.4,0.48,-9.28,-0.13,-29.82,37.5
+"Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close",train,4179,15.9,-0.076,0.155,-0.215,-319.4,-1.56,83.5,0.0,16.5,0.48,-18.25,-0.6,-28.02,34.4
+"Paper recipe (5-min, resting entry) · 10% ATR stop · hold to close",test,2789,18.0,0.038,0.261,-0.095,106.9,0.52,81.2,0.0,18.8,0.49,11.04,0.6,-10.52,43.6
+"LIVE BOT: longs only, range >= 0.5 ATR · 10% ATR stop · 2R target",all,1267,35.7,-0.13,0.066,-0.248,-165.3,-3.1,64.2,35.4,0.4,0.45,-13.62,-1.48,-13.62,26.1
+"LIVE BOT: longs only, range >= 0.5 ATR · 10% ATR stop · 2R target",train,696,35.6,-0.139,0.061,-0.258,-96.4,-2.44,64.4,35.3,0.3,0.44,-7.05,-1.19,-7.05,23.0
+"LIVE BOT: longs only, range >= 0.5 ATR · 10% ATR stop · 2R target",test,571,35.7,-0.121,0.072,-0.236,-68.9,-1.93,63.9,35.6,0.5,0.45,-7.05,-1.97,-8.97,32.2
+"Paper recipe (5-min, resting entry) · range middle stop · hold to close",all,13062,30.8,-0.064,0.083,-0.152,-838.5,-3.81,63.9,0.0,36.1,0.91,-40.65,-0.75,-46.69,43.2
+"Paper recipe (5-min, resting entry) · range middle stop · hold to close",train,8493,30.1,-0.068,0.085,-0.159,-573.8,-3.17,64.6,0.0,35.4,0.87,-41.77,-1.25,-43.6,41.7
+"Paper recipe (5-min, resting entry) · range middle stop · hold to close",test,4569,32.0,-0.058,0.079,-0.14,-264.6,-2.12,62.7,0.0,37.3,0.98,2.01,0.17,-12.48,46.6
+"Paper recipe (5-min, resting entry) · range middle stop · 2R target",all,13062,37.4,-0.071,0.053,-0.146,-931.3,-5.88,58.6,29.2,12.3,0.91,-44.65,-1.1,-52.24,44.9
+"Paper recipe (5-min, resting entry) · range middle stop · 2R target",train,8493,37.1,-0.078,0.051,-0.155,-658.8,-5.14,58.9,29.4,11.7,0.87,-46.23,-1.84,-46.78,43.5
+"Paper recipe (5-min, resting entry) · range middle stop · 2R target",test,4569,38.0,-0.06,0.056,-0.129,-272.5,-2.93,57.8,28.8,13.4,0.98,2.86,0.22,-12.81,47.8
+"Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target",all,6968,36.4,-0.098,0.089,-0.21,-681.1,-5.44,63.4,36.2,0.4,0.48,-38.52,-1.99,-38.92,43.4
+"Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target",train,4179,36.5,-0.098,0.092,-0.211,-407.8,-4.2,63.3,36.3,0.3,0.48,-26.48,-2.02,-27.03,44.7
+"Paper recipe (5-min, resting entry) · 10% ATR stop · 2R target",test,2789,36.2,-0.098,0.085,-0.208,-273.2,-3.46,63.6,36.0,0.4,0.49,-16.39,-1.94,-16.5,40.9
