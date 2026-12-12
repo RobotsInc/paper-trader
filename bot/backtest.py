@@ -62,6 +62,7 @@ ENTRIES = {
     "15m": (15, "both", True, ORIG["max_chase"], "ours"),
     "5m": (5, "both", True, ORIG["max_chase"], "ours"),
     "paper5m": (5, "candle", False, None, "paper"),
+    "live": (5, "candle", False, None, "paper"),  # paper recipe + the live bot's side and range filters
 }
 STOPS = {"mid": "range middle", 0.10: "10% ATR", 0.25: "25% ATR"}
 TARGETS = {"2R": "2R target", "close": "hold to close",
@@ -76,11 +77,12 @@ NEW_EXITS = tuple(k for k in TARGETS if k not in ("2R", "close"))
 
 
 def variant_name(e, s, t):
-    tag = {"15m": "15-min range", "5m": "5-min range", "paper5m": "Paper recipe (5-min, resting entry)"}[e]
+    tag = {"15m": "15-min range", "5m": "5-min range", "paper5m": "Paper recipe (5-min, resting entry)",
+           "live": "LIVE BOT: longs only, range >= 0.5 ATR"}[e]
     return f"{tag} · {STOPS[s]} stop · {TARGETS[t]}"
 
 
-CURRENT = ("paper5m", 0.10, "close")   # live since v3
+CURRENT = ("live", 0.10, "close")      # live since 2026-12-14
 ORIG_RULES = ("15m", "mid", "2R")
 PAPER = ("paper5m", 0.10, "close")
 
@@ -411,7 +413,7 @@ def main():
                 spy.append((d, bars["SPY"][-1][4]))
             spy_b = bars.get("SPY") or []
             for ename, (k, direction, vwap_on, chase, how) in ENTRIES.items():
-                if FOCUS and ename != "paper5m":
+                if FOCUS and ename not in ("paper5m", "live"):
                     continue
                 for rank, (s, score) in enumerate(select(bars, hist, k, how), 1):
                     ent = find_entry(bars[s], k, direction, vwap_on, chase, cutoff)
@@ -419,6 +421,8 @@ def main():
                         continue
                     i, side, px, hi, lo = ent
                     atr = hist.atr(s)
+                    if ename == "live" and ((side < 0 and not C.ALLOW_SHORTS) or (hi - lo) < C.MIN_RANGE_ATR * atr):
+                        continue
                     # features of the setup, logged so filters can be studied afterwards
                     m_in = bars[s][i][0]
                     spy_now = next((b[4] for b in reversed(spy_b) if b[0] <= m_in), None)
@@ -426,12 +430,12 @@ def main():
                             "gap_pct": round((bars[s][0][1] / hist.daily[s][-1][2] - 1) * 100, 2),
                             "range_atr": round((hi - lo) / atr, 3), "atr_pct": round(atr / px * 100, 2),
                             "spy_pct": round((spy_now / spy_b[0][1] - 1) * 100 * side, 3) if spy_now and spy_b else ""}
-                    edge = (hi if side > 0 else lo) if ename == "paper5m" else None
+                    edge = (hi if side > 0 else lo) if ename in ("paper5m", "live") else None
                     for stop_rule in STOPS:
                         if FOCUS and stop_rule not in (0.10, "mid"):
                             continue
                         for tgt in TARGETS:
-                            if tgt in NEW_EXITS and ename != "paper5m":
+                            if tgt in NEW_EXITS and ename not in ("paper5m", "live"):
                                 continue
                             if FOCUS and tgt not in ("close", "2R"):
                                 continue
@@ -540,7 +544,7 @@ def write_report(trades, days, spy, feed):
          "|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         tr, te = r["train"], r["test"]
-        mark = " (current bot = paper recipe)" if r["key"] == CURRENT else " (original rules)" if r["key"] == ORIG_RULES else ""
+        mark = " (current bot)" if r["key"] == CURRENT else " (original rules)" if r["key"] == ORIG_RULES else ""
         tpd = r["all"]["net"].get("trades", 0) / max(len(days), 1)
         L.append(f"| {i} | {r['variant']}{mark} | {tr['port'].get('sharpe', 0):.2f} | "
                  f"{tr['port'].get('return%', 0):+.1f}% | **{te['port'].get('sharpe', 0):.2f}** | "

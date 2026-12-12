@@ -33,7 +33,11 @@ LOOP_SECONDS = 250           # each run keeps checking this long (~5 min per run
 # ---- Entries ----
 DIRECTION = "candle"         # "candle": trade only the way the first 5-min candle closed (green -> long
                              # above the range, red -> short below it). "both": either breakout.
-ALLOW_SHORTS = True
+ALLOW_SHORTS = False         # longs only since 2026-12-14: over 4 years of backtest, shorts lost money
+                             # every year (Dec 2022 - Dec 2026, -0.15R/trade), longs were mostly positive
+MIN_RANGE_ATR = 0.5          # only trade if the first 5 minutes' range is >= 50% of the stock's 14-day ATR
+                             # (a stock that is really moving today). Longs + this filter: +0.22R/trade on
+                             # Dec 2022 - Dec 2025, +0.26R on the next year; not yet statistically proven.
 MARKET_FILTER = False        # True = longs only when SPY > its VWAP, shorts only when SPY < its VWAP.
 VWAP_FILTER = False          # True = longs only above the stock's VWAP, shorts only below
 MAX_CHASE = None             # skip if price is more than this many range-widths past the breakout (None = off)

@@ -18,8 +18,13 @@ picked over the old rules by a 12-month backtest ([`data/backtest/REPORT.md`](da
 2. **AI desk (off since 2026-12-01).** Google Gemini (free tier) reads the last ~20h of headlines for those names and writes a
    market briefing plus, for each name, a catalyst and a bias: `both`, `long` only, `short` only, or
    `block` (event risk: earnings today, CEO crisis, M&A, regulatory...).
-3. **Entries.** The first 5 minutes set each stock's range, and the first candle picks the direction:
-   closed green -> buy if price breaks **above** the range; closed red -> short if it breaks **below**.
+3. **Entries.** The first 5 minutes set each stock's range. Since 2026-12-14 the bot is **longs only**
+   and only trades **wide opening ranges**: the first candle must close green, the 9:30-9:35 range must be
+   at least **half the stock's normal daily move (14-day ATR)**, and it buys when price breaks **above**
+   the range. (Shorts lost money in every year of a 4-year backtest; narrow ranges were mostly noise.
+   Longs + wide range: +0.22R/trade on Dec 2022 - Dec 2025 and +0.26R on the following year, but not
+   yet statistically proven - fewer trades, about 1-2 a day.) Shorts can be switched back on with
+   `ALLOW_SHORTS` in `bot/config.py`.
    Since 2026-12-11 the bot **parks a stop-limit order at the range edge** once price is within one
    stop-width of it, so the fill happens at the edge (the trade the backtest tested) instead of up to 30s
    late at market. Parked orders count toward every position limit and are pulled if price drifts away,
@@ -33,7 +38,9 @@ picked over the old rules by a 12-month backtest ([`data/backtest/REPORT.md`](da
 Live results Nov 12 - Dec 9: 139 trades, -0.42R per trade; about 0.28R of every losing trade was fill
 slippage. The resting entries and the 0.30% stop floor went live to fix that. **After 40 trading days
 on these rules, if the average trade is still below zero after realistic costs (5 bps/side), the
-strategy is retired rather than re-tuned.** Long vs. short is not judged before ~60 trading days.
+strategy is retired rather than re-tuned.** Since longs-only + wide-range (2026-12-14) trades only
+~1-2 times a day, judge it after **~100 trades** (about 3-4 months) instead: keep it if the average trade
+is above zero after costs, retire it if not. Don't re-tune in between.
 
 ## Small-cap experiment ($5-$10, tracked - not traded)
 The scanner also picks up to 15 in-play stocks priced $5-$10 and logs every breakout they give - but never

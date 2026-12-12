@@ -328,6 +328,8 @@ def scan(state, now, equity):
             continue
         w = hi - lo
         d = r.get("dir", 0)
+        if not wide_enough(r):
+            continue
         vw = vwap(day_bars.get(s, [])) if C.VWAP_FILTER else None
         if C.MAX_CHASE_ATR and r.get("atr") and (px - hi > C.MAX_CHASE_ATR * r["atr"] or lo - px > C.MAX_CHASE_ATR * r["atr"]):
             continue  # already ran too far past the range - don't chase
@@ -410,6 +412,13 @@ def scan(state, now, equity):
             f"qty {qty} stop {stop} target {target or 'close'} {sig['reason']}")
 
 
+def wide_enough(r):
+    """Opening range at least MIN_RANGE_ATR of the stock's normal daily move (ATR)."""
+    if not C.MIN_RANGE_ATR:
+        return True
+    return bool(r.get("atr")) and (r["high"] - r["low"]) >= C.MIN_RANGE_ATR * r["atr"]
+
+
 # ---------- resting entries ----------
 def plan_trade(r, side, ref_px):
     """Stop, risk per share for a trade entered at ref_px (same rule as the market path)."""
@@ -445,6 +454,8 @@ def arm_entries(state, now, equity, prices, day_bars):
             continue
         side = "long" if d > 0 else "short"
         sgn = 1 if side == "long" else -1
+        if not wide_enough(r):
+            continue
         trigger = round(r["high"] + 0.01, 2) if side == "long" else round(r["low"] - 0.01, 2)
         stop, risk = plan_trade(r, side, trigger)
         if risk < max(0.01, trigger * C.MIN_STOP_PCT):
