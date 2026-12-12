@@ -100,3 +100,5 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-10,C,long,skipped_side_cap,already 3 longs,112.41,112.09,stop,165,-52.8,-1.0
 2026-12-10,KLAC,long,skipped_side_cap,already 3 longs,143.4,142.36,stop,130,-135.2,-1.0
 2026-12-10,SPCX,long,skipped_side_cap,already 3 longs,140.96,140.16,stop,132,-105.6,-1.0
+2026-12-11,USO,short,skipped_not_shortable,,128.74,129.18,stop,144,-63.36,-1.0
+2026-12-11,AVGO,long,skipped_correlated,moves with XLK (corr 0.84),339.08,337.36,stop,54,-92.88,-1.0
