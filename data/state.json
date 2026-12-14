@@ -291,11 +291,11 @@
     "small_tracked": 1
   },
   "regime": {
-    "spy": 709.98,
-    "spy_vwap": 708.63,
-    "spy_day_pct": 0.33,
+    "spy": 710.67,
+    "spy_vwap": 709.03,
+    "spy_day_pct": 0.43,
     "bias": "up",
-    "time": "2026-12-14T09:38-05:00"
+    "time": "2026-12-14T09:42-05:00"
   },
   "ai": {
     "done": true,
@@ -312,7 +312,8 @@
     "TSLA",
     "SHOP",
     "LLY",
-    "ORCL"
+    "ORCL",
+    "GM"
   ],
   "signals": [
     {
@@ -440,6 +441,20 @@
       "action": "skipped_max_positions",
       "reason": "",
       "market": "up"
+    },
+    {
+      "time": "2026-12-14T09:39-05:00",
+      "symbol": "GM",
+      "side": "short",
+      "price": 83.46,
+      "stop": 83.72,
+      "target": null,
+      "qty": 221,
+      "or_high": 85.74,
+      "or_low": 83.76,
+      "action": "skipped_max_positions",
+      "reason": "",
+      "market": "up"
     }
   ],
   "shortable": {
@@ -447,28 +462,28 @@
     "LLY": true
   },
   "last_prices": {
-    "SPY": 709.98,
-    "SHOP": 164.36,
-    "XOM": 153.18,
-    "USAR": 5.475,
-    "BMY": 54.07,
-    "IGV": 99.055,
-    "NKE": 34.605,
-    "GM": 83.78,
-    "AVGO": 365.515,
-    "BA": 151.21,
-    "ABBV": 289.49,
-    "GE": 343.4,
-    "ORCL": 102.43,
-    "PINS": 20.32,
-    "RBLX": 73.4,
-    "SBUX": 102.99,
-    "AXP": 305.75,
-    "JNJ": 254.73,
-    "LLY": 1360.86,
-    "JPM": 301.89,
-    "SPCX": 148.47,
-    "TSLA": 368.505
+    "IGV": 99.17,
+    "ABBV": 289.84,
+    "ORCL": 102.81,
+    "BMY": 55.125,
+    "SPCX": 148.18,
+    "AVGO": 363.19,
+    "SBUX": 103.72,
+    "JNJ": 255.07,
+    "GM": 83.16,
+    "JPM": 301.15,
+    "PINS": 20.425,
+    "RBLX": 73.38,
+    "NKE": 34.63,
+    "AXP": 305.29,
+    "LLY": 1361.58,
+    "SPY": 710.67,
+    "BA": 152.29,
+    "TSLA": 368.315,
+    "SHOP": 166.03,
+    "GE": 342.55,
+    "USAR": 5.535,
+    "XOM": 153.21
   },
   "halted": false,
   "eod_done": false,
