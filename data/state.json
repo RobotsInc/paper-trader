@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "start_equity": 92140.79,
+  "start_equity": 92118.37,
   "ranges": {},
   "scan": {},
   "regime": {},
@@ -15,7 +15,7 @@
   "last_prices": {},
   "halted": false,
   "eod_done": false,
-  "session_seen": false,
+  "session_seen": true,
   "small": {},
   "small_signals": [],
   "small_scored": false,
