@@ -63,6 +63,44 @@ def submit_bracket(symbol, qty, side, take_profit, stop_loss, client_id):
     return r.json()
 
 
+def _post_order(body):
+    r = requests.post(TRADE + "/v2/orders", headers=_headers(), json=body, timeout=30)
+    if r.status_code >= 400:
+        raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+    return r.json()
+
+
+def submit_stop_entry(symbol, qty, side, stop_price, limit_price, client_id):
+    """Resting entry: a stop-limit order that triggers when price reaches stop_price (the range edge)
+    and fills no worse than limit_price. Side 'buy' = long, 'sell' = short."""
+    return _post_order({"symbol": symbol, "qty": str(int(qty)), "side": side, "type": "stop_limit",
+                        "time_in_force": "day", "stop_price": f"{stop_price:.2f}",
+                        "limit_price": f"{limit_price:.2f}", "client_order_id": client_id})
+
+
+def submit_stop(symbol, qty, side, stop_price, client_id):
+    """Protective stop-loss for an open position (side 'sell' closes a long, 'buy' covers a short)."""
+    return _post_order({"symbol": symbol, "qty": str(int(qty)), "side": side, "type": "stop",
+                        "time_in_force": "day", "stop_price": f"{stop_price:.2f}",
+                        "client_order_id": client_id})
+
+
+def get_order(order_id):
+    return _get(TRADE, f"/v2/orders/{order_id}")
+
+
+def cancel_order(order_id):
+    r = requests.delete(TRADE + f"/v2/orders/{order_id}", headers=_headers(), timeout=30)
+    if r.status_code >= 400 and r.status_code != 422:  # 422 = already filled/cancelled
+        raise RuntimeError(f"cancel {order_id}: {r.status_code} {r.text[:200]}")
+
+
+def close_position(symbol):
+    r = requests.delete(TRADE + f"/v2/positions/{symbol}", headers=_headers(), timeout=30)
+    if r.status_code >= 400:
+        raise RuntimeError(f"close {symbol}: {r.status_code} {r.text[:200]}")
+
+
 def close_all():
     r = requests.delete(TRADE + "/v2/positions", headers=_headers(),
                         params={"cancel_orders": "true"}, timeout=30)

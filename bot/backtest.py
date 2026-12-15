@@ -42,7 +42,14 @@ import universe
 ET = ZoneInfo("America/New_York")
 OUT = Path(__file__).resolve().parent.parent / "data" / "backtest"
 MONTHS = int(os.getenv("BT_MONTHS", "12"))
-SLIP = float(os.getenv("BT_SLIPPAGE_BPS", "3")) / 1e4     # per side, fraction of price
+# Costs, per side, as a fraction of price. Default 5 bps = what live trading actually paid
+# (Nov 12 - Dec 9 2026: median real spread 0.084% round trip; stop fills a median 0.05% past the stop).
+# The 3 bps used until 2026-12-11 was too kind. STRESS is a pessimistic second scoring.
+SLIP = float(os.getenv("BT_SLIPPAGE_BPS", "5")) / 1e4
+STRESS = float(os.getenv("BT_STRESS_BPS", "8")) / 1e4
+# BT_FOCUS=1: only the paper recipe with the live bot's stop and exit (plus range-middle stop and 2R
+# target for comparison) - for multi-year runs, where all variants would make the trade file too big.
+FOCUS = os.getenv("BT_FOCUS", "0") == "1"
 FEED = os.getenv("BT_FEED", "sip")                         # free plan allows SIP history > 15 min old
 START_EQUITY = 100_000.0
 OPEN_MIN = 9 * 60 + 30
@@ -55,17 +62,27 @@ ENTRIES = {
     "15m": (15, "both", True, ORIG["max_chase"], "ours"),
     "5m": (5, "both", True, ORIG["max_chase"], "ours"),
     "paper5m": (5, "candle", False, None, "paper"),
+    "live": (5, "candle", False, None, "paper"),  # paper recipe + the live bot's side and range filters
 }
 STOPS = {"mid": "range middle", 0.10: "10% ATR", 0.25: "25% ATR"}
-TARGETS = {"2R": "2R target", "close": "hold to close"}
+TARGETS = {"2R": "2R target", "close": "hold to close",
+           # exits that win more often without capping the big days (paper-recipe entries only)
+           "be1R": "breakeven at 1R", "half2R": "half off at 2R", "trail1R": "1R trailing stop",
+           # fixed-percent profit targets: sell everything once the trade is up this much
+           "p0.5": "+0.5% target", "p1": "+1% target", "p2": "+2% target", "p3": "+3% target",
+           # profit locks: once up A R, the stop rises to keep F of the best profit so far
+           "lock1_50": "lock 50% after 1R", "lock2_50": "lock 50% after 2R", "lock3_50": "lock 50% after 3R",
+           "lock2_33": "lock 33% after 2R", "lock3_67": "lock 67% after 3R"}
+NEW_EXITS = tuple(k for k in TARGETS if k not in ("2R", "close"))
 
 
 def variant_name(e, s, t):
-    tag = {"15m": "15-min range", "5m": "5-min range", "paper5m": "Paper recipe (5-min)"}[e]
+    tag = {"15m": "15-min range", "5m": "5-min range", "paper5m": "Paper recipe (5-min, resting entry)",
+           "live": "LIVE BOT: longs only, range >= 0.5 ATR"}[e]
     return f"{tag} · {STOPS[s]} stop · {TARGETS[t]}"
 
 
-CURRENT = ("paper5m", 0.10, "close")   # live since v3
+CURRENT = ("live", 0.10, "close")      # live since 2026-12-14
 ORIG_RULES = ("15m", "mid", "2R")
 PAPER = ("paper5m", 0.10, "close")
 
@@ -162,39 +179,80 @@ def find_entry(bars, k, direction, vwap_on, chase, cutoff):
     return None
 
 
-def run_exit(bars, i, side, px, hi, lo, atr, stop_rule, target_rule, flat):
-    """Walk forward from the entry bar. Returns (stop, risk, exit, exit_type, exit_minute) or None."""
+def run_exit(bars, i, side, px, hi, lo, atr, stop_rule, target_rule, flat, edge=None):
+    """Walk forward from the entry bar.
+    Returns (stop, risk, legs, exit_minute) or None, where legs = [(fraction, exit price, exit type)].
+    edge: for resting (stop-limit) entries, the range edge; the trade is skipped if the fill would be
+    more than ENTRY_LIMIT_R stop-widths past it (the live order's limit price)."""
     stop = (hi + lo) / 2 if stop_rule == "mid" else px - side * stop_rule * atr
     risk = (px - stop) * side
-    if risk <= max(0.01, px * 0.0005):  # stop too close to be real
+    if risk <= max(0.01, px * 0.0005, px * C.MIN_STOP_PCT):  # same floor as the live bot
         return None
-    target = px + side * REWARD_RISK * risk if target_rule == "2R" else None
+    if edge is not None and (px - edge) * side > C.ENTRY_LIMIT_R * risk:
+        return None  # opened past the stop-limit's limit price: live order would not fill
+    init_stop = stop
+    target = px + side * REWARD_RISK * risk if target_rule in ("2R", "half2R") else None
+    if target_rule.startswith("p"):
+        target = px * (1 + side * float(target_rule[1:]) / 100)
+    left, legs, best = 1.0, [], px
+
+    def done(price, kind, m):
+        legs.append((left, price, kind))
+        return init_stop, risk, legs, m
+
     for j in range(i, len(bars)):
         m, o, h, l, c, v = bars[j]
         if m >= flat:
-            return stop, risk, o, "close", m
+            return done(o, "close", m)
         if j == i:  # entry bar: we don't know the order of moves inside it - use its close
             if (c - stop) * side <= 0:
-                return stop, risk, stop, "stop", m
+                return done(stop, "stop", m)
             if target is not None and (c - target) * side >= 0:
-                return stop, risk, target, "target", m
+                if target_rule != "half2R":
+                    return done(target, "target", m)
+                legs.append((0.5, target, "target")); left, target = 0.5, None
+            best = max(best * side, c * side) * side
             continue
         if (o - stop) * side <= 0:
-            return stop, risk, o, "stop", m          # gapped through the stop
+            return done(o, "stop", m)          # gapped through the stop
         if target is not None and (o - target) * side >= 0:
-            return stop, risk, o, "target", m
+            if target_rule != "half2R":
+                return done(o, "target", m)
+            legs.append((0.5, o, "target")); left, target = 0.5, None
         if ((l if side > 0 else h) - stop) * side <= 0:
-            return stop, risk, stop, "stop", m
+            return done(stop, "stop", m)
         if target is not None and ((h if side > 0 else l) - target) * side >= 0:
-            return stop, risk, target, "target", m
+            if target_rule != "half2R":
+                return done(target, "target", m)
+            legs.append((0.5, target, "target")); left, target = 0.5, None
+        # move the stop only after the bar is over (no peeking inside a bar)
+        best = max(best * side, (h if side > 0 else l) * side) * side
+        if (best - px) * side >= risk:
+            if target_rule == "be1R":
+                stop = px if (px - stop) * side > 0 else stop
+            elif target_rule == "trail1R":
+                stop = max(stop * side, (best - side * risk) * side) * side
+        if target_rule.startswith("lock"):
+            act, frac = target_rule[4:].split("_")
+            if (best - px) * side >= float(act) * risk:
+                stop = max(stop * side, (px + float(frac) / 100 * (best - px)) * side) * side
     m, o, h, l, c, v = bars[-1]
-    return stop, risk, c, "close", m
+    return done(c, "close", m)
 
 
 def net_pnl(side, entry, exit_, exit_type, slip):
     e = entry * (1 + side * slip)
     x = exit_ if exit_type == "target" else exit_ * (1 - side * slip)  # targets are limit orders
     return (x - e) * side
+
+
+def legs_pnl(side, entry, legs, slip):
+    return sum(f * net_pnl(side, entry, x, kind, slip) for f, x, kind in legs)
+
+
+def exit_label(legs):
+    kinds = [k for _, _, k in legs]
+    return kinds[0] if len(kinds) == 1 else "+".join(kinds)
 
 
 # ---------------- per-day selection ----------------
@@ -353,27 +411,47 @@ def main():
             days.append(d)
             if "SPY" in bars:
                 spy.append((d, bars["SPY"][-1][4]))
+            spy_b = bars.get("SPY") or []
             for ename, (k, direction, vwap_on, chase, how) in ENTRIES.items():
-                for s, score in select(bars, hist, k, how):
+                if FOCUS and ename not in ("paper5m", "live"):
+                    continue
+                for rank, (s, score) in enumerate(select(bars, hist, k, how), 1):
                     ent = find_entry(bars[s], k, direction, vwap_on, chase, cutoff)
                     if not ent:
                         continue
                     i, side, px, hi, lo = ent
                     atr = hist.atr(s)
+                    if ename == "live" and ((side < 0 and not C.ALLOW_SHORTS) or (hi - lo) < C.MIN_RANGE_ATR * atr):
+                        continue
+                    # features of the setup, logged so filters can be studied afterwards
+                    m_in = bars[s][i][0]
+                    spy_now = next((b[4] for b in reversed(spy_b) if b[0] <= m_in), None)
+                    feat = {"rank": rank, "relvol": round(score, 2),
+                            "gap_pct": round((bars[s][0][1] / hist.daily[s][-1][2] - 1) * 100, 2),
+                            "range_atr": round((hi - lo) / atr, 3), "atr_pct": round(atr / px * 100, 2),
+                            "spy_pct": round((spy_now / spy_b[0][1] - 1) * 100 * side, 3) if spy_now and spy_b else ""}
+                    edge = (hi if side > 0 else lo) if ename in ("paper5m", "live") else None
                     for stop_rule in STOPS:
+                        if FOCUS and stop_rule not in (0.10, "mid"):
+                            continue
                         for tgt in TARGETS:
-                            r = run_exit(bars[s], i, side, px, hi, lo, atr, stop_rule, tgt, flat)
+                            if tgt in NEW_EXITS and ename not in ("paper5m", "live"):
+                                continue
+                            if FOCUS and tgt not in ("close", "2R"):
+                                continue
+                            r = run_exit(bars[s], i, side, px, hi, lo, atr, stop_rule, tgt, flat, edge)
                             if not r:
                                 continue
-                            stop, risk, exit_, how_out, m_out = r
-                            g = net_pnl(side, px, exit_, how_out, 0.0)
-                            nt = net_pnl(side, px, exit_, how_out, SLIP)
+                            stop, risk, legs, m_out = r
+                            g = legs_pnl(side, px, legs, 0.0)
+                            nt = legs_pnl(side, px, legs, SLIP)
+                            ns = legs_pnl(side, px, legs, STRESS)
                             trades[(ename, stop_rule, tgt)].append({
                                 "date": d, "symbol": s, "side": side, "score": score,
                                 "t_in": bars[s][i][0], "t_out": m_out, "entry": px, "stop": stop,
-                                "risk": risk, "exit": exit_, "exit_type": how_out,
+                                "risk": risk, "exit": sum(f * x for f, x, _ in legs), "exit_type": exit_label(legs),
                                 "pnl_gross": g, "pnl_net": nt, "r_gross": g / risk, "r_net": nt / risk,
-                                "risk_pct": risk / px * 100})
+                                "r_stress": ns / risk, "risk_pct": risk / px * 100, **feat})
         for s, b in bars.items():
             hist.add_day(s, b)
         if n % 20 == 0:
@@ -402,11 +480,12 @@ def write_report(trades, days, spy, feed):
         for label, subset, dd in (("all", ts, days), ("train", tr, train_days), ("test", te, test_days)):
             st_n = trade_stats(subset, "r_net")
             st_g = trade_stats(subset, "r_gross")
+            st_s = trade_stats(subset, "r_stress")
             cv = portfolio(subset, dd, slipped=True)
             cs = curve_stats(cv)
             if label == "all":
                 curves[v] = cv
-            row[label] = {"net": st_n, "gross": st_g, "port": cs,
+            row[label] = {"net": st_n, "gross": st_g, "stress": st_s, "port": cs,
                           "avg_risk%": statistics.mean(t["risk_pct"] for t in subset) if subset else None}
         rows.append(row)
     rows.sort(key=lambda r: r["train"]["port"].get("sharpe", -99), reverse=True)
@@ -414,7 +493,7 @@ def write_report(trades, days, spy, feed):
     # results.csv
     with (OUT / "results.csv").open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["variant", "period", "trades", "hit%", "avg_R_net", "avg_R_gross", "total_R_net", "t_stat",
+        w.writerow(["variant", "period", "trades", "hit%", "avg_R_net", "avg_R_gross", "avg_R_stress", "total_R_net", "t_stat",
                     "stop%", "target%", "close%", "avg_stop_dist%", "port_return%", "sharpe", "maxdd%", "green_days%"])
         for r in rows:
             for p in ("all", "train", "test"):
@@ -422,7 +501,7 @@ def write_report(trades, days, spy, feed):
                 if not n.get("trades"):
                     continue
                 w.writerow([r["variant"], p, n["trades"], round(n["hit"], 1), round(n["avg_r"], 3),
-                            round(g["avg_r"], 3), round(n["total_r"], 1), round(n["t"], 2), round(n["stop%"], 1),
+                            round(g["avg_r"], 3), round(r[p]["stress"]["avg_r"], 3), round(n["total_r"], 1), round(n["t"], 2), round(n["stop%"], 1),
                             round(n["target%"], 1), round(n["close%"], 1), round(r[p]["avg_risk%"], 2),
                             round(pt.get("return%", 0), 2), round(pt.get("sharpe", 0), 2),
                             round(pt.get("maxdd%", 0), 2), round(pt.get("green%", 0), 1)])
@@ -430,12 +509,15 @@ def write_report(trades, days, spy, feed):
     with gzip.open(OUT / "trades.csv.gz", "wt", newline="") as f:
         w = csv.writer(f)
         w.writerow(["variant", "date", "symbol", "side", "entry_min", "exit_min", "entry", "stop", "exit",
-                    "exit_type", "risk_pct", "r_gross", "r_net"])
+                    "exit_type", "risk_pct", "r_gross", "r_net", "r_stress",
+                    "rank", "relvol", "gap_pct", "range_atr", "atr_pct", "spy_pct"])
         for v, ts in trades.items():
             for t in ts:
                 w.writerow([variant_name(*v), t["date"], t["symbol"], "long" if t["side"] > 0 else "short",
                             t["t_in"], t["t_out"], round(t["entry"], 4), round(t["stop"], 4), round(t["exit"], 4),
-                            t["exit_type"], round(t["risk_pct"], 3), round(t["r_gross"], 3), round(t["r_net"], 3)])
+                            t["exit_type"], round(t["risk_pct"], 3), round(t["r_gross"], 3), round(t["r_net"], 3),
+                            round(t["r_stress"], 3), t.get("rank", ""), t.get("relvol", ""), t.get("gap_pct", ""),
+                            t.get("range_atr", ""), t.get("atr_pct", ""), t.get("spy_pct", "")])
 
     spy_ret = (spy[-1][1] / spy[0][1] - 1) * 100 if len(spy) > 1 else None
     plot(curves, rows, spy)
@@ -443,7 +525,11 @@ def write_report(trades, days, spy, feed):
     L = [f"# Backtest: {days[0]} to {days[-1]} ({len(days)} trading days)", "",
          f"- Universe: the bot's core list ({len(set(t['symbol'] for ts in trades.values() for t in ts))} symbols traded), "
          f"1-minute bars from the `{feed}` feed.",
-         f"- Costs: {SLIP * 1e4:.0f} bps slippage per side on market fills (targets fill at their limit).",
+         f"- Costs: {SLIP * 1e4:.0f} bps per side on market and stop fills (targets fill at their limit) - about what "
+         f"live trading actually paid. Stress column: {STRESS * 1e4:.0f} bps per side.",
+         f"- Bot filters applied: stops closer than {C.MIN_STOP_PCT * 100:.2f}% are skipped; paper-recipe entries are "
+         f"resting stop-limit orders at the range edge, skipped if the bar opens more than {C.ENTRY_LIMIT_R} "
+         "stop-widths past it.",
          f"- **Train** = {train_days[0]} to {train_days[-1]} ({len(train_days)} days). "
          f"**Test** = {test_days[0]} to {test_days[-1]} ({len(test_days)} days). "
          "Rule sets are ranked on train only; test is the honest check.",
@@ -458,24 +544,26 @@ def write_report(trades, days, spy, feed):
          "|---|---|---|---|---|---|---|---|---|---|"]
     for i, r in enumerate(rows, 1):
         tr, te = r["train"], r["test"]
-        mark = " (current bot = paper recipe)" if r["key"] == CURRENT else " (original rules)" if r["key"] == ORIG_RULES else ""
+        mark = " (current bot)" if r["key"] == CURRENT else " (original rules)" if r["key"] == ORIG_RULES else ""
         tpd = r["all"]["net"].get("trades", 0) / max(len(days), 1)
         L.append(f"| {i} | {r['variant']}{mark} | {tr['port'].get('sharpe', 0):.2f} | "
                  f"{tr['port'].get('return%', 0):+.1f}% | **{te['port'].get('sharpe', 0):.2f}** | "
                  f"**{te['port'].get('return%', 0):+.1f}%** | {te['net'].get('avg_r', 0):+.3f} | "
                  f"{te['net'].get('hit', 0):.0f}% | {tpd:.1f} | {r['all']['avg_risk%'] or 0:.2f}% |")
     L += ["", "## How trades ended (whole period)", "",
-          "| Rule set | Trades | Avg R gross | Avg R net | t-stat (net) | Hit stop | Hit target | Held to close | "
-          "Max drawdown |", "|---|---|---|---|---|---|---|---|---|"]
+          "| Rule set | Trades | Win % | Avg R gross | Avg R net | Avg R (stress costs) | t-stat (net) | Hit stop | "
+          "Hit target | Held to close | Max drawdown |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         a = r["all"]
-        L.append(f"| {r['variant']} | {a['net'].get('trades', 0)} | {a['gross'].get('avg_r', 0):+.3f} | "
-                 f"{a['net'].get('avg_r', 0):+.3f} | {a['net'].get('t', 0):.2f} | {a['net'].get('stop%', 0):.0f}% | "
+        L.append(f"| {r['variant']} | {a['net'].get('trades', 0)} | {a['net'].get('hit', 0):.0f}% | "
+                 f"{a['gross'].get('avg_r', 0):+.3f} | "
+                 f"{a['net'].get('avg_r', 0):+.3f} | {a['stress'].get('avg_r', 0):+.3f} | {a['net'].get('t', 0):.2f} | {a['net'].get('stop%', 0):.0f}% | "
                  f"{a['net'].get('target%', 0):.0f}% | {a['net'].get('close%', 0):.0f}% | "
                  f"{a['port'].get('maxdd%', 0):.1f}% |")
     L += ["", "![Equity](equity.png)", "",
           "Limits: core list only (no historical top-mover lists), 1-minute bars, no dynamic correlation "
-          "guard or daily loss limit. Files: `results.csv`, `trades.csv.gz`."]
+          "guard or daily loss limit. \"Half off at 2R\" trades that hit the target count in neither the stop "
+          "nor the target column. Files: `results.csv`, `trades.csv.gz`."]
     (OUT / "REPORT.md").write_text("\n".join(L) + "\n")
     print("\n".join(L[:12 + len(rows)]), flush=True)
 
