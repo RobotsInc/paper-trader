@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 695.3,
-    "spy_vwap": 697.24,
-    "spy_day_pct": -0.85,
+    "spy": 695.83,
+    "spy_vwap": 697.19,
+    "spy_day_pct": -0.78,
     "bias": "down",
-    "time": "2026-12-15T11:07-05:00"
+    "time": "2026-12-15T11:10-05:00"
   },
   "ai": {
     "done": true,
@@ -324,26 +324,26 @@
   ],
   "shortable": {},
   "last_prices": {
-    "SLB": 42.25,
-    "SPY": 695.3,
-    "JPM": 290.45,
-    "DE": 612.02,
-    "XLV": 176.37,
-    "HD": 334.81,
-    "LLY": 1350.52,
-    "RBLX": 70.69,
-    "PFE": 26.75,
-    "ORCL": 107.715,
-    "AMAT": 294.815,
-    "LRCX": 175.1,
-    "DIS": 130.98,
-    "NET": 330.89,
-    "AXP": 294.055,
-    "ABNB": 183.16,
-    "SPOT": 615.195,
-    "GM": 81.8,
-    "IREN": 12.03,
-    "RYTM": 127.165
+    "AXP": 294.34,
+    "LLY": 1352.22,
+    "SPOT": 614.66,
+    "IREN": 12.21,
+    "RBLX": 71.37,
+    "GM": 82.135,
+    "JPM": 290.66,
+    "DIS": 130.865,
+    "SPY": 695.83,
+    "SLB": 42.33,
+    "HD": 335.015,
+    "DE": 614.19,
+    "PFE": 26.79,
+    "NET": 332.455,
+    "ABNB": 183.28,
+    "XLV": 176.54,
+    "RYTM": 127.18,
+    "ORCL": 108.315,
+    "AMAT": 294.82,
+    "LRCX": 175.12
   },
   "halted": false,
   "eod_done": false,
@@ -351,7 +351,20 @@
   "small": {},
   "small_signals": [],
   "small_scored": false,
-  "armed": {},
+  "armed": {
+    "ORCL": {
+      "id": "98b3fad9-b974-4ee8-8c7d-346d11891acc",
+      "side": "long",
+      "trigger": 108.91,
+      "limit": 109.06,
+      "stop": 108.3,
+      "risk": 0.61,
+      "qty": 750,
+      "time": "2026-12-15T11:10-05:00",
+      "or_high": 108.9,
+      "or_low": 102.59
+    }
+  },
   "plans": {},
   "no_arm": [],
   "inception": {
@@ -359,5 +372,5 @@
     "equity": 100000.0,
     "spy": 760.96
   },
-  "arm_seq": 3
+  "arm_seq": 4
 }
