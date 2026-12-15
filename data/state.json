@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 694.39,
-    "spy_vwap": 696.94,
-    "spy_day_pct": -0.98,
+    "spy": 695.16,
+    "spy_vwap": 696.9,
+    "spy_day_pct": -0.87,
     "bias": "down",
-    "time": "2026-12-15T11:49-05:00"
+    "time": "2026-12-15T11:53-05:00"
   },
   "ai": {
     "done": true,
@@ -304,7 +304,8 @@
     "briefing": ""
   },
   "traded": [
-    "SPOT"
+    "SPOT",
+    "ORCL"
   ],
   "signals": [
     {
@@ -320,30 +321,45 @@
       "action": "entered",
       "reason": "",
       "market": "down"
+    },
+    {
+      "time": "2026-12-15T11:48-05:00",
+      "symbol": "ORCL",
+      "side": "long",
+      "price": 108.91,
+      "stop": 108.3,
+      "target": null,
+      "qty": 750,
+      "or_high": 108.9,
+      "or_low": 102.59,
+      "action": "entered",
+      "reason": "resting entry",
+      "fill": 108.969053,
+      "market": "down"
     }
   ],
   "shortable": {},
   "last_prices": {
-    "DE": 613.165,
-    "AMAT": 294.535,
-    "PFE": 26.75,
-    "SPOT": 615.95,
-    "JPM": 290.18,
-    "IREN": 12.06,
-    "ABNB": 181.36,
-    "HD": 332.93,
-    "NET": 340.505,
-    "SLB": 42.07,
-    "AXP": 292.94,
-    "RBLX": 71.86,
-    "LRCX": 174.41,
-    "SPY": 694.39,
-    "ORCL": 108.56,
-    "DIS": 130.925,
-    "RYTM": 127.08,
-    "GM": 82.08,
-    "LLY": 1352.79,
-    "XLV": 176.31
+    "JPM": 290.36,
+    "ABNB": 181.505,
+    "SPY": 695.16,
+    "HD": 333.12,
+    "ORCL": 109.07,
+    "SLB": 42.125,
+    "XLV": 176.38,
+    "IREN": 12.09,
+    "DIS": 131.035,
+    "GM": 82.25,
+    "SPOT": 616.7,
+    "LLY": 1353.55,
+    "DE": 612.135,
+    "LRCX": 174.95,
+    "AXP": 292.965,
+    "RBLX": 71.77,
+    "PFE": 26.78,
+    "RYTM": 127.16,
+    "AMAT": 296.14,
+    "NET": 342.19
   },
   "halted": false,
   "eod_done": false,
@@ -351,21 +367,15 @@
   "small": {},
   "small_signals": [],
   "small_scored": false,
-  "armed": {
+  "armed": {},
+  "plans": {
     "ORCL": {
-      "id": "207cd5b5-3895-41c1-8a91-6472def0fb16",
       "side": "long",
-      "trigger": 108.91,
-      "limit": 109.06,
       "stop": 108.3,
-      "risk": 0.61,
-      "qty": 750,
-      "time": "2026-12-15T11:48-05:00",
-      "or_high": 108.9,
-      "or_low": 102.59
+      "needs_stop": false,
+      "tries": 1
     }
   },
-  "plans": {},
   "no_arm": [],
   "inception": {
     "date": "2026-11-12",
