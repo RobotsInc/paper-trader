@@ -62,7 +62,8 @@ EST_SLIPPAGE_BPS = 3         # paper fills are perfect; the scorecard also shows
 
 # ---- Risk ----
 RISK_PER_TRADE = 0.005       # risk 0.5% of equity per trade (entry -> stop)
-MAX_POSITION_PCT = 0.20      # no single position larger than 20% of equity
+MAX_POSITION_PCT = 1.00      # a single position can be up to 100% of equity (was 20% until 2026-12-14,
+                             # which capped most trades well below the 0.5% risk target)
 MAX_OPEN_POSITIONS = 5
 MAX_PER_SIDE = 3             # at most 3 longs and 3 shorts, so one direction can't fill every slot
 # Don't stack the same bet: skip a new trade if it moves almost in lockstep with a position already
@@ -78,7 +79,7 @@ GROUPS = {
     "biotech": {"XBI", "IBB", "MRNA"},
     "metals": {"GLD", "SLV", "GDX", "IAU"},
 }
-MAX_GROSS_EXPOSURE = 1.5     # longs + shorts combined capped at 150% of equity
+MAX_GROSS_EXPOSURE = 2.0     # all positions + parked entries combined capped at 200% of equity (was 150%)
 DAILY_LOSS_LIMIT = 0.025     # down 2.5% on the day -> close everything, stop for the day
 
 # ---- Small-cap experiment: $5-10 "stocks in play" are TRACKED, NOT TRADED ----
