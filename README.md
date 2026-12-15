@@ -52,7 +52,8 @@ list's signals (`data/spreads.csv`) to check the backtest's 0.03%-per-side cost 
 ## Risk limits
 0.5% of equity risked per trade - max **5** positions, **no more than 3 on one side** -
 max **100%** of equity per position (raised from 20% on 2026-12-14) - all positions capped at **200%** of equity -
-down 2.5% on the day -> close all, stop for the day.
+down 2.5% on the day -> no new trades, open trades keep their own stops (so the day can still recover) -
+down 5% -> emergency: close everything.
 
 **No doubling up:** a new trade is skipped if it's the same bet as a position already held on the
 same side - either in the same group (index ETFs, semis, crypto-linked, big banks, energy, biotech,

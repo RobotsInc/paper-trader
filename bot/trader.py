@@ -231,14 +231,24 @@ def tick(state, mode, now, equity, acct, first):
 
 
 def trade(state, now, equity):
-    if state["halted"]:
-        log_once("Halted for the day (daily loss limit)")
+    if state.get("hard_stopped"):
+        log_once("Emergency stop hit earlier today - flat and done for the day")
         return
-    if equity <= state["start_equity"] * (1 - C.DAILY_LOSS_LIMIT):
-        log("Daily loss limit hit - closing everything and stopping for today")
-        alpaca.close_all()  # also cancels resting entries
+    if equity <= state["start_equity"] * (1 - C.DAILY_HARD_STOP):
+        log(f"Down {C.DAILY_HARD_STOP:.0%} on the day - emergency stop: closing everything")
+        alpaca.close_all()  # also cancels parked entries and stop orders
         state["armed"] = {}
+        state["halted"] = state["hard_stopped"] = True
+        return
+    if not state["halted"] and equity <= state["start_equity"] * (1 - C.DAILY_LOSS_LIMIT):
+        log(f"Down {C.DAILY_LOSS_LIMIT:.1%} on the day - no new trades today; open trades keep their stops")
+        for s in list(state["armed"]):
+            disarm(state, s, "daily loss limit")
         state["halted"] = True
+    if state["halted"]:
+        log_once("No new trades today (daily loss limit) - managing open trades only")
+        if state["ranges"]:
+            manage_orders(state, now)  # still book fills and make sure every position has its stop
         return
 
     or_start = et_dt(state["date"], C.MARKET_OPEN)

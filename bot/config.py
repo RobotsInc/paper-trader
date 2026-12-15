@@ -80,7 +80,10 @@ GROUPS = {
     "metals": {"GLD", "SLV", "GDX", "IAU"},
 }
 MAX_GROSS_EXPOSURE = 2.0     # all positions + parked entries combined capped at 200% of equity (was 150%)
-DAILY_LOSS_LIMIT = 0.025     # down 2.5% on the day -> close everything, stop for the day
+DAILY_LOSS_LIMIT = 0.025     # down 2.5% on the day -> no NEW trades today; open trades keep running with
+                             # their own stops, so a day that turns around can still recover (since 2026-12-14;
+                             # before that it closed everything)
+DAILY_HARD_STOP = 0.05       # emergency only: down 5% on the day -> close everything (e.g. a stop gapped)
 
 # ---- Small-cap experiment: $5-10 "stocks in play" are TRACKED, NOT TRADED ----
 # Paper fills on cheap stocks are unrealistic, so instead the bot logs every signal these names give,
