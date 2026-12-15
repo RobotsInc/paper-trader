@@ -266,3 +266,5 @@ date,symbol,tier,price,spread_pct
 2026-12-14,RBLX,main,72.38,0.0826
 2026-12-14,PINS,main,19.985,0.05
 2026-12-14,USAR,small,5.415,0.1847
+2026-12-15,SPOT,main,609.575,0.2431
+2026-12-15,ORCL,main,108.91,0.0278
