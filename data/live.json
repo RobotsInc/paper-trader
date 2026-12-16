@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T13:28:40-05:00",
+ "updated": "2026-12-16T13:32:48-05:00",
  "date": "2026-12-16",
  "market_open": true,
  "account": {
@@ -18,14 +18,14 @@
  "total": {
   "pnl": -8936.699999999997,
   "pct": -8.936699999999998,
-  "spy_pct": -8.961049201009263
+  "spy_pct": -8.940023128679575
  },
  "regime": {
-  "spy": 692.77,
-  "spy_vwap": 691.03,
-  "spy_day_pct": 0.12,
+  "spy": 692.93,
+  "spy_vwap": 691.06,
+  "spy_day_pct": 0.14,
   "bias": "up",
-  "time": "2026-12-16T13:28-05:00"
+  "time": "2026-12-16T13:32-05:00"
  },
  "scan": {
   "scanned": 190,
@@ -56,7 +56,7 @@
    "score": 81.476,
    "tier": "main",
    "source": "scanner",
-   "price": 51.47,
+   "price": 51.19,
    "status": "ORDER ERROR",
    "ai": "",
    "catalyst": ""
@@ -74,7 +74,7 @@
    "score": 8.277,
    "tier": "main",
    "source": "scanner",
-   "price": 10.16,
+   "price": 10.2,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -92,7 +92,7 @@
    "score": 5.007,
    "tier": "main",
    "source": "core",
-   "price": 159.42,
+   "price": 159.72,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -110,8 +110,8 @@
    "score": 4.655,
    "tier": "main",
    "source": "core",
-   "price": 48.05,
-   "status": "BELOW RANGE",
+   "price": 48.095,
+   "status": "WATCH",
    "ai": "",
    "catalyst": ""
   },
@@ -146,7 +146,7 @@
    "score": 3.314,
    "tier": "main",
    "source": "core",
-   "price": 64.11,
+   "price": 64.15,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -182,7 +182,7 @@
    "score": 2.802,
    "tier": "main",
    "source": "core",
-   "price": 123.08,
+   "price": 123.14,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -200,7 +200,7 @@
    "score": 2.627,
    "tier": "main",
    "source": "core",
-   "price": 153.84,
+   "price": 154.19,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -218,7 +218,7 @@
    "score": 2.492,
    "tier": "main",
    "source": "core",
-   "price": 14.14,
+   "price": 14.145,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -236,7 +236,7 @@
    "score": 2.341,
    "tier": "main",
    "source": "scanner",
-   "price": 40.31,
+   "price": 40.375,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -254,7 +254,7 @@
    "score": 2.209,
    "tier": "main",
    "source": "core",
-   "price": 25.68,
+   "price": 25.67,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -272,8 +272,8 @@
    "score": 2.185,
    "tier": "main",
    "source": "core",
-   "price": 288.655,
-   "status": "WATCH",
+   "price": 288.825,
+   "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -290,7 +290,7 @@
    "score": 2.179,
    "tier": "main",
    "source": "core",
-   "price": 441.62,
+   "price": 442.685,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -308,7 +308,7 @@
    "score": 2.153,
    "tier": "main",
    "source": "core",
-   "price": 41.775,
+   "price": 41.895,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -326,7 +326,7 @@
    "score": 2.152,
    "tier": "main",
    "source": "core",
-   "price": 107.46,
+   "price": 107.65,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -344,7 +344,7 @@
    "score": 1.914,
    "tier": "main",
    "source": "core",
-   "price": 138.81,
+   "price": 138.85,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -362,7 +362,7 @@
    "score": 1.799,
    "tier": "main",
    "source": "core",
-   "price": 81.915,
+   "price": 81.94,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -380,7 +380,7 @@
    "score": 1.777,
    "tier": "main",
    "source": "core",
-   "price": 73.74,
+   "price": 73.745,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -398,7 +398,7 @@
    "score": 1.775,
    "tier": "main",
    "source": "scanner",
-   "price": 24.12,
+   "price": 24.11,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -663,6 +663,10 @@
   },
   {
    "t": "13:24",
+   "v": 91063.3
+  },
+  {
+   "t": "13:28",
    "v": 91063.3
   }
  ],
