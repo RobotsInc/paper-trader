@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T15:43:36-05:00",
+ "updated": "2026-12-16T15:47:45-05:00",
  "date": "2026-12-16",
  "market_open": true,
  "account": {
@@ -796,6 +796,10 @@
   {
    "t": "15:39",
    "v": 91063.3
+  },
+  {
+   "t": "15:43",
+   "v": 91063.3
   }
  ],
  "days": [
@@ -1138,6 +1142,23 @@
    "spy_pct": "-1.263",
    "longs": "2",
    "shorts": "0"
+  },
+  {
+   "date": "2026-12-16",
+   "start_equity": "91063.3",
+   "end_equity": "91063.3",
+   "pnl": "0.0",
+   "pnl_pct": "0.0",
+   "trades": "0",
+   "wins": "0",
+   "signals": "1",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "691.97",
+   "spy_close": "697.12",
+   "spy_pct": "0.744",
+   "longs": "0",
+   "shorts": "0"
   }
  ],
  "trades": [
@@ -1443,17 +1464,17 @@
   }
  ],
  "summary": {
-  "days": 18,
+  "days": 19,
   "start_equity": 98453.79,
-  "end_equity": 91066.86,
-  "return_pct": -7.503,
-  "spy_return_pct": -8.799,
+  "end_equity": 91063.3,
+  "return_pct": -7.507,
+  "spy_return_pct": -8.179,
   "trades": 151,
   "win_rate": 16.6,
   "avg_win": 380.7,
   "avg_loss": -142.18,
   "profit_factor": 0.53,
-  "max_drawdown_pct": -9.06,
+  "max_drawdown_pct": -9.07,
   "best_day": 916.84,
   "worst_day": -1995.29,
   "green_days": 5,
@@ -1470,7 +1491,7 @@
    }
   },
   "est_slippage": 1811.15,
-  "return_after_slippage_pct": -9.343,
+  "return_after_slippage_pct": -9.346,
   "ai_blocked": 9,
   "ai_blocked_pnl": 824.67
  }

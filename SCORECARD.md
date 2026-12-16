@@ -2,28 +2,28 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-16 - 18 trading day(s)
+Since 2026-11-16 - 19 trading day(s)
 
-**Beating buy-and-hold SPY by 1.30 points.** Only 18 trading day(s) so far - too early to judge (wait for 20+).
+**Beating buy-and-hold SPY by 0.67 points.** Only 19 trading day(s) so far - too early to judge (wait for 20+).
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -7.50% | -8.80% |
-| Equity | $91,066.86 | $89,790.63 |
+| Return | -7.51% | -8.18% |
+| Equity | $91,063.30 | $90,401.42 |
 
 ## Stats
 
 | Metric | Value |
 |---|---|
-| Total P&L | -$7,386.93 |
-| P&L after est. slippage (3 bps/side, what real money might see) | -$9,198.08 (-9.34%) |
+| Total P&L | -$7,390.49 |
+| P&L after est. slippage (3 bps/side, what real money might see) | -$9,201.64 (-9.35%) |
 | Trades | 151 |
 | Win rate | 17% |
 | Avg win / avg loss | $380.70 / -$142.18 |
 | Profit factor | 0.53 |
-| Max drawdown | -9.06% |
+| Max drawdown | -9.07% |
 | Best / worst day | $916.84 / -$1,995.29 |
-| Green days | 5 of 18 |
+| Green days | 5 of 19 |
 | Longs | 76 trades, -$7,488.27 |
 | Shorts | 75 trades, -$908.84 |
 
@@ -48,6 +48,7 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | P&L | Bot % | SPY % | Trades | AI blocked |
 |---|---|---|---|---|---|
+| 2026-12-16 | $0.00 | +0.00% | +0.74% | 0 | 0 |
 | 2026-12-15 | -$940.70 | -1.02% | -1.26% | 2 | 0 |
 | 2026-12-14 | -$108.17 | -0.12% | -1.05% | 6 | 0 |
 | 2026-12-11 | -$643.58 | -0.69% | +0.35% | 6 | 0 |
@@ -57,7 +58,6 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-12-07 | -$733.35 | -0.77% | -0.51% | 10 | 0 |
 | 2026-12-04 | -$1,004.11 | -1.04% | -0.85% | 8 | 0 |
 | 2026-12-03 | -$1,995.29 | -2.03% | +0.73% | 12 | 0 |
-| 2026-12-02 | -$941.89 | -0.95% | +0.29% | 7 | 0 |
 
 ## Recent trades
 

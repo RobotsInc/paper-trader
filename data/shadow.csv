@@ -108,3 +108,4 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-14,ORCL,long,skipped_max_positions,,102.04,101.48,stop,180,-100.8,-1.0
 2026-12-14,GM,short,skipped_max_positions,,83.46,83.72,stop,221,-57.46,-1.0
 2026-12-14,PINS,short,skipped_side_cap,already 3 shorts,19.985,19.64,time_exit,915,320.25,2.8
+2026-12-16,XENE,long,order_error,"422 {""base_price"":""54.76"",""code"":42210000,""message"":""stop_loss.stop_price must be \u003c= base_price - 0.01""}",55.23,55.02,stop,1648,-346.08,-1.0
