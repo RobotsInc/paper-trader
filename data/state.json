@@ -405,7 +405,7 @@
       "iex_spread_pct": 0.389
     }
   ],
-  "small_scored": false,
+  "small_scored": true,
   "armed": {},
   "plans": {},
   "no_arm": [],
