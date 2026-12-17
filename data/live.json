@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T15:41:43-05:00",
+ "updated": "2026-12-17T15:45:51-05:00",
  "date": "2026-12-17",
  "market_open": true,
  "account": {
@@ -800,6 +800,10 @@
   {
    "t": "15:37",
    "v": 90293.97
+  },
+  {
+   "t": "15:41",
+   "v": 90293.97
   }
  ],
  "days": [
@@ -1159,9 +1163,36 @@
    "spy_pct": "0.744",
    "longs": "0",
    "shorts": "0"
+  },
+  {
+   "date": "2026-12-17",
+   "start_equity": "91063.3",
+   "end_equity": "90293.97",
+   "pnl": "-769.33",
+   "pnl_pct": "-0.845",
+   "trades": "1",
+   "wins": "0",
+   "signals": "1",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "704.89",
+   "spy_close": "717.5",
+   "spy_pct": "1.789",
+   "longs": "1",
+   "shorts": "0"
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-17",
+   "symbol": "ARM",
+   "side": "long",
+   "qty": "382.0",
+   "entry": "189.9",
+   "exit": "187.89",
+   "pnl": "-769.33",
+   "pnl_pct": "-1.06"
+  },
   {
    "date": "2026-12-15",
    "symbol": "ORCL",
@@ -1451,38 +1482,28 @@
    "exit": "11.65",
    "pnl": "-154.24",
    "pnl_pct": "-0.83"
-  },
-  {
-   "date": "2026-12-09",
-   "symbol": "MU",
-   "side": "long",
-   "qty": "26.0",
-   "entry": "699.85",
-   "exit": "718.95",
-   "pnl": "496.63",
-   "pnl_pct": "2.73"
   }
  ],
  "summary": {
-  "days": 19,
+  "days": 20,
   "start_equity": 98453.79,
-  "end_equity": 91063.3,
-  "return_pct": -7.507,
-  "spy_return_pct": -8.179,
-  "trades": 151,
-  "win_rate": 16.6,
+  "end_equity": 90293.97000000002,
+  "return_pct": -8.288,
+  "spy_return_pct": -5.494,
+  "trades": 152,
+  "win_rate": 16.4,
   "avg_win": 380.7,
-  "avg_loss": -142.18,
-  "profit_factor": 0.53,
-  "max_drawdown_pct": -9.07,
+  "avg_loss": -147.12,
+  "profit_factor": 0.51,
+  "max_drawdown_pct": -9.84,
   "best_day": 916.84,
   "worst_day": -1995.29,
   "green_days": 5,
   "by_side": {
    "long": {
-    "trades": 76,
-    "pnl": -7488.27,
-    "win_rate": 11.8
+    "trades": 77,
+    "pnl": -8257.6,
+    "win_rate": 11.7
    },
    "short": {
     "trades": 75,
@@ -1490,8 +1511,8 @@
     "win_rate": 21.3
    }
   },
-  "est_slippage": 1811.15,
-  "return_after_slippage_pct": -9.346,
+  "est_slippage": 1854.45,
+  "return_after_slippage_pct": -10.172,
   "ai_blocked": 9,
   "ai_blocked_pnl": 824.67
  }
