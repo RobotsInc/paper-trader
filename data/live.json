@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-18T15:43:18-05:00",
+ "updated": "2026-12-18T15:47:31-05:00",
  "date": "2026-12-18",
  "market_open": true,
  "account": {
-  "equity": 91637.26,
-  "cash": -53.6,
-  "buying_power": 256520.01,
+  "equity": 91680.64,
+  "cash": 91680.64,
+  "buying_power": 366722.56,
   "start_equity": 90292.48,
-  "day_pnl": 1344.7799999999988,
-  "day_pnl_pct": 1.4893599112572709
+  "day_pnl": 1388.1600000000035,
+  "day_pnl_pct": 1.5374037793623563
  },
  "inception": {
   "date": "2026-11-12",
@@ -16,8 +16,8 @@
   "spy": 760.96
  },
  "total": {
-  "pnl": -8362.740000000005,
-  "pct": -8.362740000000002,
+  "pnl": -8319.36,
+  "pct": -8.319359999999998,
   "spy_pct": -4.5705424726661175
  },
  "regime": {
@@ -41,21 +41,7 @@
   "error": null,
   "flags": []
  },
- "positions": [
-  {
-   "symbol": "CCL",
-   "side": "long",
-   "qty": 2892.0,
-   "entry": 31.24,
-   "price": 31.705,
-   "upl": 1344.78,
-   "upl_pct": 1.488,
-   "value": 91690.86,
-   "stop": 31.12,
-   "target": null,
-   "opened": "10:12"
-  }
- ],
+ "positions": [],
  "universe": [
   {
    "symbol": "GM",
@@ -125,7 +111,7 @@
    "tier": "main",
    "source": "scanner",
    "price": 31.355,
-   "status": "LONG",
+   "status": "ENTERED",
    "ai": "",
    "catalyst": ""
   },
@@ -803,6 +789,10 @@
   {
    "t": "15:39",
    "v": 91767.4
+  },
+  {
+   "t": "15:43",
+   "v": 91637.26
   }
  ],
  "days": [
@@ -1179,9 +1169,36 @@
    "spy_pct": "1.789",
    "longs": "1",
    "shorts": "0"
+  },
+  {
+   "date": "2026-12-18",
+   "start_equity": "90292.48",
+   "end_equity": "91680.64",
+   "pnl": "1388.16",
+   "pnl_pct": "1.537",
+   "trades": "1",
+   "wins": "1",
+   "signals": "1",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "716.89",
+   "spy_close": "726.825",
+   "spy_pct": "1.386",
+   "longs": "1",
+   "shorts": "0"
   }
  ],
  "trades": [
+  {
+   "date": "2026-12-18",
+   "symbol": "CCL",
+   "side": "long",
+   "qty": "2892.0",
+   "entry": "31.24",
+   "exit": "31.72",
+   "pnl": "1388.16",
+   "pnl_pct": "1.54"
+  },
   {
    "date": "2026-12-17",
    "symbol": "ARM",
@@ -1471,38 +1488,28 @@
    "exit": "20.63",
    "pnl": "-301.67",
    "pnl_pct": "-1.62"
-  },
-  {
-   "date": "2026-12-09",
-   "symbol": "RIVN",
-   "side": "short",
-   "qty": "1616.0",
-   "entry": "11.55",
-   "exit": "11.65",
-   "pnl": "-154.24",
-   "pnl_pct": "-0.83"
   }
  ],
  "summary": {
-  "days": 20,
+  "days": 21,
   "start_equity": 98453.79,
-  "end_equity": 90293.97000000002,
-  "return_pct": -8.288,
-  "spy_return_pct": -5.494,
-  "trades": 152,
-  "win_rate": 16.4,
-  "avg_win": 380.7,
+  "end_equity": 91680.64000000001,
+  "return_pct": -6.88,
+  "spy_return_pct": -4.266,
+  "trades": 153,
+  "win_rate": 17.0,
+  "avg_win": 419.45,
   "avg_loss": -147.12,
-  "profit_factor": 0.51,
+  "profit_factor": 0.58,
   "max_drawdown_pct": -9.84,
-  "best_day": 916.84,
+  "best_day": 1388.16,
   "worst_day": -1995.29,
-  "green_days": 5,
+  "green_days": 6,
   "by_side": {
    "long": {
-    "trades": 77,
-    "pnl": -8257.6,
-    "win_rate": 11.7
+    "trades": 78,
+    "pnl": -6869.44,
+    "win_rate": 12.8
    },
    "short": {
     "trades": 75,
@@ -1510,8 +1517,8 @@
     "win_rate": 21.3
    }
   },
-  "est_slippage": 1854.45,
-  "return_after_slippage_pct": -10.172,
+  "est_slippage": 1909.07,
+  "return_after_slippage_pct": -8.819,
   "ai_blocked": 9,
   "ai_blocked_pnl": 824.67
  }
