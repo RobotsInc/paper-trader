@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 718.8,
-    "spy_vwap": 717.66,
-    "spy_day_pct": 0.27,
+    "spy": 719.39,
+    "spy_vwap": 717.74,
+    "spy_day_pct": 0.35,
     "bias": "up",
-    "time": "2026-12-18T10:12-05:00"
+    "time": "2026-12-18T10:15-05:00"
   },
   "ai": {
     "done": true,
@@ -307,26 +307,26 @@
   "signals": [],
   "shortable": {},
   "last_prices": {
-    "GLD": 333.13,
     "WMT": 121.58,
-    "SPY": 718.8,
-    "WFC": 78.38,
-    "AFRM": 70.11,
-    "MU": 770.86,
-    "SOFI": 12.775,
-    "PYPL": 54.815,
-    "NKE": 32.35,
-    "CCL": 31.115,
-    "JNJ": 252.98,
-    "BMNR": 12.34,
-    "AAPL": 331.495,
-    "SBUX": 104.45,
-    "AMAT": 311.84,
-    "MRK": 136.495,
-    "LLY": 1298.62,
-    "SNDK": 87.085,
-    "XBI": 159.46,
-    "GM": 84.94
+    "SOFI": 12.83,
+    "GLD": 332.45,
+    "AFRM": 69.67,
+    "WFC": 78.37,
+    "GM": 84.92,
+    "CCL": 31.105,
+    "MU": 774.25,
+    "SPY": 719.39,
+    "BMNR": 12.315,
+    "LLY": 1298.49,
+    "JNJ": 252.83,
+    "AMAT": 313.64,
+    "SBUX": 104.39,
+    "AAPL": 331.95,
+    "SNDK": 87.36,
+    "XBI": 158.81,
+    "MRK": 136.33,
+    "PYPL": 54.695,
+    "NKE": 32.285
   },
   "halted": false,
   "eod_done": false,
@@ -334,12 +334,26 @@
   "small": {},
   "small_signals": [],
   "small_scored": false,
-  "armed": {},
+  "armed": {
+    "CCL": {
+      "id": "baeea1a9-0869-4fd0-be97-7bbcd5ee9788",
+      "side": "long",
+      "trigger": 31.22,
+      "limit": 31.24,
+      "stop": 31.12,
+      "risk": 0.1,
+      "qty": 2892,
+      "time": "2026-12-18T10:12-05:00",
+      "or_high": 31.21,
+      "or_low": 30.015
+    }
+  },
   "plans": {},
   "no_arm": [],
   "inception": {
     "date": "2026-11-12",
     "equity": 100000.0,
     "spy": 760.96
-  }
+  },
+  "arm_seq": 1
 }
