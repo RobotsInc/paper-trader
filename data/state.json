@@ -291,11 +291,11 @@
     "small_tracked": 0
   },
   "regime": {
-    "spy": 719.26,
-    "spy_vwap": 717.8,
-    "spy_day_pct": 0.33,
+    "spy": 720.46,
+    "spy_vwap": 717.98,
+    "spy_day_pct": 0.5,
     "bias": "up",
-    "time": "2026-12-18T10:19-05:00"
+    "time": "2026-12-18T10:23-05:00"
   },
   "ai": {
     "done": true,
@@ -303,30 +303,48 @@
     "decisions": {},
     "briefing": ""
   },
-  "traded": [],
-  "signals": [],
+  "traded": [
+    "CCL"
+  ],
+  "signals": [
+    {
+      "time": "2026-12-18T10:12-05:00",
+      "symbol": "CCL",
+      "side": "long",
+      "price": 31.22,
+      "stop": 31.12,
+      "target": null,
+      "qty": 2892,
+      "or_high": 31.21,
+      "or_low": 30.015,
+      "action": "entered",
+      "reason": "resting entry",
+      "fill": 31.24,
+      "market": "up"
+    }
+  ],
   "shortable": {},
   "last_prices": {
-    "AMAT": 311.33,
-    "SNDK": 87.02,
-    "NKE": 32.375,
-    "MU": 769.59,
-    "LLY": 1297.0,
-    "MRK": 136.295,
-    "WFC": 78.28,
-    "AFRM": 69.545,
-    "SOFI": 12.82,
-    "AAPL": 332.8,
-    "WMT": 121.52,
-    "PYPL": 54.63,
-    "SPY": 719.26,
-    "CCL": 31.15,
-    "BMNR": 12.3,
-    "XBI": 158.89,
-    "GM": 84.72,
-    "SBUX": 104.35,
-    "GLD": 332.91,
-    "JNJ": 252.69
+    "SPY": 720.46,
+    "BMNR": 12.445,
+    "JNJ": 252.775,
+    "AAPL": 333.59,
+    "SNDK": 87.17,
+    "AMAT": 312.76,
+    "MRK": 136.5,
+    "SBUX": 104.36,
+    "NKE": 32.445,
+    "MU": 773.225,
+    "PYPL": 54.805,
+    "XBI": 159.55,
+    "GLD": 333.155,
+    "GM": 84.73,
+    "SOFI": 12.895,
+    "LLY": 1294.84,
+    "CCL": 31.345,
+    "AFRM": 69.88,
+    "WFC": 78.205,
+    "WMT": 121.42
   },
   "halted": false,
   "eod_done": false,
@@ -334,21 +352,15 @@
   "small": {},
   "small_signals": [],
   "small_scored": false,
-  "armed": {
+  "armed": {},
+  "plans": {
     "CCL": {
-      "id": "baeea1a9-0869-4fd0-be97-7bbcd5ee9788",
       "side": "long",
-      "trigger": 31.22,
-      "limit": 31.24,
       "stop": 31.12,
-      "risk": 0.1,
-      "qty": 2892,
-      "time": "2026-12-18T10:12-05:00",
-      "or_high": 31.21,
-      "or_low": 30.015
+      "needs_stop": false,
+      "tries": 1
     }
   },
-  "plans": {},
   "no_arm": [],
   "inception": {
     "date": "2026-11-12",
