@@ -11,7 +11,17 @@ Since 2026-11-16 - 21 trading day(s)
 | Return | -6.88% | -4.27% |
 | Equity | $91,680.64 | $94,253.52 |
 
-## Stats
+## Current rules (longs only + wide opening range, trading since 12/15)
+
+4 trading day(s), **4 of ~100 trades** needed before the keep/retire call (README decision rule). Don't re-tune before then.
+
+| Metric | Value |
+|---|---|
+| P&L | -$326.92 (-0.36%) vs S&P +3.64% over the same days |
+| Trades / won | 4 / 1 (25%) |
+| Avg trade after costs (5 bps/side, the rule's test) | -$164.45 |
+
+## Stats (all days)
 
 | Metric | Value |
 |---|---|

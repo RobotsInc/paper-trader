@@ -2,5 +2,7 @@
   "start_date": "2026-11-16",
   "start_equity": 98453.79,
   "slippage_bps": 3,
+  "rules_since": "2026-12-15",
+  "rules_label": "longs only + wide opening range",
   "note": ""
 }

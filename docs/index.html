@@ -117,6 +117,20 @@ footer{font-size:12px;color:var(--mu2);margin-top:28px;line-height:1.5}
 <h2>Watchlist <span class="aside" id="scanInfo"></span></h2>
 <div class="card"><div class="list" id="watch"></div></div>
 
+<!-- CURRENT RULES ONLY -->
+<div id="rulesWrap" style="display:none">
+<h2><span id="rulesTitle">Current rules</span> <span class="aside" id="rulesSince"></span></h2>
+<div class="card">
+  <div class="grid cols4">
+    <div><div class="lbl">Paper P&amp;L</div><div class="stat" id="rGross">–</div><div class="sub" id="rGrossPct"></div></div>
+    <div><div class="lbl">vs S&amp;P 500</div><div class="stat" id="rVs">–</div><div class="sub" id="rSpy"></div></div>
+    <div><div class="lbl">Trades</div><div class="stat" id="rN">–</div><div class="sub" id="rWon"></div></div>
+    <div><div class="lbl">Per trade</div><div class="stat" id="rExp">–</div><div class="sub">after 5 bps/side</div></div>
+  </div>
+  <div class="note" id="rNote"></div>
+</div>
+</div>
+
 <!-- ALL v1 DAYS -->
 <h2>How v1 is doing <span class="aside" id="sinceDate"></span></h2>
 <div class="card">
@@ -312,6 +326,25 @@ const ACTION = {entered:["ac","Entered"],skipped_max_positions:["","Skipped: ful
   const fmtD = d=>new Date(d+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
   $("gapNote").textContent = gaps.length? "Left out (v1 was switched off): "+gaps.map(g=>{const a=new Date(g[0]+"T12:00Z"),b=new Date(g[1]+"T12:00Z");a.setUTCDate(a.getUTCDate()+1);b.setUTCDate(b.getUTCDate()-1);
       return fmtD(a.toISOString().slice(0,10))+"–"+fmtD(b.toISOString().slice(0,10))+" (account change "+smoney(g[2],2)+")";}).join("; ")+". Dashed line = $"+startEq.toLocaleString("en-US")+" start." : "Dashed line = $"+startEq.toLocaleString("en-US")+" start.";
+
+  // CURRENT RULES: only days/trades since baseline.json "rules_since", chained the same way as above.
+  if(cfg.rules_since){
+    const rs=cfg.rules_since, RT=T.filter(t=>t.date>=rs), RR=rows.filter(r=>r.date>=rs);
+    $("rulesWrap").style.display="block";
+    $("rulesTitle").textContent = cfg.rules_label? "Current rules: "+cfg.rules_label : "Current rules";
+    $("rulesSince").textContent = RR.length+" day"+(RR.length===1?"":"s")+" since "+fmtD(rs);
+    if(RR.length){
+      const base0=RR[0].start+adj[RR[0].date], last=curve[curve.length-1], g=last-base0;
+      let sv=1; RR.forEach((r,k)=>{const prev=k?RR[k-1]:null; const p0=!k? r.spyO : (offGap(prev.date,r.date)||!prev.spyC)? r.spyO : prev.spyC; if(p0&&r.spyC) sv*=r.spyC/p0;});
+      const bot=g/base0*100, spy=(sv-1)*100;
+      setv("rGross", smoney(g), g); $("rGrossPct").textContent = pct(bot);
+      setv("rVs", pct(bot-spy,2)+" pts", bot-spy); $("rSpy").textContent="S&P "+pct(spy);
+      const won=RT.filter(t=>+t.pnl>0).length; setv("rN", RT.length+" / ~100"); $("rWon").textContent = RT.length? won+" won ("+(won/RT.length*100).toFixed(0)+"%)":"";
+      const per = RT.length? (RT.reduce((s,t)=>s+ +t.pnl,0)-RT.reduce((s,t)=>s+tradeCost(t,5),0))/RT.length : null;
+      if(per!=null) setv("rExp", smoney(per,2), per); else $("rExp").textContent="–";
+    }
+    $("rNote").textContent = "Keep/retire call after ~100 trades on these rules: keep if the average trade is above zero after 5 bps/side costs. No re-tuning before then.";
+  }
 
   // SCORECARD
   const w=T.filter(t=>+t.pnl>0), l=T.filter(t=>+t.pnl<=0);

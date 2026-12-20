@@ -1,4 +1,16 @@
 {
+ "current_rules": {
+  "since": "2026-12-15",
+  "label": "longs only + wide opening range",
+  "days": 4,
+  "trades": 4,
+  "wins": 1,
+  "pnl": -326.92,
+  "return_pct": -0.355,
+  "spy_return_pct": 3.644,
+  "per_trade_after_5bps": -164.45,
+  "goal_trades": 100
+ },
  "days": 21,
  "start_equity": 98453.79,
  "end_equity": 91680.64000000001,

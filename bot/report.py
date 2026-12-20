@@ -53,6 +53,44 @@ def _smallcap_section():
     return out
 
 
+def _current_rules(days, trades, base):
+    """How the bot is doing on its current rules only (baseline.json 'rules_since'), judged by the
+    README decision rule: ~100 trades, keep it if the average trade is above zero after 5 bps/side."""
+    since = base.get("rules_since")
+    days = [d for d in days if since and d["date"] >= since]
+    trades = [t for t in trades if since and t["date"] >= since]
+    if not since:
+        return [], None
+    label = base.get("rules_label", "current rules")
+    when = f"{since[5:7].lstrip('0')}/{since[8:].lstrip('0')}"
+    head = ["", f"## Current rules ({label}, trading since {when})", ""]
+    if not days:
+        return head + ["No trading days on these rules yet."], {"since": since, "label": label, "days": 0, "trades": 0}
+    start_eq = float(days[0]["start_equity"])
+    end_eq = _curve(days, start_eq)[-1]
+    ret = (end_eq / start_eq - 1) * 100
+    spy_ret = (_spy_curve(days, start_eq, days[0]["spy_open"])[-1] / start_eq - 1) * 100 if days[0]["spy_open"] else None
+    pnls = [float(t["pnl"]) for t in trades]
+    wins = sum(1 for p in pnls if p > 0)
+    goal, rule_bps = 100, 5 / 1e4
+    cost = sum(abs(float(t["qty"])) * (float(t["entry"]) + float(t["exit"])) * rule_bps for t in trades)
+    per_trade = (sum(pnls) - cost) / len(pnls) if pnls else None
+    s = {"since": since, "label": label, "days": len(days), "trades": len(pnls), "wins": wins,
+         "pnl": round(end_eq - start_eq, 2), "return_pct": round(ret, 3),
+         "spy_return_pct": round(spy_ret, 3) if spy_ret is not None else None,
+         "per_trade_after_5bps": round(per_trade, 2) if per_trade is not None else None, "goal_trades": goal}
+    vs = f" vs S&P {spy_ret:+.2f}% over the same days" if spy_ret is not None else ""
+    out = head + [
+        f"{len(days)} trading day(s), **{len(pnls)} of ~{goal} trades** needed before the keep/retire call "
+        "(README decision rule). Don't re-tune before then.", "",
+        "| Metric | Value |", "|---|---|",
+        f"| P&L | {_money(end_eq - start_eq)} ({ret:+.2f}%){vs} |",
+        f"| Trades / won | {len(pnls)} / {wins}" + (f" ({wins / len(pnls) * 100:.0f}%)" if pnls else "") + " |",
+        f"| Avg trade after costs (5 bps/side, the rule's test) | {_money(per_trade) if per_trade is not None else 'n/a'} |",
+    ]
+    return out, s
+
+
 def build():
     days, trades, shadow = _read("daily.csv"), _read("trades.csv"), _read("shadow.csv")
     state = json.loads((DATA / "state.json").read_text()) if (DATA / "state.json").exists() else {}
@@ -105,7 +143,9 @@ def build():
     bps = getattr(C, "EST_SLIPPAGE_BPS", 3) / 1e4
     est_cost = sum(abs(float(t["qty"])) * (float(t["entry"]) + float(t["exit"])) * bps for t in trades)
     after_cost_ret = ((end_eq - est_cost) / start_eq - 1) * 100
+    rules_out, rules_summary = _current_rules(days, trades, base)
     (DATA / "summary.json").write_text(json.dumps({
+        "current_rules": rules_summary,
         "days": len(days), "start_equity": start_eq, "end_equity": end_eq,
         "return_pct": round(bot_ret, 3), "spy_return_pct": round(spy_ret, 3) if spy_ret is not None else None,
         "trades": len(pnls), "win_rate": round(len(wins) / len(pnls) * 100, 1) if pnls else None,
@@ -131,7 +171,8 @@ def build():
         "| | Bot | Buy & hold SPY (same stretches) |", "|---|---|---|",
         f"| Return | {bot_ret:+.2f}% | {spy_ret:+.2f}% |" if spy_ret is not None else f"| Return | {bot_ret:+.2f}% | n/a |",
         f"| Equity | {_money(end_eq)} | {_money(start_eq * (1 + spy_ret / 100)) if spy_ret is not None else 'n/a'} |",
-        "", "## Stats", "",
+        *rules_out,
+        "", "## Stats (all days)", "",
         "| Metric | Value |", "|---|---|",
         f"| Total P&L | {_money(end_eq - start_eq)} |",
         f"| P&L after est. slippage ({bps * 1e4:.0f} bps/side, what real money might see) | "
