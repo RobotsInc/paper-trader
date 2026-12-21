@@ -366,7 +366,7 @@
   "session_seen": true,
   "small": {},
   "small_signals": [],
-  "small_scored": false,
+  "small_scored": true,
   "armed": {},
   "plans": {},
   "no_arm": [],

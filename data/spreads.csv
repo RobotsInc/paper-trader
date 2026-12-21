@@ -273,3 +273,5 @@ date,symbol,tier,price,spread_pct
 2026-12-17,CIFR,small,7.55,0.1331
 2026-12-17,USAR,small,5.14,0.1947
 2026-12-18,CCL,main,31.22,0.0321
+2026-12-21,RIVN,main,13.16,0.0762
+2026-12-21,ASTS,main,35.0,0.0854
