@@ -109,3 +109,5 @@ date,symbol,side,action,reason,entry,exit,exit_type,qty,pnl,r_multiple
 2026-12-14,GM,short,skipped_max_positions,,83.46,83.72,stop,221,-57.46,-1.0
 2026-12-14,PINS,short,skipped_side_cap,already 3 shorts,19.985,19.64,time_exit,915,320.25,2.8
 2026-12-16,XENE,long,order_error,"422 {""base_price"":""54.76"",""code"":42210000,""message"":""stop_loss.stop_price must be \u003c= base_price - 0.01""}",55.23,55.02,stop,1648,-346.08,-1.0
+2026-12-21,RIVN,long,order_error,"403 {""buying_power"":""75612.48"",""code"":40310000,""cost_basis"":""86237.18"",""message"":""insufficient buying power""}",13.16,13.09,stop,6548,-458.36,-1.0
+2026-12-21,ASTS,long,missed_limit,gapped past the stop-limit,35.0,34.75,stop,1833,-458.25,-1.0

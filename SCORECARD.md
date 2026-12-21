@@ -2,22 +2,22 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-16 - 21 trading day(s)
+Since 2026-11-16 - 22 trading day(s)
 
-**Trailing buy-and-hold SPY by 2.61 points.**
+**Trailing buy-and-hold SPY by 3.19 points.**
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -6.88% | -4.27% |
-| Equity | $91,680.64 | $94,253.52 |
+| Return | -6.88% | -3.69% |
+| Equity | $91,678.73 | $94,816.97 |
 
 ## Current rules (longs only + wide opening range, trading since 12/15)
 
-4 trading day(s), **4 of ~100 trades** needed before the keep/retire call (README decision rule). Don't re-tune before then.
+5 trading day(s), **4 of ~100 trades** needed before the keep/retire call (README decision rule). Don't re-tune before then.
 
 | Metric | Value |
 |---|---|
-| P&L | -$326.92 (-0.36%) vs S&P +3.64% over the same days |
+| P&L | -$328.83 (-0.36%) vs S&P +4.26% over the same days |
 | Trades / won | 4 / 1 (25%) |
 | Avg trade after costs (5 bps/side, the rule's test) | -$164.45 |
 
@@ -25,15 +25,15 @@ Since 2026-11-16 - 21 trading day(s)
 
 | Metric | Value |
 |---|---|
-| Total P&L | -$6,773.15 |
-| P&L after est. slippage (3 bps/side, what real money might see) | -$8,682.22 (-8.82%) |
+| Total P&L | -$6,775.06 |
+| P&L after est. slippage (3 bps/side, what real money might see) | -$8,684.13 (-8.82%) |
 | Trades | 153 |
 | Win rate | 17% |
 | Avg win / avg loss | $419.45 / -$147.12 |
 | Profit factor | 0.58 |
 | Max drawdown | -9.84% |
 | Best / worst day | $1,388.16 / -$1,995.29 |
-| Green days | 6 of 21 |
+| Green days | 6 of 22 |
 | Longs | 78 trades, -$6,869.44 |
 | Shorts | 75 trades, -$908.84 |
 
@@ -58,6 +58,7 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | P&L | Bot % | SPY % | Trades | AI blocked |
 |---|---|---|---|---|---|
+| 2026-12-21 | $0.00 | +0.00% | -0.04% | 0 | 0 |
 | 2026-12-18 | $1,388.16 | +1.54% | +1.39% | 1 | 0 |
 | 2026-12-17 | -$769.33 | -0.84% | +1.79% | 1 | 0 |
 | 2026-12-16 | $0.00 | +0.00% | +0.74% | 0 | 0 |
@@ -67,7 +68,6 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-12-10 | -$320.90 | -0.34% | -1.74% | 9 | 0 |
 | 2026-12-09 | -$531.55 | -0.57% | -0.17% | 8 | 0 |
 | 2026-12-08 | -$995.96 | -1.05% | +0.29% | 7 | 0 |
-| 2026-12-07 | -$733.35 | -0.77% | -0.51% | 10 | 0 |
 
 ## Recent trades
 
