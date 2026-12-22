@@ -48,7 +48,7 @@ Real spread, small caps: median **0.187%**.
 
 | | Signals | Avg R before costs | Avg R after the spread | Won (after spread) |
 |---|---|---|---|---|
-| $5-$10 stocks | 9 | +0.940 | +0.704 | 2/9 |
+| $5-$10 stocks | 10 | +0.746 | +0.518 | 2/10 |
 
 R = profit as a multiple of the risk to the stop. Positive after the spread over 50+ signals would justify trading this tier; until then it's just watched.
 
