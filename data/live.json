@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T09:27:58-05:00",
+ "updated": "2026-12-23T09:34:08-05:00",
  "date": "2026-12-23",
- "market_open": false,
+ "market_open": true,
  "account": {
   "equity": 91678.73,
   "cash": 91678.73,
@@ -32,7 +32,12 @@
  "positions": [],
  "universe": [],
  "signals": [],
- "equity_today": [],
+ "equity_today": [
+  {
+   "t": "09:30",
+   "v": 91678.73
+  }
+ ],
  "days": [
   {
    "date": "2026-11-12",
