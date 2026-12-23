@@ -179,11 +179,11 @@
     "small_tracked": 2
   },
   "regime": {
-    "spy": 731.0,
-    "spy_vwap": 729.46,
-    "spy_day_pct": 0.35,
+    "spy": 730.35,
+    "spy_vwap": 729.57,
+    "spy_day_pct": 0.26,
     "bias": "up",
-    "time": "2026-12-23T09:50-05:00"
+    "time": "2026-12-23T09:54-05:00"
   },
   "ai": {
     "done": true,
@@ -191,25 +191,42 @@
     "decisions": {},
     "briefing": ""
   },
-  "traded": [],
-  "signals": [],
+  "traded": [
+    "MP"
+  ],
+  "signals": [
+    {
+      "time": "2026-12-23T09:52-05:00",
+      "symbol": "MP",
+      "side": "long",
+      "price": 44.4,
+      "stop": 44.1,
+      "target": null,
+      "qty": 1527,
+      "or_high": 44.38,
+      "or_low": 42.5,
+      "action": "entered",
+      "reason": "",
+      "market": "up"
+    }
+  ],
   "shortable": {},
   "last_prices": {
-    "OXY": 51.98,
-    "USAR": 6.64,
-    "IBIT": 26.37,
-    "XOM": 158.48,
-    "NUAI": 5.87,
-    "USO": 137.0,
-    "XLF": 55.455,
-    "COP": 135.25,
-    "MP": 43.53,
-    "DIS": 134.11,
-    "CVX": 208.33,
-    "SPY": 731.0,
-    "SLV": 37.07,
-    "UNH": 347.93,
-    "MSTR": 59.99
+    "USAR": 6.625,
+    "NUAI": 5.84,
+    "COP": 135.15,
+    "DIS": 134.215,
+    "SLV": 36.97,
+    "XLF": 55.43,
+    "IBIT": 26.275,
+    "SPY": 730.35,
+    "MSTR": 59.46,
+    "MP": 43.99,
+    "XOM": 158.32,
+    "OXY": 51.905,
+    "USO": 137.165,
+    "UNH": 348.67,
+    "CVX": 208.11
   },
   "halted": false,
   "eod_done": false,
