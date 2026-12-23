@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T12:59:45-05:00",
+ "updated": "2026-12-23T13:03:54-05:00",
  "date": "2026-12-23",
  "market_open": true,
  "account": {
@@ -18,14 +18,14 @@
  "total": {
   "pnl": -9129.39,
   "pct": -9.129390000000004,
-  "spy_pct": -3.892451640033645
+  "spy_pct": -3.860912531539107
  },
  "regime": {
-  "spy": 731.34,
-  "spy_vwap": 729.83,
-  "spy_day_pct": 0.39,
+  "spy": 731.58,
+  "spy_vwap": 729.84,
+  "spy_day_pct": 0.43,
   "bias": "up",
-  "time": "2026-12-23T12:59-05:00"
+  "time": "2026-12-23T13:03-05:00"
  },
  "scan": {
   "scanned": 188,
@@ -56,8 +56,8 @@
    "score": 10.764,
    "tier": "main",
    "source": "core",
-   "price": 137.38,
-   "status": "WATCH",
+   "price": 137.66,
+   "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -74,7 +74,7 @@
    "score": 4.451,
    "tier": "main",
    "source": "scanner",
-   "price": 45.095,
+   "price": 45.18,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -92,7 +92,7 @@
    "score": 2.883,
    "tier": "main",
    "source": "core",
-   "price": 208.87,
+   "price": 208.71,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -110,7 +110,7 @@
    "score": 2.592,
    "tier": "main",
    "source": "core",
-   "price": 159.41,
+   "price": 159.26,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -128,7 +128,7 @@
    "score": 1.881,
    "tier": "main",
    "source": "core",
-   "price": 60.48,
+   "price": 60.415,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -146,7 +146,7 @@
    "score": 1.518,
    "tier": "main",
    "source": "core",
-   "price": 346.245,
+   "price": 346.275,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -164,7 +164,7 @@
    "score": 1.504,
    "tier": "main",
    "source": "core",
-   "price": 135.02,
+   "price": 135.07,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -182,7 +182,7 @@
    "score": 1.443,
    "tier": "main",
    "source": "core",
-   "price": 52.165,
+   "price": 52.07,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -200,7 +200,7 @@
    "score": 1.432,
    "tier": "main",
    "source": "core",
-   "price": 135.82,
+   "price": 135.7,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -218,7 +218,7 @@
    "score": 1.256,
    "tier": "main",
    "source": "scanner",
-   "price": 26.515,
+   "price": 26.5,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -236,7 +236,7 @@
    "score": 1.251,
    "tier": "main",
    "source": "core",
-   "price": 37.635,
+   "price": 37.615,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -254,7 +254,7 @@
    "score": 1.018,
    "tier": "main",
    "source": "core",
-   "price": 55.43,
+   "price": 55.405,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -479,6 +479,10 @@
   },
   {
    "t": "12:55",
+   "v": 90870.61
+  },
+  {
+   "t": "12:59",
    "v": 90870.61
   }
  ],
