@@ -229,7 +229,7 @@
     "USO": 136.83
   },
   "halted": false,
-  "eod_done": false,
+  "eod_done": true,
   "session_seen": true,
   "small": {
     "NUAI": {
