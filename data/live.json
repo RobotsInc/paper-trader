@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:10:49-05:00",
+ "updated": "2026-12-24T12:14:55-05:00",
  "date": "2026-12-24",
  "market_open": true,
  "account": {
@@ -18,14 +18,14 @@
  "total": {
   "pnl": -9130.789999999994,
   "pct": -9.130789999999989,
-  "spy_pct": -2.7248475609756073
+  "spy_pct": -2.793839360807404
  },
  "regime": {
-  "spy": 740.225,
-  "spy_vwap": 739.18,
-  "spy_day_pct": 0.48,
+  "spy": 739.7,
+  "spy_vwap": 739.2,
+  "spy_day_pct": 0.41,
   "bias": "up",
-  "time": "2026-12-24T12:10-05:00"
+  "time": "2026-12-24T12:14-05:00"
  },
  "scan": {
   "scanned": 180,
@@ -74,7 +74,7 @@
    "score": 3.303,
    "tier": "main",
    "source": "core",
-   "price": 95.54,
+   "price": 95.525,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -92,7 +92,7 @@
    "score": 2.379,
    "tier": "main",
    "source": "core",
-   "price": 76.66,
+   "price": 76.49,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -110,7 +110,7 @@
    "score": 1.794,
    "tier": "main",
    "source": "scanner",
-   "price": 28.195,
+   "price": 28.165,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -128,7 +128,7 @@
    "score": 1.722,
    "tier": "main",
    "source": "core",
-   "price": 65.95,
+   "price": 65.62,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -146,7 +146,7 @@
    "score": 1.638,
    "tier": "main",
    "source": "core",
-   "price": 740.225,
+   "price": 739.7,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -164,7 +164,7 @@
    "score": 1.449,
    "tier": "main",
    "source": "core",
-   "price": 102.36,
+   "price": 101.96,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -182,7 +182,7 @@
    "score": 1.344,
    "tier": "main",
    "source": "core",
-   "price": 38.42,
+   "price": 38.4,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -200,7 +200,7 @@
    "score": 1.292,
    "tier": "main",
    "source": "scanner",
-   "price": 158.775,
+   "price": 158.72,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -218,7 +218,7 @@
    "score": 1.142,
    "tier": "main",
    "source": "core",
-   "price": 47.455,
+   "price": 47.415,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -236,7 +236,7 @@
    "score": 1.047,
    "tier": "main",
    "source": "core",
-   "price": 74.235,
+   "price": 74.21,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -254,7 +254,7 @@
    "score": 1.032,
    "tier": "main",
    "source": "core",
-   "price": 682.415,
+   "price": 681.76,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -416,6 +416,10 @@
   },
   {
    "t": "12:06",
+   "v": 90869.21
+  },
+  {
+   "t": "12:10",
    "v": 90869.21
   }
  ],
