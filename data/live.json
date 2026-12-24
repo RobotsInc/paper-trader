@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T12:56:08-05:00",
+ "updated": "2026-12-24T13:00:14-05:00",
  "date": "2026-12-24",
- "market_open": true,
+ "market_open": false,
  "account": {
   "equity": 90869.21,
   "cash": 90869.21,
@@ -18,14 +18,14 @@
  "total": {
   "pnl": -9130.789999999994,
   "pct": -9.130789999999989,
-  "spy_pct": -2.847718671152233
+  "spy_pct": -2.793839360807404
  },
  "regime": {
-  "spy": 739.29,
+  "spy": 739.7,
   "spy_vwap": 739.28,
-  "spy_day_pct": 0.36,
+  "spy_day_pct": 0.41,
   "bias": "up",
-  "time": "2026-12-24T12:56-05:00"
+  "time": "2026-12-24T12:59-05:00"
  },
  "scan": {
   "scanned": 180,
@@ -56,8 +56,8 @@
    "score": 38.477,
    "tier": "main",
    "source": "scanner",
-   "price": 10.805,
-   "status": "WATCH",
+   "price": 10.795,
+   "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -74,7 +74,7 @@
    "score": 3.303,
    "tier": "main",
    "source": "core",
-   "price": 95.545,
+   "price": 95.51,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -92,7 +92,7 @@
    "score": 2.379,
    "tier": "main",
    "source": "core",
-   "price": 76.695,
+   "price": 76.57,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -110,7 +110,7 @@
    "score": 1.794,
    "tier": "main",
    "source": "scanner",
-   "price": 28.02,
+   "price": 28.045,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -128,7 +128,7 @@
    "score": 1.722,
    "tier": "main",
    "source": "core",
-   "price": 65.78,
+   "price": 65.735,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -146,7 +146,7 @@
    "score": 1.638,
    "tier": "main",
    "source": "core",
-   "price": 739.29,
+   "price": 739.7,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -164,7 +164,7 @@
    "score": 1.449,
    "tier": "main",
    "source": "core",
-   "price": 101.795,
+   "price": 101.67,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -182,7 +182,7 @@
    "score": 1.344,
    "tier": "main",
    "source": "core",
-   "price": 38.245,
+   "price": 38.28,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -200,7 +200,7 @@
    "score": 1.292,
    "tier": "main",
    "source": "scanner",
-   "price": 155.885,
+   "price": 156.955,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -236,7 +236,7 @@
    "score": 1.047,
    "tier": "main",
    "source": "core",
-   "price": 74.24,
+   "price": 74.35,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -254,7 +254,7 @@
    "score": 1.032,
    "tier": "main",
    "source": "core",
-   "price": 679.73,
+   "price": 680.49,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -460,6 +460,10 @@
   },
   {
    "t": "12:52",
+   "v": 90869.21
+  },
+  {
+   "t": "12:56",
    "v": 90869.21
   }
  ],
@@ -905,6 +909,23 @@
    "spy_pct": "0.62",
    "longs": "1",
    "shorts": "0"
+  },
+  {
+   "date": "2026-12-24",
+   "start_equity": "90869.21",
+   "end_equity": "90869.21",
+   "pnl": "0.0",
+   "pnl_pct": "0.0",
+   "trades": "0",
+   "wins": "0",
+   "signals": "0",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "736.665",
+   "spy_close": "740.08",
+   "spy_pct": "0.464",
+   "longs": "0",
+   "shorts": "0"
   }
  ],
  "trades": [
@@ -1213,20 +1234,20 @@
   "current_rules": {
    "since": "2026-12-15",
    "label": "longs only + wide opening range",
-   "days": 7,
+   "days": 8,
    "trades": 5,
    "wins": 1,
-   "pnl": -1136.95,
-   "return_pct": -1.236,
-   "spy_return_pct": 4.525,
+   "pnl": -1138.35,
+   "return_pct": -1.237,
+   "spy_return_pct": 5.534,
    "per_trade_after_5bps": -306.68,
    "goal_trades": 100
   },
-  "days": 24,
+  "days": 25,
   "start_equity": 98453.79,
-  "end_equity": 90870.61,
-  "return_pct": -7.702,
-  "spy_return_pct": -3.453,
+  "end_equity": 90869.21,
+  "return_pct": -7.704,
+  "spy_return_pct": -2.52,
   "trades": 154,
   "win_rate": 16.9,
   "avg_win": 419.45,
@@ -1249,7 +1270,7 @@
    }
   },
   "est_slippage": 1949.56,
-  "return_after_slippage_pct": -9.682,
+  "return_after_slippage_pct": -9.684,
   "ai_blocked": 9,
   "ai_blocked_pnl": 824.67
  }

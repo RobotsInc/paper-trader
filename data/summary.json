@@ -2,20 +2,20 @@
  "current_rules": {
   "since": "2026-12-15",
   "label": "longs only + wide opening range",
-  "days": 7,
+  "days": 8,
   "trades": 5,
   "wins": 1,
-  "pnl": -1136.95,
-  "return_pct": -1.236,
-  "spy_return_pct": 4.525,
+  "pnl": -1138.35,
+  "return_pct": -1.237,
+  "spy_return_pct": 5.534,
   "per_trade_after_5bps": -306.68,
   "goal_trades": 100
  },
- "days": 24,
+ "days": 25,
  "start_equity": 98453.79,
- "end_equity": 90870.61,
- "return_pct": -7.702,
- "spy_return_pct": -3.453,
+ "end_equity": 90869.21,
+ "return_pct": -7.704,
+ "spy_return_pct": -2.52,
  "trades": 154,
  "win_rate": 16.9,
  "avg_win": 419.45,
@@ -38,7 +38,7 @@
   }
  },
  "est_slippage": 1949.56,
- "return_after_slippage_pct": -9.682,
+ "return_after_slippage_pct": -9.684,
  "ai_blocked": 9,
  "ai_blocked_pnl": 824.67
 }
