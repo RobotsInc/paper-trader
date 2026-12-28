@@ -193,11 +193,11 @@
     "small_tracked": 1
   },
   "regime": {
-    "spy": 735.295,
-    "spy_vwap": 736.27,
+    "spy": 735.31,
+    "spy_vwap": 735.69,
     "spy_day_pct": -0.17,
     "bias": "down",
-    "time": "2026-12-28T09:41-05:00"
+    "time": "2026-12-28T09:45-05:00"
   },
   "ai": {
     "done": true,
@@ -205,25 +205,43 @@
     "decisions": {},
     "briefing": ""
   },
-  "traded": [],
-  "signals": [],
+  "traded": [
+    "TGT"
+  ],
+  "signals": [
+    {
+      "time": "2026-12-28T09:43-05:00",
+      "symbol": "TGT",
+      "side": "long",
+      "price": 163.82,
+      "stop": 163.31,
+      "target": null,
+      "qty": 554,
+      "or_high": 163.81,
+      "or_low": 160.35,
+      "action": "entered",
+      "reason": "resting entry",
+      "fill": 163.901931,
+      "market": "down"
+    }
+  ],
   "shortable": {},
   "last_prices": {
-    "SOFI": 13.06,
-    "AAPL": 344.75,
-    "TSM": 342.34,
-    "XBI": 155.905,
-    "NFLX": 64.44,
-    "AFRM": 67.75,
-    "SPY": 735.295,
-    "XYZ": 73.17,
-    "USAR": 6.25,
-    "MSTR": 63.175,
-    "MRNA": 233.995,
-    "TGT": 162.6,
-    "MP": 40.91,
-    "SMH": 442.59,
-    "HOOD": 74.81
+    "NFLX": 64.21,
+    "SPY": 735.31,
+    "TSM": 342.55,
+    "SMH": 443.21,
+    "XYZ": 73.39,
+    "USAR": 6.41,
+    "MP": 41.375,
+    "TGT": 163.51,
+    "AAPL": 342.85,
+    "SOFI": 13.05,
+    "HOOD": 74.72,
+    "MSTR": 63.83,
+    "AFRM": 67.92,
+    "XBI": 156.02,
+    "MRNA": 233.89
   },
   "halted": false,
   "eod_done": false,
@@ -247,11 +265,19 @@
   "small_signals": [],
   "small_scored": false,
   "armed": {},
-  "plans": {},
+  "plans": {
+    "TGT": {
+      "side": "long",
+      "stop": 163.31,
+      "needs_stop": false,
+      "tries": 1
+    }
+  },
   "no_arm": [],
   "inception": {
     "date": "2026-11-12",
     "equity": 100000.0,
     "spy": 760.96
-  }
+  },
+  "arm_seq": 1
 }
