@@ -2,39 +2,39 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-16 - 26 trading day(s)
+Since 2026-11-16 - 27 trading day(s)
 
-**Trailing buy-and-hold SPY by 5.93 points.**
+**Trailing buy-and-hold SPY by 6.77 points.**
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -8.22% | -2.29% |
-| Equity | $90,361.56 | $96,199.77 |
+| Return | -9.34% | -2.58% |
+| Equity | $89,256.33 | $95,918.33 |
 
 ## Current rules (longs only + wide opening range, trading since 12/15)
 
-9 trading day(s), **6 of ~100 trades** needed before the keep/retire call (README decision rule). Don't re-tune before then.
+10 trading day(s), **8 of ~100 trades** needed before the keep/retire call (README decision rule). Don't re-tune before then.
 
 | Metric | Value |
 |---|---|
-| P&L | -$1,646.00 (-1.79%) vs S&P +5.78% over the same days |
-| Trades / won | 6 / 1 (17%) |
-| Avg trade after costs (5 bps/side, the rule's test) | -$355.27 |
+| P&L | -$2,751.23 (-2.99%) vs S&P +5.47% over the same days |
+| Trades / won | 8 / 1 (12%) |
+| Avg trade after costs (5 bps/side, the rule's test) | -$417.45 |
 
 ## Stats (all days)
 
 | Metric | Value |
 |---|---|
-| Total P&L | -$8,092.23 |
-| P&L after est. slippage (3 bps/side, what real money might see) | -$10,096.12 (-10.25%) |
-| Trades | 155 |
+| Total P&L | -$9,197.46 |
+| P&L after est. slippage (3 bps/side, what real money might see) | -$11,264.15 (-11.44%) |
+| Trades | 157 |
 | Win rate | 17% |
-| Avg win / avg loss | $419.45 / -$155.04 |
-| Profit factor | 0.55 |
-| Max drawdown | -9.84% |
+| Avg win / avg loss | $419.45 / -$161.09 |
+| Profit factor | 0.52 |
+| Max drawdown | -10.87% |
 | Best / worst day | $1,388.16 / -$1,995.29 |
-| Green days | 6 of 26 |
-| Longs | 80 trades, -$8,185.21 |
+| Green days | 6 of 27 |
+| Longs | 82 trades, -$9,288.56 |
 | Shorts | 75 trades, -$908.84 |
 
 ## Is the AI news filter helping?
@@ -58,6 +58,7 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | P&L | Bot % | SPY % | Trades | AI blocked |
 |---|---|---|---|---|---|
+| 2026-12-29 | -$1,103.35 | -1.22% | -0.20% | 2 | 0 |
 | 2026-12-28 | -$507.65 | -0.56% | +0.24% | 1 | 0 |
 | 2026-12-24 | $0.00 | +0.00% | +0.46% | 0 | 0 |
 | 2026-12-23 | -$808.12 | -0.88% | +0.62% | 1 | 0 |
@@ -67,12 +68,13 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-12-17 | -$769.33 | -0.84% | +1.79% | 1 | 0 |
 | 2026-12-16 | $0.00 | +0.00% | +0.74% | 0 | 0 |
 | 2026-12-15 | -$940.70 | -1.02% | -1.26% | 2 | 0 |
-| 2026-12-14 | -$108.17 | -0.12% | -1.05% | 6 | 0 |
 
 ## Recent trades
 
 | Date | Symbol | Side | Qty | Entry | Exit | P&L |
 |---|---|---|---|---|---|---|
+| 2026-12-29 | IONQ | long | 1673 | 33.97 | 33.66 | -$514.87 |
+| 2026-12-29 | RGTI | long | 4302 | 11.25 | 11.11 | -$588.48 |
 | 2026-12-28 | TGT | long | 554 | 163.9 | 162.99 | -$507.65 |
 | 2026-12-23 | MP | long | 1527 | 44.46 | 43.93 | -$808.12 |
 | 2026-12-18 | CCL | long | 2892 | 31.24 | 31.72 | $1,388.16 |
@@ -86,5 +88,3 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-12-14 | AVGO | long | 50 | 364.83 | 361.64 | -$159.70 |
 | 2026-12-14 | BMY | short | 343 | 54.02 | 54.81 | -$271.40 |
 | 2026-12-11 | GME | long | 819 | 22.62 | 22.4 | -$180.18 |
-| 2026-12-11 | OXY | short | 369 | 49.95 | 50.09 | -$53.43 |
-| 2026-12-11 | GE | long | 54 | 343.82 | 342.0 | -$98.70 |
