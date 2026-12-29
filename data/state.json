@@ -151,11 +151,11 @@
     "small_tracked": 1
   },
   "regime": {
-    "spy": 735.86,
-    "spy_vwap": 736.99,
-    "spy_day_pct": -0.24,
+    "spy": 735.755,
+    "spy_vwap": 736.97,
+    "spy_day_pct": -0.26,
     "bias": "down",
-    "time": "2026-12-29T13:12-05:00"
+    "time": "2026-12-29T13:16-05:00"
   },
   "ai": {
     "done": true,
@@ -199,18 +199,18 @@
   ],
   "shortable": {},
   "last_prices": {
-    "SPY": 735.86,
-    "TLT": 79.34,
-    "RGTI": 10.51,
-    "XLK": 166.42,
-    "IONQ": 32.04,
-    "MSTR": 62.19,
-    "SBUX": 107.9,
-    "SNDK": 86.17,
-    "SLV": 37.175,
-    "USAR": 7.065,
     "DIA": 503.42,
-    "SOFI": 12.795
+    "TLT": 79.335,
+    "USAR": 7.12,
+    "MSTR": 62.09,
+    "SNDK": 86.2,
+    "SLV": 37.195,
+    "XLK": 166.405,
+    "IONQ": 32.09,
+    "SPY": 735.755,
+    "SOFI": 12.78,
+    "RGTI": 10.48,
+    "SBUX": 107.91
   },
   "halted": false,
   "eod_done": false,
