@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:08:11-05:00",
+ "updated": "2026-12-29T11:11:56-05:00",
  "date": "2026-12-29",
  "market_open": true,
  "account": {
@@ -18,14 +18,14 @@
  "total": {
   "pnl": -10743.669999999998,
   "pct": -10.743669999999995,
-  "spy_pct": -3.22881623212784
+  "spy_pct": -3.2334156854499585
  },
  "regime": {
-  "spy": 736.39,
-  "spy_vwap": 737.51,
+  "spy": 736.355,
+  "spy_vwap": 737.48,
   "spy_day_pct": -0.17,
   "bias": "down",
-  "time": "2026-12-29T11:08-05:00"
+  "time": "2026-12-29T11:11-05:00"
  },
  "scan": {
   "scanned": 193,
@@ -56,7 +56,7 @@
    "score": 5.021,
    "tier": "main",
    "source": "scanner",
-   "price": 32.91,
+   "price": 32.88,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -74,7 +74,7 @@
    "score": 2.065,
    "tier": "main",
    "source": "scanner",
-   "price": 10.82,
+   "price": 10.78,
    "status": "ENTERED",
    "ai": "",
    "catalyst": ""
@@ -146,8 +146,8 @@
    "score": 1.233,
    "tier": "main",
    "source": "scanner",
-   "price": 86.385,
-   "status": "WATCH",
+   "price": 86.115,
+   "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -164,7 +164,7 @@
    "score": 1.142,
    "tier": "main",
    "source": "core",
-   "price": 62.34,
+   "price": 61.85,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -182,8 +182,8 @@
    "score": 1.095,
    "tier": "main",
    "source": "core",
-   "price": 166.95,
-   "status": "WATCH",
+   "price": 166.85,
+   "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -200,7 +200,7 @@
    "score": 1.038,
    "tier": "main",
    "source": "core",
-   "price": 37.525,
+   "price": 37.54,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -218,8 +218,8 @@
    "score": 1.004,
    "tier": "main",
    "source": "core",
-   "price": 107.96,
-   "status": "WATCH",
+   "price": 108.08,
+   "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   }
@@ -357,6 +357,10 @@
   },
   {
    "t": "11:04",
+   "v": 89256.33
+  },
+  {
+   "t": "11:08",
    "v": 89256.33
   }
  ],
