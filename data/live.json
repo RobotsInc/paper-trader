@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:29:53-05:00",
+ "updated": "2026-12-30T14:34:04-05:00",
  "date": "2026-12-30",
  "market_open": true,
  "account": {
@@ -18,12 +18,12 @@
  "total": {
   "pnl": -10745.86,
   "pct": -10.745859999999997,
-  "spy_pct": -4.418103448275867
+  "spy_pct": -4.425988225399502
  },
  "regime": {
-  "spy": 727.34,
+  "spy": 727.28,
   "spy_vwap": 732.15,
-  "spy_day_pct": -1.23,
+  "spy_day_pct": -1.24,
   "bias": "down",
   "time": "2026-12-30T14:29-05:00"
  },
@@ -164,7 +164,7 @@
    "score": 1.475,
    "tier": "main",
    "source": "core",
-   "price": 58.02,
+   "price": 58.01,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -236,7 +236,7 @@
    "score": 1.364,
    "tier": "main",
    "source": "scanner",
-   "price": 85.47,
+   "price": 85.48,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -344,7 +344,7 @@
    "score": 1.059,
    "tier": "main",
    "source": "core",
-   "price": 700.25,
+   "price": 700.145,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -720,6 +720,10 @@
   },
   {
    "t": "14:26",
+   "v": 89254.14
+  },
+  {
+   "t": "14:29",
    "v": 89254.14
   }
  ],
