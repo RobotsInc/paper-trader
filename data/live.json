@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:50:46-05:00",
+ "updated": "2026-12-30T12:54:33-05:00",
  "date": "2026-12-30",
  "market_open": true,
  "account": {
@@ -18,14 +18,14 @@
  "total": {
   "pnl": -10745.86,
   "pct": -10.745859999999997,
-  "spy_pct": -4.052775441547518
+  "spy_pct": -4.044890664423894
  },
  "regime": {
-  "spy": 730.12,
-  "spy_vwap": 733.59,
-  "spy_day_pct": -0.85,
+  "spy": 730.18,
+  "spy_vwap": 733.49,
+  "spy_day_pct": -0.84,
   "bias": "down",
-  "time": "2026-12-30T12:50-05:00"
+  "time": "2026-12-30T12:54-05:00"
  },
  "scan": {
   "scanned": 193,
@@ -74,7 +74,7 @@
    "score": 2.954,
    "tier": "main",
    "source": "scanner",
-   "price": 33.535,
+   "price": 33.57,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -92,7 +92,7 @@
    "score": 2.722,
    "tier": "main",
    "source": "core",
-   "price": 204.18,
+   "price": 204.48,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -110,7 +110,7 @@
    "score": 2.414,
    "tier": "main",
    "source": "core",
-   "price": 276.54,
+   "price": 275.89,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -128,8 +128,8 @@
    "score": 1.52,
    "tier": "main",
    "source": "core",
-   "price": 137.82,
-   "status": "WATCH",
+   "price": 137.98,
+   "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
   },
@@ -146,7 +146,7 @@
    "score": 1.487,
    "tier": "main",
    "source": "core",
-   "price": 308.65,
+   "price": 308.84,
    "status": "ABOVE RANGE",
    "ai": "",
    "catalyst": ""
@@ -164,7 +164,7 @@
    "score": 1.475,
    "tier": "main",
    "source": "core",
-   "price": 58.26,
+   "price": 58.23,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -182,7 +182,7 @@
    "score": 1.453,
    "tier": "main",
    "source": "core",
-   "price": 47.15,
+   "price": 47.165,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -200,7 +200,7 @@
    "score": 1.413,
    "tier": "main",
    "source": "core",
-   "price": 62.69,
+   "price": 62.66,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -218,7 +218,7 @@
    "score": 1.391,
    "tier": "main",
    "source": "core",
-   "price": 19.6,
+   "price": 19.595,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -236,7 +236,7 @@
    "score": 1.364,
    "tier": "main",
    "source": "scanner",
-   "price": 85.75,
+   "price": 85.775,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -254,7 +254,7 @@
    "score": 1.336,
    "tier": "main",
    "source": "scanner",
-   "price": 12.64,
+   "price": 12.63,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -272,7 +272,7 @@
    "score": 1.174,
    "tier": "main",
    "source": "core",
-   "price": 172.365,
+   "price": 172.24,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -290,7 +290,7 @@
    "score": 1.151,
    "tier": "main",
    "source": "core",
-   "price": 74.5,
+   "price": 74.49,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -308,7 +308,7 @@
    "score": 1.095,
    "tier": "main",
    "source": "core",
-   "price": 62.49,
+   "price": 62.23,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -344,7 +344,7 @@
    "score": 1.059,
    "tier": "main",
    "source": "core",
-   "price": 704.675,
+   "price": 704.795,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -362,8 +362,8 @@
    "score": 1.055,
    "tier": "main",
    "source": "core",
-   "price": 130.0,
-   "status": "BELOW RANGE",
+   "price": 130.08,
+   "status": "WATCH",
    "ai": "",
    "catalyst": ""
   },
@@ -380,7 +380,7 @@
    "score": 1.011,
    "tier": "main",
    "source": "core",
-   "price": 321.76,
+   "price": 321.66,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -398,7 +398,7 @@
    "score": 1.01,
    "tier": "main",
    "source": "core",
-   "price": 79.29,
+   "price": 79.275,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -616,6 +616,10 @@
   },
   {
    "t": "12:47",
+   "v": 89254.14
+  },
+  {
+   "t": "12:50",
    "v": 89254.14
   }
  ],
