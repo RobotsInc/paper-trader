@@ -330,7 +330,7 @@
     "PINS": 19.49
   },
   "halted": false,
-  "eod_done": false,
+  "eod_done": true,
   "session_seen": true,
   "small": {},
   "small_signals": [],
