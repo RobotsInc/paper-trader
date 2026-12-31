@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T14:28:54-05:00",
+ "updated": "2026-12-31T14:33:03-05:00",
  "date": "2026-12-31",
  "market_open": true,
  "account": {
@@ -18,14 +18,14 @@
  "total": {
   "pnl": -10745.86,
   "pct": -10.745859999999997,
-  "spy_pct": -5.219722455845255
+  "spy_pct": -5.224978973927675
  },
  "regime": {
-  "spy": 721.24,
+  "spy": 721.2,
   "spy_vwap": 722.52,
   "spy_day_pct": -0.97,
   "bias": "down",
-  "time": "2026-12-31T14:28-05:00"
+  "time": "2026-12-31T14:29-05:00"
  },
  "scan": {
   "scanned": 188,
@@ -128,7 +128,7 @@
    "score": 1.903,
    "tier": "main",
    "source": "core",
-   "price": 348.82,
+   "price": 348.79,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -146,7 +146,7 @@
    "score": 1.827,
    "tier": "main",
    "source": "core",
-   "price": 32.305,
+   "price": 32.315,
    "status": "WATCH",
    "ai": "",
    "catalyst": ""
@@ -182,7 +182,7 @@
    "score": 1.463,
    "tier": "main",
    "source": "core",
-   "price": 136.85,
+   "price": 136.84,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -200,7 +200,7 @@
    "score": 1.46,
    "tier": "main",
    "source": "core",
-   "price": 339.2,
+   "price": 339.155,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -218,7 +218,7 @@
    "score": 1.42,
    "tier": "main",
    "source": "core",
-   "price": 493.34,
+   "price": 493.36,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -236,7 +236,7 @@
    "score": 1.32,
    "tier": "main",
    "source": "scanner",
-   "price": 27.815,
+   "price": 27.82,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -254,7 +254,7 @@
    "score": 1.255,
    "tier": "main",
    "source": "scanner",
-   "price": 32.54,
+   "price": 32.56,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -290,7 +290,7 @@
    "score": 1.015,
    "tier": "main",
    "source": "core",
-   "price": 259.22,
+   "price": 259.265,
    "status": "BELOW RANGE",
    "ai": "",
    "catalyst": ""
@@ -584,6 +584,10 @@
   },
   {
    "t": "14:25",
+   "v": 89254.14
+  },
+  {
+   "t": "14:28",
    "v": 89254.14
   }
  ],
