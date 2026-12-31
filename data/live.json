@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:43:01-05:00",
+ "updated": "2026-12-31T15:47:11-05:00",
  "date": "2026-12-31",
  "market_open": true,
  "account": {
@@ -657,26 +657,13 @@
   {
    "t": "15:38",
    "v": 89254.14
+  },
+  {
+   "t": "15:43",
+   "v": 89254.14
   }
  ],
  "days": [
-  {
-   "date": "2026-11-12",
-   "start_equity": "100000.0",
-   "end_equity": "98944.66",
-   "pnl": "-1055.34",
-   "pnl_pct": "-1.055",
-   "trades": "6",
-   "wins": "1",
-   "signals": "26",
-   "ai_blocked": "3",
-   "ai_blocked_pnl": "-365.45",
-   "spy_open": "753.93",
-   "spy_close": "756.72",
-   "spy_pct": "0.37",
-   "longs": "5",
-   "shorts": "1"
-  },
   {
    "date": "2026-11-13",
    "start_equity": "98942.34",
@@ -1169,6 +1156,23 @@
    "spy_pct": "-0.908",
    "longs": "0",
    "shorts": "0"
+  },
+  {
+   "date": "2026-12-31",
+   "start_equity": "89254.14",
+   "end_equity": "89254.14",
+   "pnl": "0.0",
+   "pnl_pct": "0.0",
+   "trades": "0",
+   "wins": "0",
+   "signals": "0",
+   "ai_blocked": "0",
+   "ai_blocked_pnl": "0.0",
+   "spy_open": "728.3",
+   "spy_close": "722.79",
+   "spy_pct": "-0.757",
+   "longs": "0",
+   "shorts": "0"
   }
  ],
  "trades": [
@@ -1477,20 +1481,20 @@
   "current_rules": {
    "since": "2026-12-15",
    "label": "longs only + wide opening range",
-   "days": 11,
+   "days": 12,
    "trades": 8,
    "wins": 1,
    "pnl": -2753.42,
    "return_pct": -2.993,
-   "spy_return_pct": 4.551,
+   "spy_return_pct": 3.561,
    "per_trade_after_5bps": -417.45,
    "goal_trades": 100
   },
-  "days": 28,
+  "days": 29,
   "start_equity": 98453.79,
   "end_equity": 89254.14000000003,
   "return_pct": -9.344,
-  "spy_return_pct": -3.429,
+  "spy_return_pct": -4.343,
   "trades": 157,
   "win_rate": 16.6,
   "avg_win": 419.45,

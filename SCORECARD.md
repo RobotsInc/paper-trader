@@ -2,22 +2,22 @@
 
 _Simulated money only. Updated automatically after each trading day. Live view: the dashboard link in the README._
 
-Since 2026-11-16 - 28 trading day(s)
+Since 2026-11-16 - 29 trading day(s)
 
-**Trailing buy-and-hold SPY by 5.92 points.**
+**Trailing buy-and-hold SPY by 5.00 points.**
 
 | | Bot | Buy & hold SPY (same stretches) |
 |---|---|---|
-| Return | -9.34% | -3.43% |
-| Equity | $89,254.14 | $95,077.91 |
+| Return | -9.34% | -4.34% |
+| Equity | $89,254.14 | $94,177.56 |
 
 ## Current rules (longs only + wide opening range, trading since 12/15)
 
-11 trading day(s), **8 of ~100 trades** needed before the keep/retire call (README decision rule). Don't re-tune before then.
+12 trading day(s), **8 of ~100 trades** needed before the keep/retire call (README decision rule). Don't re-tune before then.
 
 | Metric | Value |
 |---|---|
-| P&L | -$2,753.42 (-2.99%) vs S&P +4.55% over the same days |
+| P&L | -$2,753.42 (-2.99%) vs S&P +3.56% over the same days |
 | Trades / won | 8 / 1 (12%) |
 | Avg trade after costs (5 bps/side, the rule's test) | -$417.45 |
 
@@ -33,7 +33,7 @@ Since 2026-11-16 - 28 trading day(s)
 | Profit factor | 0.52 |
 | Max drawdown | -10.87% |
 | Best / worst day | $1,388.16 / -$1,995.29 |
-| Green days | 6 of 28 |
+| Green days | 6 of 29 |
 | Longs | 82 trades, -$9,288.56 |
 | Shorts | 75 trades, -$908.84 |
 
@@ -58,6 +58,7 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 
 | Date | P&L | Bot % | SPY % | Trades | AI blocked |
 |---|---|---|---|---|---|
+| 2026-12-31 | $0.00 | +0.00% | -0.76% | 0 | 0 |
 | 2026-12-30 | $0.00 | +0.00% | -0.91% | 0 | 0 |
 | 2026-12-29 | -$1,103.35 | -1.22% | -0.20% | 2 | 0 |
 | 2026-12-28 | -$507.65 | -0.56% | +0.24% | 1 | 0 |
@@ -67,7 +68,6 @@ R = profit as a multiple of the risk to the stop. Positive after the spread over
 | 2026-12-21 | $0.00 | +0.00% | -0.04% | 0 | 0 |
 | 2026-12-18 | $1,388.16 | +1.54% | +1.39% | 1 | 0 |
 | 2026-12-17 | -$769.33 | -0.84% | +1.79% | 1 | 0 |
-| 2026-12-16 | $0.00 | +0.00% | +0.74% | 0 | 0 |
 
 ## Recent trades
 
